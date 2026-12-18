@@ -1,0 +1,44 @@
+{
+  "Comment": "Sthira parallel portfolio state machine",
+  "StartAt": "RunPortfolio",
+  "States": {
+    "RunPortfolio": {
+      "Type": "Map",
+      "ItemsPath": "$.portfolio",
+      "MaxConcurrencyPath": "$.max_concurrency",
+      "ResultPath": "$.candidates",
+      "Iterator": {
+        "StartAt": "SolveCandidate",
+        "States": {
+          "SolveCandidate": {
+            "Type": "Task",
+            "Resource": "${SolveFunctionArn}",
+            "Retry": [
+              {
+                "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException"],
+                "IntervalSeconds": 2,
+                "MaxAttempts": 2,
+                "BackoffRate": 2.0
+              }
+            ],
+            "End": true
+          }
+        }
+      },
+      "Next": "SelectBest"
+    },
+    "SelectBest": {
+      "Type": "Task",
+      "Resource": "${SelectBestFunctionArn}",
+      "Parameters": {
+        "bucket.$": "$.bucket",
+        "job_id.$": "$.job_id",
+        "plan_id.$": "$.plan_id",
+        "version.$": "$.version",
+        "instance_key.$": "$.instance_key",
+        "candidates.$": "$.candidates"
+      },
+      "End": true
+    }
+  }
+}

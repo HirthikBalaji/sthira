@@ -1,0 +1,15 @@
+{
+  "name": "small",
+  "sizes": [100],
+  "profiles": ["normal", "tight"],
+  "n_chains": 2,
+  "n_events": 3,
+  "num_workers": 2,
+  "time_limit_s": 5.0,
+  "ref_time_limit_s": 8.0,
+  "mode": "shared_ref",
+  "pareto_lambdas": [0.0, 0.5, 2.0, 10.0],
+  "pareto_n_guests": 100,
+  "pareto_n_seeds": 2,
+  "n800_seeds": 0
+}
