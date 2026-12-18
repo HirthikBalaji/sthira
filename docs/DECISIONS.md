@@ -23,3 +23,8 @@ Every non-obvious design choice is recorded here with its alternatives and ratio
 - **Decision:** Generate a constructive greedy hint (ordering `must_together` groups by fixed pins, wheelchair, cold-sensitivity, and seat demand) when no `hint_plan` is provided to `solve_static`.
 - **Alternatives:** Running CP-SAT cold without a hint, or zone/side decomposition.
 - **Reason:** Without a hint, CP-SAT timed out at 5 s (`UNKNOWN`) on 400- and 800-guest instances (12k–45k variables). With the greedy hint, CP-SAT starts from a validator-clean incumbent and optimizes soft objectives within the time budget.
+
+## D5. Quality Gap Against Best-Known Long-Run Reference
+- **Decision:** In benchmarks, compute soft-score quality gap against a best-known long-run `full_resolve` reference rather than CP-SAT's `BestObjectiveBound()`.
+- **Alternatives:** Reporting optimality gap using CP-SAT's dual bound.
+- **Reason:** At 200+ guests, the `z[e,t] <= x[a,t], z[e,t] <= x[b,t]` linearization for sparse affinity edges has a weak LP relaxation, so CP-SAT's dual bound remains loose (e.g. ~14.9k vs ~303 at 400 guests). Comparing against a long-run reference gives an honest, informative measure of solution quality.

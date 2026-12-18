@@ -1,0 +1,66 @@
+{
+  "config": {
+    "n_instances": 20,
+    "n_guests": 400,
+    "n_events": 5,
+    "time_limit_s": 9.0,
+    "num_workers": 2
+  },
+  "methods": {
+    "repair_lns": {
+      "total_events": 100,
+      "successes": 100,
+      "failures_or_timeouts": 0,
+      "total_violations": 0,
+      "guests_moved_median": 0.0,
+      "guests_moved_p95": 8.05,
+      "soft_gap_vs_ref_median": 44.32,
+      "latency_p50_s": 0.044,
+      "latency_p95_s": 0.074
+    },
+    "repair_full_hint": {
+      "total_events": 100,
+      "successes": 100,
+      "failures_or_timeouts": 0,
+      "total_violations": 0,
+      "guests_moved_median": 0.0,
+      "guests_moved_p95": 8.05,
+      "soft_gap_vs_ref_median": 44.3,
+      "latency_p50_s": 1.65,
+      "latency_p95_s": 2.604
+    },
+    "full_resolve": {
+      "total_events": 100,
+      "successes": 100,
+      "failures_or_timeouts": 0,
+      "total_violations": 0,
+      "guests_moved_median": 381.0,
+      "guests_moved_p95": 391.05,
+      "soft_gap_vs_ref_median": 54.46,
+      "latency_p50_s": 9.661,
+      "latency_p95_s": 10.132
+    },
+    "greedy_insertion": {
+      "total_events": 100,
+      "successes": 96,
+      "failures_or_timeouts": 4,
+      "total_violations": 5,
+      "guests_moved_median": 0.0,
+      "guests_moved_p95": 8.0,
+      "soft_gap_vs_ref_median": 41.96,
+      "latency_p50_s": 0.042,
+      "latency_p95_s": 0.066
+    },
+    "local_swap": {
+      "total_events": 100,
+      "successes": 96,
+      "failures_or_timeouts": 4,
+      "total_violations": 5,
+      "guests_moved_median": 0.0,
+      "guests_moved_p95": 8.0,
+      "soft_gap_vs_ref_median": 41.96,
+      "latency_p50_s": 0.19,
+      "latency_p95_s": 0.29
+    }
+  }
+}

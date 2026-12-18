@@ -23,6 +23,7 @@ class SolverConfig:
     random_seed: int = 42
     log_search_progress: bool = False
     relative_gap_limit: float = 0.0
+    record_trace: bool = False
 
 
 @dataclass(frozen=True)
@@ -32,9 +33,30 @@ class SolveResult:
     objective_value: float | None
     best_bound: float | None
     solve_time_s: float
+    first_feasible_time_s: float | None = None
+    solution_trace: tuple[tuple[float, float], ...] = ()
     model_num_vars: int = 0
     model_num_constraints: int = 0
     violations: tuple[Violation, ...] = ()
+
+
+class _TraceCallback(cp_model.CpSolverSolutionCallback):
+    """Records time to first feasible solution and (time, objective) trace."""
+
+    def __init__(self, t0: float, scale: int, record_trace: bool) -> None:
+        super().__init__()
+        self._t0 = t0
+        self._scale = scale
+        self._record_trace = record_trace
+        self.first_feasible_time_s: float | None = None
+        self.trace: list[tuple[float, float]] = []
+
+    def on_solution_callback(self) -> None:
+        dt = time.perf_counter() - self._t0
+        if self.first_feasible_time_s is None:
+            self.first_feasible_time_s = dt
+        if self._record_trace:
+            self.trace.append((round(dt, 4), round(self.objective_value / self._scale, 4)))
 
 
 def compute_allowed_tables(
@@ -400,7 +422,8 @@ def solve_static(
     if cfg.relative_gap_limit > 0.0:
         solver.parameters.relative_gap_limit = cfg.relative_gap_limit
 
-    cp_status = solver.solve(model)
+    callback = _TraceCallback(t0=t0, scale=OBJ_SCALE, record_trace=cfg.record_trace)
+    cp_status = solver.solve(model, callback)
     status = _map_status(cp_status)
     elapsed = time.perf_counter() - t0
 
@@ -411,6 +434,8 @@ def solve_static(
             objective_value=None,
             best_bound=None,
             solve_time_s=elapsed,
+            first_feasible_time_s=callback.first_feasible_time_s,
+            solution_trace=tuple(callback.trace),
             model_num_vars=num_vars,
             model_num_constraints=num_constraints,
         )
@@ -441,6 +466,8 @@ def solve_static(
         objective_value=obj_val,
         best_bound=bound_val,
         solve_time_s=elapsed,
+        first_feasible_time_s=callback.first_feasible_time_s,
+        solution_trace=tuple(callback.trace),
         model_num_vars=num_vars,
         model_num_constraints=num_constraints,
         violations=violations,

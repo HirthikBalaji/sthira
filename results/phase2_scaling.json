@@ -64,5 +64,199 @@
       "cons_median": 53282,
       "total_violations": 0
     }
+  },
+  "followup": {
+    "worker_scaling_n400": [
+      {
+        "time_limit_s": 8.0,
+        "num_workers": 1,
+        "statuses": {
+          "UNKNOWN": 10
+        },
+        "first_feasible_med_s": null,
+        "first_feasible_max_s": null,
+        "obj_med": null,
+        "obj_min": null,
+        "obj_max": null,
+        "total_violations": 0
+      },
+      {
+        "time_limit_s": 8.0,
+        "num_workers": 2,
+        "statuses": {
+          "FEASIBLE": 10
+        },
+        "first_feasible_med_s": 6.641,
+        "first_feasible_max_s": 7.168,
+        "obj_med": 336.63,
+        "obj_min": 272.3,
+        "obj_max": 462.54,
+        "total_violations": 0
+      },
+      {
+        "time_limit_s": 8.0,
+        "num_workers": 4,
+        "statuses": {
+          "FEASIBLE": 10
+        },
+        "first_feasible_med_s": 6.87,
+        "first_feasible_max_s": 8.364,
+        "obj_med": 304.09,
+        "obj_min": 179.95,
+        "obj_max": 352.93,
+        "total_violations": 0
+      },
+      {
+        "time_limit_s": 8.0,
+        "num_workers": 8,
+        "statuses": {
+          "FEASIBLE": 10
+        },
+        "first_feasible_med_s": 6.84,
+        "first_feasible_max_s": 7.726,
+        "obj_med": 287.64,
+        "obj_min": 249.52,
+        "obj_max": 353.5,
+        "total_violations": 0
+      },
+      {
+        "time_limit_s": 30.0,
+        "num_workers": 1,
+        "statuses": {
+          "FEASIBLE": 10
+        },
+        "first_feasible_med_s": 11.454,
+        "first_feasible_max_s": 17.067,
+        "obj_med": 24.89,
+        "obj_min": 9.79,
+        "obj_max": 388.39,
+        "total_violations": 0
+      },
+      {
+        "time_limit_s": 30.0,
+        "num_workers": 2,
+        "statuses": {
+          "FEASIBLE": 10
+        },
+        "first_feasible_med_s": 7.477,
+        "first_feasible_max_s": 8.039,
+        "obj_med": 486.28,
+        "obj_min": 454.46,
+        "obj_max": 529.48,
+        "total_violations": 0
+      },
+      {
+        "time_limit_s": 30.0,
+        "num_workers": 4,
+        "statuses": {
+          "FEASIBLE": 10
+        },
+        "first_feasible_med_s": 3.758,
+        "first_feasible_max_s": 8.148,
+        "obj_med": 510.78,
+        "obj_min": 462.3,
+        "obj_max": 548.18,
+        "total_violations": 0
+      },
+      {
+        "time_limit_s": 30.0,
+        "num_workers": 8,
+        "statuses": {
+          "FEASIBLE": 10
+        },
+        "first_feasible_med_s": 7.287,
+        "first_feasible_max_s": 7.93,
+        "obj_med": 511.42,
+        "obj_min": 481.52,
+        "obj_max": 549.33,
+        "total_violations": 0
+      }
+    ],
+    "n800_60s": [
+      {
+        "seed": 0,
+        "greedy_hint_clean": true,
+        "status": "FEASIBLE",
+        "solve_time_s": 64.827,
+        "first_feasible_time_s": 30.529,
+        "obj": 772.03,
+        "violations": 0
+      },
+      {
+        "seed": 1,
+        "greedy_hint_clean": true,
+        "status": "FEASIBLE",
+        "solve_time_s": 64.432,
+        "first_feasible_time_s": 29.139,
+        "obj": 872.95,
+        "violations": 0
+      },
+      {
+        "seed": 2,
+        "greedy_hint_clean": true,
+        "status": "FEASIBLE",
+        "solve_time_s": 64.254,
+        "first_feasible_time_s": 27.648,
+        "obj": 840.6,
+        "violations": 0
+      },
+      {
+        "seed": 3,
+        "greedy_hint_clean": true,
+        "status": "FEASIBLE",
+        "solve_time_s": 64.386,
+        "first_feasible_time_s": 28.064,
+        "obj": 1050.16,
+        "violations": 0
+      },
+      {
+        "seed": 4,
+        "greedy_hint_clean": true,
+        "status": "FEASIBLE",
+        "solve_time_s": 61.94,
+        "first_feasible_time_s": 17.704,
+        "obj": 906.49,
+        "violations": 0
+      }
+    ],
+    "generate_feasible_retries": {
+      "100": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "200": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "400": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "800_note": "tl=25s timed out (first_feasible ~17.7-30.5s); tl=60s succeeded 5/5 on attempt 0"
+    }
   }
 }
