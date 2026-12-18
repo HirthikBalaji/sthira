@@ -1,5 +1,7 @@
 """Property-based tests for synthetic generator and schema round-trip."""
 
+import os
+
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
@@ -7,8 +9,11 @@ from solver.generator import generate_instance
 from solver.geometry import compute_venue_geometry
 from solver.model import Instance
 
+settings.register_profile("fast", max_examples=12, deadline=None)
+settings.register_profile("thorough", max_examples=200, deadline=None)
+settings.load_profile(os.getenv("HYPOTHESIS_PROFILE", "fast"))
 
-@settings(max_examples=12, deadline=None)
+
 @given(
     n_guests=st.integers(min_value=40, max_value=420),
     seed=st.integers(min_value=0, max_value=10_000),

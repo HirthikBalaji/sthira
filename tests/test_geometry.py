@@ -76,3 +76,61 @@ def test_wheelchair_reachability_blocked_vs_open_corridor() -> None:
     reach_wide = compute_wheelchair_reachability(wide_venue, tables, clearance_m=1.2)
     assert reach_wide["T_FRONT"] is True
     assert reach_wide["T_BACK"] is True
+
+
+def test_wheelchair_reachability_three_scenarios() -> None:
+    # (a) Table in open floor is accessible
+    open_venue = Venue(
+        width_m=20.0,
+        height_m=16.0,
+        grid_resolution_m=0.5,
+        entrances=(Point(1.0, 8.0),),
+        obstacles=(),
+        zones=(),
+    )
+    t_open = (Table(id="T_OPEN", x=10.0, y=8.0, capacity=10),)
+    assert compute_wheelchair_reachability(open_venue, t_open, clearance_m=1.2)["T_OPEN"] is True
+
+    # (b) Table behind a <1.2m gap in a wall is not accessible
+    narrow_gap_venue = Venue(
+        width_m=20.0,
+        height_m=16.0,
+        grid_resolution_m=0.5,
+        entrances=(Point(1.0, 8.0),),
+        obstacles=(
+            Obstacle(x=9.0, y=0.0, w=1.0, h=7.5),
+            Obstacle(x=9.0, y=8.5, w=1.0, h=7.5),  # 1.0m gap < 1.2m
+        ),
+        zones=(),
+    )
+    t_behind = (Table(id="T_BEHIND", x=15.0, y=8.0, capacity=10),)
+    assert (
+        compute_wheelchair_reachability(narrow_gap_venue, t_behind, clearance_m=1.2)["T_BEHIND"]
+        is False
+    )
+
+    # (c) Table behind/between two tables spaced <1.2m apart against walls is not accessible
+    # Corridor at y in [0, 16] has two tables at x=10, y=5.5 and y=10.5 (edge gap = 3.0m)
+    # vs two tables blocking a 7m alcove with edge gap = 1.0m (< 1.2m):
+    alcove_venue = Venue(
+        width_m=20.0,
+        height_m=16.0,
+        grid_resolution_m=0.5,
+        entrances=(Point(1.0, 8.0),),
+        obstacles=(
+            Obstacle(x=10.0, y=0.0, w=10.0, h=4.5),
+            Obstacle(x=10.0, y=11.5, w=10.0, h=4.5),
+        ),
+        zones=(),
+    )
+    # Two tables of radius 1.0m at x=10.5, y=6.5 and y=9.5 -> edge-to-edge gap = 1.0m < 1.2m
+    # Gap between table edge and wall (y=4.5, y=11.5) is 6.5-1.0-4.5 = 1.0m < 1.2m
+    alcove_tables = (
+        Table(id="T_LEFT_1", x=10.5, y=6.5, capacity=10, radius_m=1.0),
+        Table(id="T_LEFT_2", x=10.5, y=9.5, capacity=10, radius_m=1.0),
+        Table(id="T_PINCHED", x=15.0, y=8.0, capacity=10, radius_m=1.0),
+    )
+    reach_alcove = compute_wheelchair_reachability(alcove_venue, alcove_tables, clearance_m=1.2)
+    assert reach_alcove["T_LEFT_1"] is True
+    assert reach_alcove["T_LEFT_2"] is True
+    assert reach_alcove["T_PINCHED"] is False

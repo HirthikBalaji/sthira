@@ -18,3 +18,8 @@ Every non-obvious design choice is recorded here with its alternatives and ratio
 - **Decision:** Compute per-family `move_cost` as an integer sum over members (`1` default, `2` for elders, `3` for wheelchair users).
 - **Alternatives:** Floating-point move weights scaled by `1000`.
 - **Reason:** CP-SAT operates natively on integer linear expressions without rounding drift, keeping lexicographic two-phase repair exact.
+
+## D4. Greedy Feasible Hint for Static CP-SAT Solve
+- **Decision:** Generate a constructive greedy hint (ordering `must_together` groups by fixed pins, wheelchair, cold-sensitivity, and seat demand) when no `hint_plan` is provided to `solve_static`.
+- **Alternatives:** Running CP-SAT cold without a hint, or zone/side decomposition.
+- **Reason:** Without a hint, CP-SAT timed out at 5 s (`UNKNOWN`) on 400- and 800-guest instances (12k–45k variables). With the greedy hint, CP-SAT starts from a validator-clean incumbent and optimizes soft objectives within the time budget.
