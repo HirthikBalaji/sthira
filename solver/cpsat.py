@@ -343,6 +343,10 @@ def solve_static(
             z = model.new_bool_var(f"z_{idx}_{tid}")
             model.add(z <= x[(edge.a, tid)])
             model.add(z <= x[(edge.b, tid)])
+            if effective_hint is not None:
+                h_a = effective_hint.assignments.get(edge.a) == tid
+                h_b = effective_hint.assignments.get(edge.b) == tid
+                model.add_hint(z, 1 if (h_a and h_b) else 0)
             soft_obj_terms.append(w_scaled * z)
 
     # Soft objective: cold-sensitive near heaters
@@ -363,10 +367,18 @@ def solve_static(
     if imb_w > 0 and unblocked:
         total_demand = sum(f.seat_demand for f in instance.families)
         target = round(total_demand / len(unblocked))
+        hint_loads: dict[str, int] = {t.id: 0 for t in unblocked}
+        if effective_hint is not None:
+            for fam in instance.families:
+                ht = effective_hint.assignments.get(fam.id)
+                if ht in hint_loads:
+                    hint_loads[ht] += fam.seat_demand
         for t in unblocked:
             if fams_by_table[t.id]:
                 excess = model.new_int_var(0, t.capacity, f"excess_{t.id}")
                 model.add(excess >= table_loads[t.id] - target)
+                if effective_hint is not None:
+                    model.add_hint(excess, max(0, hint_loads[t.id] - target))
                 soft_obj_terms.append(-imb_w * excess)
 
     # Soft objective: optional side mixing

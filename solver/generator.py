@@ -50,17 +50,77 @@ def generate_instance(
     seed: int = 42,
     table_capacity_min: int = 8,
     table_capacity_max: int = 12,
+    fill_ratio: float = 0.82,
 ) -> Instance:
     """Generate a reproducible, synthetic, geometrically realistic wedding instance."""
     if n_guests < 10:
         raise ValueError("n_guests must be >= 10")
+    if not (0.5 <= fill_ratio <= 0.98):
+        raise ValueError("fill_ratio must be in [0.5, 0.98]")
     rng = random.Random(seed)
 
-    # Scale venue dimensions with guest count so aisles stay wheelchair-accessible
-    target_seats = int(math.ceil(n_guests * 1.22))
-    avg_cap = (table_capacity_min + table_capacity_max) / 2.0
-    n_tables = max(4, int(math.ceil(target_seats / avg_cap)) + 2)
+    # Generate synthetic families first so we know exact seat_demand (incl. wheelchair=2)
+    sizes: list[int] = []
+    total = 0
+    while total < n_guests:
+        s = _sample_family_size(rng)
+        if total + s > n_guests:
+            s = n_guests - total
+        sizes.append(s)
+        total += s
 
+    n_fams = len(sizes)
+    cold_indices = set(
+        rng.sample(range(n_fams), k=max(1, min(n_fams, int(round(0.15 * n_fams)))))
+    )
+    wc_count = max(1, int(round(0.02 * n_fams)))
+    wc_candidates = [i for i, s in enumerate(sizes) if s <= table_capacity_min - 1]
+    if not wc_candidates:
+        wc_candidates = list(range(n_fams))
+    wc_indices = set(rng.sample(wc_candidates, k=min(wc_count, len(wc_candidates))))
+
+    families: list[Family] = []
+    g_idx = 1
+    for idx, fsize in enumerate(sizes):
+        side: SideType = "bride" if idx % 2 == 0 else "groom"
+        members: list[Member] = []
+        for m_i in range(fsize):
+            is_wc = (idx in wc_indices) and (m_i == 0)
+            is_cold = (idx in cold_indices) and (m_i == 0)
+            age: AgeBand = (
+                "elder"
+                if is_cold
+                else ("child" if m_i >= 2 and rng.random() < 0.4 else "adult")
+            )
+            members.append(
+                Member(
+                    id=f"G{g_idx}",
+                    age_band=age,
+                    wheelchair=is_wc,
+                    cold_sensitive=is_cold,
+                )
+            )
+            g_idx += 1
+        families.append(Family(id=f"F{idx + 1}", side=side, members=tuple(members)))
+
+    total_demand = sum(f.seat_demand for f in families)
+    target_capacity = max(total_demand + 2, int(round(total_demand / fill_ratio)))
+
+    # Generate table capacities summing to ~target_capacity
+    table_caps: list[int] = []
+    cap_sum = 0
+    while cap_sum < target_capacity:
+        c = rng.randint(table_capacity_min, table_capacity_max)
+        table_caps.append(c)
+        cap_sum += c
+    # Trim excess on last table if it overshoots target_capacity too much
+    if len(table_caps) >= 4 and cap_sum - target_capacity > 2:
+        over = cap_sum - target_capacity
+        if table_caps[-1] - over >= table_capacity_min:
+            table_caps[-1] -= over
+            cap_sum -= over
+
+    n_tables = len(table_caps)
     cols = max(3, int(math.ceil(math.sqrt(n_tables * 1.3))))
     rows = max(2, int(math.ceil(n_tables / cols)))
     spacing_x = 4.6
@@ -71,7 +131,6 @@ def generate_instance(
     height_m = round(max(20.0, margin_y * 2 + (rows - 1) * spacing_y + 4.0), 1)
 
     entrances = (Point(x=1.5, y=round(height_m / 2.0, 1)),)
-    # Stage / pillar obstacle on the right or top-center edge, away from table grid
     obstacles = (
         Obstacle(x=round(width_m - 3.5, 1), y=round(height_m * 0.35, 1), w=2.5, h=4.0),
     )
@@ -113,55 +172,8 @@ def generate_instance(
                 break
             tx = round(margin_x + c * spacing_x, 2)
             ty = round(margin_y + r * spacing_y, 2)
-            cap = rng.randint(table_capacity_min, table_capacity_max)
-            tables.append(Table(id=f"T{t_idx}", x=tx, y=ty, capacity=cap))
+            tables.append(Table(id=f"T{t_idx}", x=tx, y=ty, capacity=table_caps[t_idx - 1]))
             t_idx += 1
-
-    # Generate synthetic families summing to exactly n_guests
-    sizes: list[int] = []
-    total = 0
-    while total < n_guests:
-        s = _sample_family_size(rng)
-        if total + s > n_guests:
-            s = n_guests - total
-        sizes.append(s)
-        total += s
-
-    # Decide which families have cold-sensitive elders (~15%) and wheelchair users (~2%, min 1)
-    n_fams = len(sizes)
-    cold_indices = set(
-        rng.sample(range(n_fams), k=max(1, min(n_fams, int(round(0.15 * n_fams)))))
-    )
-    wc_count = max(1, int(round(0.02 * n_fams)))
-    # Prefer families with size <= 6 so seat_demand <= min table capacity
-    wc_candidates = [i for i, s in enumerate(sizes) if s <= table_capacity_min - 1]
-    if not wc_candidates:
-        wc_candidates = list(range(n_fams))
-    wc_indices = set(rng.sample(wc_candidates, k=min(wc_count, len(wc_candidates))))
-
-    families: list[Family] = []
-    g_idx = 1
-    for idx, fsize in enumerate(sizes):
-        side: SideType = "bride" if idx % 2 == 0 else "groom"
-        members: list[Member] = []
-        for m_i in range(fsize):
-            is_wc = (idx in wc_indices) and (m_i == 0)
-            is_cold = (idx in cold_indices) and (m_i == 0)
-            age: AgeBand = (
-                "elder"
-                if is_cold
-                else ("child" if m_i >= 2 and rng.random() < 0.4 else "adult")
-            )
-            members.append(
-                Member(
-                    id=f"G{g_idx}",
-                    age_band=age,
-                    wheelchair=is_wc,
-                    cold_sensitive=is_cold,
-                )
-            )
-            g_idx += 1
-        families.append(Family(id=f"F{idx + 1}", side=side, members=tuple(members)))
 
     config = Config()
     geo = compute_venue_geometry(

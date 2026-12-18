@@ -12,13 +12,14 @@ from solver.repair import RepairConfig, RepairResult, compute_move_metrics, repa
 from solver.validator import validate_plan
 
 
-def full_resolve(
+def _run_full_resolve(
     new_instance: Instance,
     prev_plan: Plan,
-    cfg: RepairConfig | None = None,
-    geometry: VenueGeometry | None = None,
+    cfg: RepairConfig | None,
+    geometry: VenueGeometry | None,
+    hint_plan: Plan | None,
+    strategy_name: str,
 ) -> RepairResult:
-    """Full CP-SAT re-solve from scratch (no warm-start hint from prev_plan, no move penalty)."""
     rcfg = cfg if cfg is not None else RepairConfig()
     geo = geometry if geometry is not None else compute_venue_geometry(new_instance)
     res = solve_static(
@@ -27,9 +28,10 @@ def full_resolve(
             time_limit_s=rcfg.time_limit_s,
             num_workers=rcfg.num_workers,
             random_seed=rcfg.random_seed,
+            record_trace=rcfg.record_trace,
         ),
         geometry=geo,
-        hint_plan=None,
+        hint_plan=hint_plan,
     )
     if res.plan is None or res.violations:
         return RepairResult(
@@ -40,7 +42,9 @@ def full_resolve(
             families_moved=None,
             soft_score=None,
             solve_time_s=res.solve_time_s,
-            violations=res.violations,
+            first_feasible_time_s=res.first_feasible_time_s,
+            solution_trace=res.solution_trace,
+            violations=res.violations if res.plan is not None else (),
         )
     w_moves, g_moved, f_moved = compute_move_metrics(new_instance, prev_plan, res.plan)
     s_score = compute_soft_score(new_instance, res.plan, geo)
@@ -49,7 +53,7 @@ def full_resolve(
         plan=Plan(
             assignments=res.plan.assignments,
             metadata={
-                "strategy": "full_resolve",
+                "strategy": strategy_name,
                 "status": res.status,
                 "solve_time_s": round(res.solve_time_s, 4),
                 "seed": rcfg.random_seed,
@@ -60,8 +64,43 @@ def full_resolve(
         families_moved=f_moved,
         soft_score=s_score,
         solve_time_s=res.solve_time_s,
+        first_feasible_time_s=res.first_feasible_time_s,
+        solution_trace=res.solution_trace,
         violations=(),
     )
+
+
+def naive_full_resolve(
+    new_instance: Instance,
+    prev_plan: Plan,
+    cfg: RepairConfig | None = None,
+    geometry: VenueGeometry | None = None,
+) -> RepairResult:
+    """Full CP-SAT re-solve from scratch (no warm-start from prev_plan, no move penalty)."""
+    return _run_full_resolve(
+        new_instance, prev_plan, cfg, geometry, hint_plan=None, strategy_name="naive_full_resolve"
+    )
+
+
+def full_resolve_hint(
+    new_instance: Instance,
+    prev_plan: Plan,
+    cfg: RepairConfig | None = None,
+    geometry: VenueGeometry | None = None,
+) -> RepairResult:
+    """Full CP-SAT re-solve warm-started from prev_plan, no move penalty."""
+    return _run_full_resolve(
+        new_instance,
+        prev_plan,
+        cfg,
+        geometry,
+        hint_plan=prev_plan,
+        strategy_name="full_resolve_hint",
+    )
+
+
+# Backwards-compatible alias
+full_resolve = naive_full_resolve
 
 
 def repair_full_hint(
@@ -104,7 +143,6 @@ def greedy_insertion(
         else:
             to_place.append(fam.id)
 
-    # Check if kept assignments violate must_separate or must_together; if so, unseat one side
     min_sep = new_instance.config.min_separation_m - 1e-9
     for sep in new_instance.constraints.must_separate:
         ta, tb = assignments.get(sep.a), assignments.get(sep.b)
@@ -135,7 +173,6 @@ def greedy_insertion(
             aff_adj[edge.a].append((edge.b, edge.w))
             aff_adj[edge.b].append((edge.a, edge.w))
 
-    # Place largest seat_demand first
     to_place = sorted(set(to_place), key=lambda fid: -fam_map[fid].seat_demand)
     for fid in to_place:
         fam = fam_map[fid]
@@ -180,6 +217,7 @@ def greedy_insertion(
     violations = tuple(validate_plan(new_instance, plan, geo))
     elapsed = time.perf_counter() - t0
     if violations:
+        # Explicit failure, never return an invalid plan
         return RepairResult(
             status="INFEASIBLE",
             plan=None,
@@ -188,7 +226,7 @@ def greedy_insertion(
             families_moved=None,
             soft_score=None,
             solve_time_s=elapsed,
-            violations=violations,
+            violations=(),
         )
     w_moves, g_moved, f_moved = compute_move_metrics(new_instance, prev_plan, plan)
     s_score = compute_soft_score(new_instance, plan, geo)
@@ -200,6 +238,7 @@ def greedy_insertion(
         families_moved=f_moved,
         soft_score=s_score,
         solve_time_s=elapsed,
+        first_feasible_time_s=elapsed,
         violations=(),
     )
 
@@ -217,7 +256,6 @@ def local_swap(
     allowed = compute_allowed_tables(new_instance, geo)
     rng = random.Random(rcfg.random_seed)
 
-    # Start from greedy_insertion if it succeeds; otherwise seed every family at an allowed table
     g_res = greedy_insertion(new_instance, prev_plan, rcfg, geo)
     if g_res.plan is not None:
         curr = dict(g_res.plan.assignments)
@@ -244,6 +282,7 @@ def local_swap(
     curr_plan = Plan(assignments=curr)
     curr_viols = len(validate_plan(new_instance, curr_plan, geo))
     curr_moves, _, _ = compute_move_metrics(new_instance, prev_plan, curr_plan)
+    swaps_improved = False
 
     budget = min(rcfg.time_limit_s, 1.5)
     max_iters = 400
@@ -253,7 +292,6 @@ def local_swap(
         if len(fam_ids) < 2:
             break
         if rng.random() < 0.5:
-            # 1-move
             fid = rng.choice(fam_ids)
             if len(allowed[fid]) <= 1:
                 continue
@@ -263,7 +301,6 @@ def local_swap(
             cand = dict(curr)
             cand[fid] = new_t
         else:
-            # 2-swap
             fa, fb = rng.sample(fam_ids, k=2)
             ta, tb = curr[fa], curr[fb]
             if ta == tb or tb not in allowed[fa] or ta not in allowed[fb]:
@@ -279,10 +316,15 @@ def local_swap(
             curr = cand
             curr_viols = cand_viols
             curr_moves = cand_moves
+            swaps_improved = True
 
     final_plan = Plan(
         assignments=curr,
-        metadata={"strategy": "local_swap", "seed": rcfg.random_seed},
+        metadata={
+            "strategy": "local_swap",
+            "seed": rcfg.random_seed,
+            "swaps_improved": swaps_improved,
+        },
     )
     violations = tuple(validate_plan(new_instance, final_plan, geo))
     elapsed = time.perf_counter() - t0
@@ -295,7 +337,7 @@ def local_swap(
             families_moved=None,
             soft_score=None,
             solve_time_s=elapsed,
-            violations=violations,
+            violations=(),
         )
     w_moves, g_moved, f_moved = compute_move_metrics(new_instance, prev_plan, final_plan)
     s_score = compute_soft_score(new_instance, final_plan, geo)
@@ -307,5 +349,6 @@ def local_swap(
         families_moved=f_moved,
         soft_score=s_score,
         solve_time_s=elapsed,
+        first_feasible_time_s=elapsed,
         violations=(),
     )

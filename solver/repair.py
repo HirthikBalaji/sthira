@@ -11,6 +11,7 @@ from solver.cpsat import (
     OBJ_SCALE,
     SolveStatus,
     _map_status,
+    _TraceCallback,
     compute_allowed_tables,
     compute_soft_score,
 )
@@ -25,6 +26,7 @@ class RepairConfig:
     num_workers: int = 2
     random_seed: int = 42
     lambda_move: float | None = None  # None -> lexicographic; float -> weighted Pareto mode
+    record_trace: bool = False
 
 
 @dataclass(frozen=True)
@@ -36,6 +38,8 @@ class RepairResult:
     families_moved: int | None
     soft_score: float | None
     solve_time_s: float
+    first_feasible_time_s: float | None = None
+    solution_trace: tuple[tuple[float, float], ...] = ()
     succeeded_k: int | str | None = None
     violations: tuple[Violation, ...] = ()
 
@@ -251,7 +255,7 @@ def _solve_subproblem(
         else const_move_cost
     )
 
-    # Soft terms for free families
+    # Soft terms for free families (with complete auxiliary hints)
     for idx, edge in enumerate(new_instance.constraints.affinity):
         a_free = edge.a in free_fids
         b_free = edge.b in free_fids
@@ -264,6 +268,9 @@ def _solve_subproblem(
                 z = model.new_bool_var(f"z_{idx}_{tid}")
                 model.add(z <= x[(edge.a, tid)])
                 model.add(z <= x[(edge.b, tid)])
+                ha = prev_plan.assignments.get(edge.a) == tid
+                hb = prev_plan.assignments.get(edge.b) == tid
+                model.add_hint(z, 1 if (ha and hb) else 0)
                 soft_terms.append(w_scaled * z)
         elif a_free:
             bt = fixed_assignments[edge.b]
@@ -286,6 +293,30 @@ def _solve_subproblem(
                     if bonus != 0:
                         soft_terms.append(bonus * x[(fid, tid)])
 
+    # Table fill imbalance penalty (consistent with compute_soft_score)
+    imb_w = round(new_instance.config.imbalance_penalty_weight * OBJ_SCALE)
+    unblocked = [t for t in new_instance.tables if not t.blocked]
+    if imb_w > 0 and unblocked:
+        total_demand = sum(f.seat_demand for f in new_instance.families)
+        target = round(total_demand / len(unblocked))
+        fixed_loads: dict[str, int] = {t.id: 0 for t in unblocked}
+        for fid, tid in fixed_assignments.items():
+            if tid in fixed_loads:
+                fixed_loads[tid] += fam_map[fid].seat_demand
+        for t in unblocked:
+            occ = free_by_table.get(t.id, [])
+            if occ:
+                free_load_e = sum(fam_map[fid].seat_demand * x[(fid, t.id)] for fid in occ)
+                excess = model.new_int_var(0, t.capacity, f"excess_{t.id}")
+                model.add(excess >= fixed_loads[t.id] + free_load_e - target)
+                hint_free_load = sum(
+                    fam_map[fid].seat_demand
+                    for fid in occ
+                    if prev_plan.assignments.get(fid) == t.id
+                )
+                model.add_hint(excess, max(0, fixed_loads[t.id] + hint_free_load - target))
+                soft_terms.append(-imb_w * excess)
+
     soft_expr: cp_model.LinearExprT = (
         cp_model.LinearExpr.sum(soft_terms) if soft_terms else 0
     )
@@ -293,13 +324,14 @@ def _solve_subproblem(
     solver = cp_model.CpSolver()
     solver.parameters.num_workers = cfg.num_workers
     solver.parameters.random_seed = cfg.random_seed
+    cb = _TraceCallback(t0=t0, scale=OBJ_SCALE, record_trace=cfg.record_trace)
 
     if cfg.lambda_move is not None:
         # Weighted Pareto mode
         lam = round(cfg.lambda_move * OBJ_SCALE)
         model.maximize(cp_model.LinearExpr.weighted_sum([soft_expr, move_expr], [1, -lam]))
         solver.parameters.max_time_in_seconds = max(0.05, time_budget_s)
-        cp_status = solver.solve(model)
+        cp_status = solver.solve(model, cb)
         status = _map_status(cp_status)
         if status not in ("OPTIMAL", "FEASIBLE"):
             return RepairResult(
@@ -310,6 +342,8 @@ def _solve_subproblem(
                 families_moved=None,
                 soft_score=None,
                 solve_time_s=time.perf_counter() - t0,
+                first_feasible_time_s=cb.first_feasible_time_s,
+                solution_trace=tuple(cb.trace),
             )
         final_assignments = dict(fixed_assignments)
         for fid in free_fids:
@@ -322,7 +356,7 @@ def _solve_subproblem(
         p1_budget = max(0.05, time_budget_s * 0.55)
         model.minimize(move_expr)
         solver.parameters.max_time_in_seconds = p1_budget
-        cp_status = solver.solve(model)
+        cp_status = solver.solve(model, cb)
         status = _map_status(cp_status)
         if status not in ("OPTIMAL", "FEASIBLE"):
             return RepairResult(
@@ -333,6 +367,8 @@ def _solve_subproblem(
                 families_moved=None,
                 soft_score=None,
                 solve_time_s=time.perf_counter() - t0,
+                first_feasible_time_s=cb.first_feasible_time_s,
+                solution_trace=tuple(cb.trace),
             )
 
         best_moves = int(round(solver.objective_value))
@@ -392,6 +428,8 @@ def _solve_subproblem(
             families_moved=None,
             soft_score=None,
             solve_time_s=elapsed,
+            first_feasible_time_s=cb.first_feasible_time_s,
+            solution_trace=tuple(cb.trace),
             succeeded_k=succeeded_k,
             violations=violations,
         )
@@ -405,6 +443,8 @@ def _solve_subproblem(
         families_moved=f_moved,
         soft_score=s_score,
         solve_time_s=elapsed,
+        first_feasible_time_s=cb.first_feasible_time_s,
+        solution_trace=tuple(cb.trace),
         succeeded_k=succeeded_k,
         violations=(),
     )
