@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sthira"
+version = "0.1.0"
+description = "Minimal-perturbation winter wedding seating engine with explainable infeasibility."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+dependencies = [
+    "ortools==9.15.6755",
+    "numpy==2.5.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "hypothesis==6.177.1",
+    "ruff==0.17.8",
+    "mypy==2.5.0",
+]
+bench = [
+    "pandas==3.1.2",
+    "matplotlib==3.11.2",
+    "scipy==1.18.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["solver*", "bench*"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
