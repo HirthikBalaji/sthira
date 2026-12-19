@@ -39,7 +39,7 @@ export const BenchmarkPage: React.FC = () => {
       <div className="charts-grid">
         <figure className="chart-card">
           <img src={`${import.meta.env.BASE_URL}results/pareto_quality_vs_moves.png`} alt="Quality vs Moves Pareto Sweep" />
-          <figcaption>Quality vs Moves Pareto Sweep (<code>repair_lns</code>)</figcaption>
+          <figcaption>Quality vs Moves Pareto Sweep (neighbourhood-widening repair)</figcaption>
         </figure>
         <figure className="chart-card">
           <img src={`${import.meta.env.BASE_URL}results/guests_moved_by_method.png`} alt="Guests Moved by Method" />

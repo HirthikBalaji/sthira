@@ -1,6 +1,14 @@
 import type { DemoScenario } from "./types";
 
 export const API_BASE_URL: string = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
+const API_KEY: string = (import.meta.env.VITE_API_KEY as string | undefined) ?? "";
+
+function apiHeaders(withJson = false): Record<string, string> {
+  const h: Record<string, string> = {};
+  if (withJson) h["Content-Type"] = "application/json";
+  if (API_KEY) h["x-api-key"] = API_KEY;
+  return h;
+}
 
 export async function fetchDemoScenario(): Promise<DemoScenario> {
   const base = import.meta.env.BASE_URL || "/";
@@ -22,10 +30,22 @@ export async function submitAwsJob(
 ): Promise<Record<string, unknown>> {
   const r = await fetch(`${baseUrl.replace(/\/$/, "")}/jobs`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: apiHeaders(true),
     body: JSON.stringify(payload),
   });
   if (!r.ok) throw new Error(`POST /jobs failed (${r.status})`);
+  return (await r.json()) as Record<string, unknown>;
+}
+
+export async function fetchAwsPlanVersion(
+  baseUrl: string,
+  planId: string,
+  version: number | string,
+): Promise<Record<string, unknown> | null> {
+  const r = await fetch(`${baseUrl.replace(/\/$/, "")}/plans/${planId}/versions/${version}`, {
+    headers: apiHeaders(false),
+  });
+  if (!r.ok) return null;
   return (await r.json()) as Record<string, unknown>;
 }
 
@@ -37,7 +57,9 @@ export async function pollAwsJob(
   const start = Date.now();
   let delayMs = 1000;
   while (Date.now() - start < timeoutMs) {
-    const r = await fetch(`${baseUrl.replace(/\/$/, "")}/jobs/${jobId}`);
+    const r = await fetch(`${baseUrl.replace(/\/$/, "")}/jobs/${jobId}`, {
+      headers: apiHeaders(false),
+    });
     if (r.status === 429) {
       await new Promise((res) => setTimeout(res, delayMs));
       delayMs = Math.min(delayMs * 2, 16000);

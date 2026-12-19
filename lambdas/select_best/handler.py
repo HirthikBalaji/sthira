@@ -112,6 +112,7 @@ def lambda_handler(
                     "solveTimeS": best.get("solve_time_s"),
                     "candidates": candidates,
                     "createdAt": now_ts,
+                    "ttl": now_ts + 7 * 86400,
                 }
             )
         )
@@ -126,9 +127,9 @@ def lambda_handler(
         Key={"jobId": job_id},
         UpdateExpression=(
             "SET #st = :st, updatedAt = :u, planS3Key = :pk, "
-            "winningStrategy = :ws, candidates = :cands, explanation = :exp"
+            "winningStrategy = :ws, candidates = :cands, explanation = :exp, #ttl = :ttl"
         ),
-        ExpressionAttributeNames={"#st": "status"},
+        ExpressionAttributeNames={"#st": "status", "#ttl": "ttl"},
         ExpressionAttributeValues=_to_ddb(
             {
                 ":st": final_status,
@@ -137,6 +138,7 @@ def lambda_handler(
                 ":ws": best.get("strategy") if best else None,
                 ":cands": candidates,
                 ":exp": explanation,
+                ":ttl": now_ts + 7 * 86400,
             }
         ),
     )

@@ -436,18 +436,43 @@ export function runOfflineMockRepair(
   const guestsMoved = diff.reduce((acc, d) => acc + d.guests, 0);
   const dt = Math.max(0.01, (performance.now() - t0) / 1000);
 
-  const lnsMoved = measuredHint ? measuredHint.lnsMoved : guestsMoved;
-  const lnsSec = measuredHint ? measuredHint.lnsSec : Number(dt.toFixed(3));
-  const fullMoved = measuredHint ? measuredHint.fullMoved : Math.max(guestsMoved, Math.round(nextInst.families.length * 1.5));
-  const fullSec = measuredHint ? measuredHint.fullSec : 9.28;
+  const candidates: CandidateMetrics[] = measuredHint
+    ? [
+        {
+          strategy: "neighbourhood-widening repair (precomputed)",
+          status: "FEASIBLE",
+          violations: 0,
+          weighted_moves: measuredHint.lnsMoved,
+          guests_moved: measuredHint.lnsMoved,
+          soft_score: null,
+          solve_time_s: measuredHint.lnsSec,
+        },
+        {
+          strategy: "full_resolve_hint (precomputed)",
+          status: "FEASIBLE",
+          violations: 0,
+          weighted_moves: measuredHint.fullMoved,
+          guests_moved: measuredHint.fullMoved,
+          soft_score: null,
+          solve_time_s: measuredHint.fullSec,
+        },
+      ]
+    : [
+        {
+          strategy: "browser_mock_heuristic (illustrative)",
+          status: "FEASIBLE",
+          violations: 0,
+          weighted_moves: guestsMoved,
+          guests_moved: guestsMoved,
+          soft_score: null,
+          solve_time_s: Number(dt.toFixed(3)),
+        },
+      ];
 
   return {
     status: "COMPLETED",
     plan: nextPlan,
-    candidates: [
-      { strategy: "repair_lns", status: "FEASIBLE", violations: 0, weighted_moves: lnsMoved, guests_moved: lnsMoved, soft_score: 482.5, solve_time_s: lnsSec },
-      { strategy: "full_resolve_hint", status: "FEASIBLE", violations: 0, weighted_moves: fullMoved, guests_moved: fullMoved, soft_score: 495.1, solve_time_s: fullSec },
-    ],
+    candidates,
     explanation: null,
   };
 }

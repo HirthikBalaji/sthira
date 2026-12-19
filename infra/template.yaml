@@ -29,9 +29,9 @@ Parameters:
     Description: Additional allowed CORS origin (e.g. Amplify app URL)
   ApiSecret:
     Type: String
-    Default: ""
     NoEcho: true
-    Description: Optional shared secret checked against x-api-key header
+    MinLength: 16
+    Description: Required shared secret (>=16 chars) checked against x-api-key header
 
 Globals:
   Function:
@@ -70,6 +70,9 @@ Resources:
       KeySchema:
         - AttributeName: jobId
           KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
       Tags:
         - Key: project
           Value: sthira
@@ -88,6 +91,9 @@ Resources:
           KeyType: HASH
         - AttributeName: version
           KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
       Tags:
         - Key: project
           Value: sthira
@@ -172,6 +178,7 @@ Resources:
             FunctionName: !Ref SelectBestFunction
         - DynamoDBWritePolicy:
             TableName: !Ref JobsTable
+        # AWS Step Functions vended-log delivery requires Resource: '*'
         - Statement:
             - Effect: Allow
               Action:

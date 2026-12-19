@@ -29,8 +29,8 @@ At **400 guests (`tight`, ~93–95% seat occupancy, 100 events; 1 provably infea
 | `greedy_insertion` | 41 / 100 | 0 | 2.0 [2.0, 3.0] | 6.0 | 9.2% | 0.023 / 0.036 |
 | `local_swap` | 52 / 100 | 0 | 3.0 [2.0, 4.0] | 8.9 | 9.91% | 0.101 / 0.146 |
 
-- **Headline result:** `repair_lns` cuts guests moved by **>95% versus full re-solve** (`3.0` vs `200.0–383.0`), while `greedy_insertion` fails **59%** (`41/100` succeed) and `local_swap` fails **48%** (`52/100` succeed) of `tight` `n=400` events. Local benchmark median latency is `0.065 s`; on AWS, Lambda solver median is **`0.0297 s` (`~0.03 s`)**, **API-level** end-to-end latency is **`1.88 s` (`~1.9 s`)** `p50` (21 calls), and **UI-level** pre-warmed rehearsal wall time is **`3.4–4.5 s`** for late RSVP (`~6 s` for infeasible explain).
-- *(The 1 failed event in `repair_lns` / `full_resolve_hint` at `n=400 tight` is `seed=17, step=4, CHANGE_ZONE`: a true `INFEASIBLE` instance solved in 0.022 s. Across all 600 events, all 57 `repair_lns` failures are provably `INFEASIBLE` events where all 6 methods fail.)*
+- **Headline result:** Neighbourhood-widening repair (`repair_lns`) cuts guests moved by **>95% versus full re-solve** (`3.0` vs `200.0–383.0`), while `greedy_insertion` fails **59%** (`41/100` succeed) and `local_swap` fails **48%** (`52/100` succeed) of `tight` `n=400` events. `repair_full_hint` reaches the **same median moves** (`3.0` vs `3.0` at `n=400 tight`, `0.0` vs `0.0` at `n=400 normal`); the neighbourhood restriction mainly cuts latency (`0.065 s` p50 / `1.318 s` p95 vs `0.937 s` p50 / `1.587 s` p95 locally; `0.0297 s` p50 / `0.0429 s` p95 vs `0.8901 s` p50 / `0.9943 s` p95 on AWS Lambda). End-to-end **API-level** latency is **`1.88 s` p50 / `2.92 s` p95** (21 calls), and **UI-level** pre-warmed rehearsal wall time is **`3.4–4.5 s`** for late RSVP (`~6 s` for infeasible explain).
+- *(Note: `succeeded_k` was not recorded in `results/bench_full.json`, so per-event winning hop counts are not broken out. The 1 failed event in `repair_lns` / `full_resolve_hint` at `n=400 tight` is `seed=17, step=4, CHANGE_ZONE`: a true `INFEASIBLE` instance solved in 0.022 s. Across all 600 events, all 57 `repair_lns` failures are provably `INFEASIBLE` events where all 6 methods fail.)*
 
 | Guests Moved by Method (`n=400`) | Quality vs. Moves Pareto Sweep |
 | :---: | :---: |
@@ -79,7 +79,7 @@ npm run dev
 sam validate --template-file infra/template.yaml --lint
 sam build --template-file infra/template.yaml
 python infra/build_zips.py
-sam deploy --template-file .aws-sam/build/template.yaml --stack-name sthira-stack --resolve-s3 --capabilities CAPABILITY_IAM
+sam deploy --template-file .aws-sam/build/template.yaml --stack-name sthira-stack --resolve-s3 --capabilities CAPABILITY_IAM --guided
 ```
 
 ## Repository Map
@@ -100,8 +100,16 @@ sam deploy --template-file .aws-sam/build/template.yaml --stack-name sthira-stac
 - **800-guest static solve latency (secondary):** At ~48k variables, CP-SAT needs `9.1–12.2 s` just to find its first feasible incumbent and requires a longer budget (`60 s`).
 - **Single-threaded CP-SAT:** At 400 guests, `num_workers = 1` fails to find a feasible solution within `8 s` (`10/10 UNKNOWN`), requiring `>= 2` vCPUs (hence 3008 MB / `SOLVER_WORKERS=2` on Lambda).
 - **Loose dual bounds:** At 200+ guests, the sparse-affinity linearization produces a loose LP relaxation bound, so quality gaps are measured against a long-run reference rather than a proven optimum.
-- **LNS `k=1` vs full-venue greedy:** On rare `ADD_FAMILY` events, `repair_lns` at `k=1` searches only the 5 nearest tables, whereas `greedy_insertion` scans all ~50 tables.
+- **Neighbourhood-widening (`k=1`) vs full-venue greedy:** On rare `ADD_FAMILY` events, `repair_lns` at `k=1` searches only the 5 nearest tables, whereas `greedy_insertion` scans all ~50 tables.
 - **Multi-worker non-determinism:** Instance/event generation is seeded, but CP-SAT with `num_workers > 1` is non-deterministic across runs due to parallel search interleaving (see `results/n400_tight_seed17_step4.json`).
+
+## Known Limitations & Future Work
+
+- **21-call sequential smoke test only:** Live AWS latency was measured sequentially over 21–22 calls; high-concurrency load testing beyond `MapMaxConcurrency = 3` (account quota = `10`) is untested.
+- **No CI/CD pipeline:** Tests, `sam build`, and GitHub Pages builds are run manually rather than via GitHub Actions.
+- **No CloudWatch alarms or DLQs:** Structured logs have 7-day retention, but automated failure alarms and Step Functions/Lambda dead-letter queues are not configured.
+- **Amazon Cognito not used:** API access uses a shared `x-api-key` secret (`ApiSecret`, required at deploy) rather than per-user Cognito JWT authentication.
+- **Periodic full re-optimisation not automated:** Sequential repair drift (`8.88% -> 15.74%`) is documented and mitigated manually via `compare=true`, not via an automatic scheduled/threshold re-optimisation trigger.
 
 ## AI Coding Tools Used
 
@@ -115,4 +123,4 @@ See [NOTICE.md](NOTICE.md).
 
 - **Anandhappriya S (Team Leader):** Designed and authored the core optimisation and constraint-engineering foundation behind Sthira (`solver/`), including the domain schema, venue-geometry scoring (draught/heater proximity and grid-inflated BFS wheelchair reachability), sparse CP-SAT formulation (`H1–H8` hard constraints with pre-filtered `(family, table)` variables and linearized sparse affinities), deterministic conflict-core shrinking and single-constraint relaxation suggestions (`explain.py`), and the solver-independent hard-constraint validator (`validator.py`).
 
-- **Hirthik Balaji:** Architected and deployed the AWS serverless backend (`infra/`, `lambdas/`)—API Gateway HTTP API, Step Functions Standard parallel portfolio, S3 artifact-pointer storage, DynamoDB metadata/version tracking, CloudWatch structured logging, and Linux-wheel `x86_64` Lambda zip packaging (`241.35 MB`)—and drove end-to-end solver performance optimisation, including neighbourhood-scoped LNS repair with residual capacities, complete-variable warm-start hinting, and narrowing the default repair portfolio to achieve `~0.03 s` Lambda solve times and `1.88 s` `p50` API latency.
+- **Hirthik Balaji:** Architected and deployed the AWS serverless backend (`infra/`, `lambdas/`)—API Gateway HTTP API, Step Functions Standard parallel portfolio, S3 artifact-pointer storage, DynamoDB metadata/version tracking, CloudWatch structured logging, and Linux-wheel `x86_64` Lambda zip packaging (`241.35 MB`)—and drove end-to-end solver performance optimisation, including neighbourhood-widening repair with residual capacities, complete-variable warm-start hinting, and narrowing the default repair portfolio to achieve `~0.03 s` Lambda solve times and `1.88 s` `p50` API latency.

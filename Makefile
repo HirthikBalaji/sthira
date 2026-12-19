@@ -35,8 +35,9 @@ docs-numbers:
 	$(PYTHON) -m bench.analyze --in results/bench_full.json --update-doc docs/BENCHMARK.md
 
 deploy:
-	sam build --template-file infra/template.yaml --use-container
-	sam deploy --guided --resolve-image-repos
+	sam build --template-file infra/template.yaml
+	$(PYTHON) infra/build_zips.py
+	sam deploy --guided --capabilities CAPABILITY_IAM
 
 destroy:
 	sam delete --stack-name $${AWS_STACK_NAME:-sthira-stack}

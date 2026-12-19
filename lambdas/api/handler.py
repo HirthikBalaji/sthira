@@ -5,6 +5,7 @@ from __future__ import annotations
 import hmac
 import json
 import os
+import re
 import time
 import uuid
 from decimal import Decimal
@@ -53,14 +54,26 @@ class _DecimalEncoder(json.JSONEncoder):
         return super().default(o)
 
 
+_PLAN_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+
+
+def _valid_s3_key(key: str, prefix: str) -> bool:
+    return key.startswith(prefix) and key.endswith(".json") and ".." not in key
+
+
+def _is_not_found(exc: Exception) -> bool:
+    resp = getattr(exc, "response", None)
+    if isinstance(resp, dict):
+        code = resp.get("Error", {}).get("Code", "")
+        return code in ("NoSuchKey", "404", "NotFound")
+    return "NoSuchKey" in str(exc)
+
+
 def _resp(status: int, body: Any) -> dict[str, Any]:
     return {
         "statusCode": status,
         "headers": {
             "Content-Type": "application/json",
-            "Access-Control-Allow-Origin": "*",
-            "Access-Control-Allow-Headers": "Content-Type",
-            "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
         },
         "body": json.dumps(body, cls=_DecimalEncoder),
     }
@@ -101,12 +114,22 @@ def lambda_handler(
 
     body: dict[str, Any] = {}
     if event.get("body"):
-        body = json.loads(event["body"])
+        try:
+            parsed = json.loads(event["body"])
+        except json.JSONDecodeError:
+            return _resp(400, {"error": "Invalid JSON body"})
+        if not isinstance(parsed, dict):
+            return _resp(400, {"error": "JSON body must be an object"})
+        body = parsed
 
     if method == "POST" and raw_path == "/instances/generate":
         n_guests = int(body.get("n_guests", 400))
+        if not (10 <= n_guests <= 800):
+            return _resp(400, {"error": "n_guests must be between 10 and 800"})
         seed = int(body.get("seed", 42))
         fill_ratio = float(body.get("fill_ratio", 0.82))
+        if not (0.3 <= fill_ratio <= 0.98):
+            return _resp(400, {"error": "fill_ratio must be between 0.3 and 0.98"})
         inst = generate_instance(n_guests=n_guests, seed=seed, fill_ratio=fill_ratio)
         instance_id = f"inst-{uuid.uuid4().hex[:12]}"
         instance_key = f"instances/{instance_id}.json"
@@ -131,12 +154,18 @@ def lambda_handler(
     if method == "POST" and raw_path == "/jobs":
         job_id = f"job-{uuid.uuid4().hex[:12]}"
         plan_id = str(body.get("plan_id") or f"plan-{uuid.uuid4().hex[:10]}")
+        if not _PLAN_ID_RE.match(plan_id):
+            return _resp(400, {"error": "Invalid plan_id format"})
         version = int(body.get("version", 1))
-        time_limit_s = float(body.get("time_limit_s", 10.0))
+        if not (1 <= version <= 10000):
+            return _resp(400, {"error": "version must be between 1 and 10000"})
+        time_limit_s = min(60.0, max(1.0, float(body.get("time_limit_s", 10.0))))
 
         # Resolve instance: either instance_key, inline instance dict, or seeded generate
         if body.get("instance_key"):
             instance_key = str(body["instance_key"])
+            if not _valid_s3_key(instance_key, "instances/"):
+                return _resp(400, {"error": "Invalid instance_key prefix"})
         elif body.get("instance"):
             inst = Instance.from_dict(body["instance"])
             instance_key = f"instances/{job_id}.json"
@@ -148,8 +177,12 @@ def lambda_handler(
             )
         else:
             n_guests = int(body.get("n_guests", 400))
+            if not (10 <= n_guests <= 800):
+                return _resp(400, {"error": "n_guests must be between 10 and 800"})
             seed = int(body.get("seed", 42))
             fill_ratio = float(body.get("fill_ratio", 0.82))
+            if not (0.3 <= fill_ratio <= 0.98):
+                return _resp(400, {"error": "fill_ratio must be between 0.3 and 0.98"})
             inst = generate_instance(n_guests=n_guests, seed=seed, fill_ratio=fill_ratio)
             instance_key = f"instances/{job_id}.json"
             s3.put_object(
@@ -160,6 +193,10 @@ def lambda_handler(
             )
 
         prev_plan_key = body.get("prev_plan_key")
+        if prev_plan_key is not None:
+            prev_plan_key = str(prev_plan_key)
+            if not _valid_s3_key(prev_plan_key, "plans/"):
+                return _resp(400, {"error": "Invalid prev_plan_key prefix"})
         if not prev_plan_key and body.get("prev_plan"):
             prev_plan_key = f"plans/{plan_id}/v{max(0, version - 1)}_prev.json"
             s3.put_object(
@@ -172,7 +209,12 @@ def lambda_handler(
         if change_event is not None:
             # Validate event schema early and persist updated instance for next version
             ev = event_from_dict(change_event)
-            obj = s3.get_object(Bucket=bucket, Key=instance_key)
+            try:
+                obj = s3.get_object(Bucket=bucket, Key=instance_key)
+            except Exception as exc:
+                if _is_not_found(exc):
+                    return _resp(404, {"error": "Instance not found", "instance_key": instance_key})
+                raise
             base_inst = Instance.from_dict(json.loads(obj["Body"].read().decode("utf-8")))
             _ = apply_event(base_inst, ev)  # validates references
 
@@ -211,18 +253,28 @@ def lambda_handler(
         ]
 
         now_ts = int(time.time())
-        jobs_table.put_item(
-            Item={
-                "jobId": job_id,
-                "planId": plan_id,
-                "version": version,
-                "status": "QUEUED",
-                "instanceS3Key": instance_key,
-                "prevPlanS3Key": prev_plan_key or "",
-                "createdAt": now_ts,
-                "updatedAt": now_ts,
-            }
-        )
+        ttl_ts = now_ts + 7 * 86400
+        try:
+            jobs_table.put_item(
+                Item={
+                    "jobId": job_id,
+                    "planId": plan_id,
+                    "version": version,
+                    "status": "QUEUED",
+                    "instanceS3Key": instance_key,
+                    "prevPlanS3Key": prev_plan_key or "",
+                    "createdAt": now_ts,
+                    "updatedAt": now_ts,
+                    "ttl": ttl_ts,
+                },
+                ConditionExpression="attribute_not_exists(jobId)",
+            )
+        except Exception as exc:
+            resp = getattr(exc, "response", None)
+            err_code = resp.get("Error", {}).get("Code") if isinstance(resp, dict) else ""
+            if err_code == "ConditionalCheckFailedException":
+                return _resp(409, {"error": "Job already exists", "job_id": job_id})
+            raise
 
         sfn_input = {
             "bucket": bucket,
@@ -269,7 +321,12 @@ def lambda_handler(
             if not item:
                 return _resp(404, {"error": "Plan version not found"})
             if item.get("planS3Key"):
-                obj = s3.get_object(Bucket=bucket, Key=str(item["planS3Key"]))
+                try:
+                    obj = s3.get_object(Bucket=bucket, Key=str(item["planS3Key"]))
+                except Exception as exc:
+                    if _is_not_found(exc):
+                        return _resp(404, {"error": "Plan artifact not found or expired"})
+                    raise
                 item["plan"] = json.loads(obj["Body"].read().decode("utf-8"))
             return _resp(200, item)
         from boto3.dynamodb.conditions import Key

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { API_BASE_URL, fetchDemoScenario, pollAwsJob, submitAwsJob } from "./api";
+import { API_BASE_URL, fetchAwsPlanVersion, fetchDemoScenario, pollAwsJob, submitAwsJob } from "./api";
 import { BenchmarkPage } from "./components/BenchmarkPage";
 import { FloorPlanSvg } from "./components/FloorPlanSvg";
 import {
@@ -75,11 +75,12 @@ export const App: React.FC = () => {
         let newPlan: PlanVersion["plan"] = activeVersion.plan;
         let guestsMoved = 0;
         if (done.status === "COMPLETED" && done.planId && done.version != null) {
-          const verRes = await fetch(
-            `${API_BASE_URL.replace(/\/$/, "")}/plans/${done.planId}/versions/${done.version}`,
+          const verData = await fetchAwsPlanVersion(
+            API_BASE_URL,
+            String(done.planId),
+            String(done.version),
           );
-          if (verRes.ok) {
-            const verData = (await verRes.json()) as Record<string, unknown>;
+          if (verData) {
             if (verData.plan) newPlan = verData.plan as PlanVersion["plan"];
             if (verData.guestsMoved != null) guestsMoved = Number(verData.guestsMoved);
           }
@@ -205,7 +206,7 @@ export const App: React.FC = () => {
 
       {apiMode === "mock" && (
         <div className="mock-banner" role="status">
-          Running in <strong>Offline Mock Mode</strong> (public build without live AWS API).
+          Running in <strong>Offline Mock Mode</strong> — browser heuristic only; does not run CP-SAT or AWS.
         </div>
       )}
       {error && <div className="alert error">{error}</div>}

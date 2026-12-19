@@ -3,7 +3,7 @@
 - **Account ID:** `<REDACTED_ACCOUNT_ID>`
 - **Region:** `ap-south-1`
 - **Stack Name:** `sthira-stack`
-- **ApiUrl:** `https://tfvsisj0fe.execute-api.ap-south-1.amazonaws.com`
+- **ApiUrl:** `<REDACTED_API_URL>`
 - **BucketName:** `sthira-stack-artifactsbucket-wbv4pjuvzwke`
 - **SolveFunctionName:** `sthira-stack-SolveFunction-73KUXBBTfyeF`
 - **StateMachineArn:** `arn:aws:states:ap-south-1:<REDACTED_ACCOUNT_ID>:stateMachine:SthiraStateMachine-zSUsEOghNMXh`

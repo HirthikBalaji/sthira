@@ -1,6 +1,6 @@
 # Sthira — AWS Deployment Guide
 
-> **Note:** Initial testing on a locked-down Workshop Studio role (`WSParticipantRole`) hit `AccessDenied` on `ecr:GetAuthorizationToken` and `s3:CreateBucket`. The live deployment and 21-call smoke test were run on a personal AWS account (`ap-south-1`, Lambda concurrency quota = `10`, `MapMaxConcurrency = 3`) using the Python 3.12 zip template ([infra/template.yaml](file:///C:/Users/Suz%20Machine%20Tech/Documents/Projects/AWS_WINTER_HACKS_2026/infra/template.yaml)). For personal accounts that prefer the ECR container image variant, use [infra/template-container.yaml](file:///C:/Users/Suz%20Machine%20Tech/Documents/Projects/AWS_WINTER_HACKS_2026/infra/template-container.yaml).
+> **Note:** Initial testing on a locked-down Workshop Studio role (`WSParticipantRole`) hit `AccessDenied` on `ecr:GetAuthorizationToken` and `s3:CreateBucket`. The live deployment and smoke tests were run on a personal AWS account (`ap-south-1`, Lambda concurrency quota = `10`, `MapMaxConcurrency = 3`) using the Python 3.12 zip template ([infra/template.yaml](infra/template.yaml)). For personal accounts that prefer the ECR container image variant, use [infra/template-container.yaml](infra/template-container.yaml).
 
 Follow these commands in order. Items marked **`<YOUR_INPUT>`** require your input.
 
@@ -26,13 +26,14 @@ Ensure Docker Desktop is running, then run:
 
 ```powershell
 sam validate --template-file infra/template.yaml --lint
-sam build --template-file infra/template.yaml --use-container
+sam build --template-file infra/template.yaml
+python infra/build_zips.py
 ```
 
 ## 3. Deploy Backend (`sam deploy --guided`)
 
 ```powershell
-sam deploy --guided --resolve-image-repos
+sam deploy --template-file .aws-sam/build/template.yaml --stack-name sthira-stack --resolve-s3 --capabilities CAPABILITY_IAM --guided
 ```
 
 Enter these parameter values when prompted:
@@ -43,7 +44,7 @@ Enter these parameter values when prompted:
 - **Parameter `MapMaxConcurrency`:** `3`
 - **Parameter `LambdaArch`:** `x86_64` (use `arm64` on Apple Silicon)
 - **Parameter `AmplifyOrigin`:** `http://localhost:5173` (updated in Step 6 after frontend deploy)
-- **Parameter `ApiSecret`:** `<YOUR_INPUT>` (any strong random string for `x-api-key`; leave empty only for temporary open testing)
+- **Parameter `ApiSecret`:** `<YOUR_INPUT>` (required `>= 16` char shared secret for `x-api-key`)
 - **Confirm changes before deploy:** `Y`
 - **Allow SAM CLI IAM role creation:** `Y`
 - **Disable rollback:** `N`
@@ -68,7 +69,7 @@ $env:STHIRA_API_KEY = "<YOUR_API_SECRET>"
 ### Option A: AWS Amplify Hosting
 1. Connect the GitHub repository (`HirthikBalaji/sthira`) in **AWS Amplify Console**.
 2. Set app root to `web`, build command `npm ci && npm run build`, output directory `dist`.
-3. Add environment variable `VITE_API_BASE_URL=<ApiUrl>`.
+3. Add environment variables `VITE_API_BASE_URL=<ApiUrl>` and `VITE_API_KEY=<YOUR_API_SECRET>`.
 4. Deploy and copy the Amplify URL (e.g. `https://master.<appId>.amplifyapp.com`).
 
 ### Option B: S3 + CloudFront Fallback

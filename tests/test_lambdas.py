@@ -32,7 +32,7 @@ class FakeS3:
 
     def get_object(self, Bucket: str, Key: str) -> dict[str, Any]:
         if (Bucket, Key) not in self.objects:
-            raise KeyError(f"Missing S3 key: {Bucket}/{Key}")
+            raise KeyError(f"NoSuchKey: {Bucket}/{Key}")
         return {"Body": io.BytesIO(self.objects[(Bucket, Key)])}
 
 
@@ -41,8 +41,12 @@ class FakeTable:
         self.key_fields = key_fields
         self.rows: dict[tuple[Any, ...], dict[str, Any]] = {}
 
-    def put_item(self, Item: dict[str, Any]) -> dict[str, Any]:
+    def put_item(
+        self, Item: dict[str, Any], ConditionExpression: str | None = None
+    ) -> dict[str, Any]:
         k = tuple(Item[f] for f in self.key_fields)
+        if ConditionExpression and k in self.rows:
+            raise RuntimeError("ConditionalCheckFailedException")
         self.rows[k] = dict(Item)
         return {}
 
@@ -228,9 +232,21 @@ def test_api_solve_select_best_end_to_end_mocked() -> None:
     assert get_v["statusCode"] == 200
     assert "plan" in json.loads(get_v["body"])
 
-    # 7. Shared-secret check returns 401 when API_SECRET is set and x-api-key mismatches
-    os.environ["API_SECRET"] = "test-secret-123"
+    # 7. Shared-secret check returns 401 when API_SECRET is set and x-api-key is missing/wrong
+    os.environ["API_SECRET"] = "test-secret-123456"
     try:
+        missing_key = api_mod.lambda_handler(
+            {
+                "requestContext": {"http": {"method": "GET"}},
+                "rawPath": f"/jobs/{sfn_in2['job_id']}",
+                "headers": {},
+            },
+            s3_client=s3,
+            ddb_resource=ddb,
+            sfn_client=sfn,
+        )
+        assert missing_key["statusCode"] == 401
+        assert "Access-Control-Allow-Origin" not in missing_key["headers"]
         unauth = api_mod.lambda_handler(
             {
                 "requestContext": {"http": {"method": "GET"}},
@@ -246,8 +262,8 @@ def test_api_solve_select_best_end_to_end_mocked() -> None:
             {
                 "requestContext": {"http": {"method": "GET"}},
                 "rawPath": f"/jobs/{sfn_in2['job_id']}",
-                "pathParameters": {"id": sfn_in2["job_id"]},
-                "headers": {"X-Api-Key": "test-secret-123"},
+                "pathParameters": {"id": sfn_in2['job_id']},
+                "headers": {"X-Api-Key": "test-secret-123456"},
             },
             s3_client=s3,
             ddb_resource=ddb,
@@ -256,3 +272,50 @@ def test_api_solve_select_best_end_to_end_mocked() -> None:
         assert auth["statusCode"] == 200
     finally:
         os.environ.pop("API_SECRET", None)
+
+    # 8. Input validation: malformed JSON -> 400, bad n_guests/prefix -> 400, NoSuchKey -> 404
+    bad_json = api_mod.lambda_handler(
+        {"requestContext": {"http": {"method": "POST"}}, "rawPath": "/jobs", "body": "{bad"},
+        s3_client=s3,
+        ddb_resource=ddb,
+        sfn_client=sfn,
+    )
+    assert bad_json["statusCode"] == 400
+    bad_guests = api_mod.lambda_handler(
+        {
+            "requestContext": {"http": {"method": "POST"}},
+            "rawPath": "/instances/generate",
+            "body": json.dumps({"n_guests": 5000}),
+        },
+        s3_client=s3,
+        ddb_resource=ddb,
+        sfn_client=sfn,
+    )
+    assert bad_guests["statusCode"] == 400
+    bad_prefix = api_mod.lambda_handler(
+        {
+            "requestContext": {"http": {"method": "POST"}},
+            "rawPath": "/jobs",
+            "body": json.dumps({"instance_key": "plans/escape.json"}),
+        },
+        s3_client=s3,
+        ddb_resource=ddb,
+        sfn_client=sfn,
+    )
+    assert bad_prefix["statusCode"] == 400
+    missing_s3 = api_mod.lambda_handler(
+        {
+            "requestContext": {"http": {"method": "POST"}},
+            "rawPath": "/jobs",
+            "body": json.dumps(
+                {
+                    "instance_key": "instances/does-not-exist.json",
+                    "change_event": {"kind": "BLOCK_TABLE", "table_id": "T1"},
+                }
+            ),
+        },
+        s3_client=s3,
+        ddb_resource=ddb,
+        sfn_client=sfn,
+    )
+    assert missing_s3["statusCode"] == 404

@@ -1,7 +1,7 @@
 [
   {
     "OutputKey": "ApiUrl",
-    "OutputValue": "https://tfvsisj0fe.execute-api.ap-south-1.amazonaws.com",
+    "OutputValue": "<REDACTED_API_URL>",
     "Description": "HTTP API base URL"
   },
   {
