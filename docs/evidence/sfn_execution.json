@@ -1,6 +1,6 @@
 {
-  "executionArn": "arn:aws:states:ap-south-1:653848402055:execution:SthiraStateMachine-zSUsEOghNMXh:job-d4e6b72bc4f2",
-  "stateMachineArn": "arn:aws:states:ap-south-1:653848402055:stateMachine:SthiraStateMachine-zSUsEOghNMXh",
+  "executionArn": "arn:aws:states:ap-south-1:<REDACTED_ACCOUNT_ID>:execution:SthiraStateMachine-zSUsEOghNMXh:job-d4e6b72bc4f2",
+  "stateMachineArn": "arn:aws:states:ap-south-1:<REDACTED_ACCOUNT_ID>:stateMachine:SthiraStateMachine-zSUsEOghNMXh",
   "name": "job-d4e6b72bc4f2",
   "status": "SUCCEEDED",
   "startDate": "2026-12-19T12:50:22.311000+05:30",

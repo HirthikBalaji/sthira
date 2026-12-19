@@ -14,6 +14,6 @@
   },
   {
     "OutputKey": "StateMachineArn",
-    "OutputValue": "arn:aws:states:ap-south-1:653848402055:stateMachine:SthiraStateMachine-zSUsEOghNMXh"
+    "OutputValue": "arn:aws:states:ap-south-1:<REDACTED_ACCOUNT_ID>:stateMachine:SthiraStateMachine-zSUsEOghNMXh"
   }
 ]

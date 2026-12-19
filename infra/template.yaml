@@ -25,7 +25,7 @@ Parameters:
     AllowedValues: [x86_64, arm64]
   AmplifyOrigin:
     Type: String
-    Default: http://localhost:5173
+    Default: http://127.0.0.1:5173
     Description: Additional allowed CORS origin (e.g. Amplify app URL)
   ApiSecret:
     Type: String

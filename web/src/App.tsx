@@ -67,18 +67,38 @@ export const App: React.FC = () => {
       if (apiMode === "aws" && API_BASE_URL) {
         const sub = await submitAwsJob(API_BASE_URL, {
           instance: activeVersion.instance,
+          prev_plan: activeVersion.plan,
           change_event: ev,
           version: versions.length + 1,
         });
         const done = await pollAwsJob(API_BASE_URL, String(sub.job_id));
+        let newPlan: PlanVersion["plan"] = activeVersion.plan;
+        let guestsMoved = 0;
+        if (done.status === "COMPLETED" && done.planId && done.version != null) {
+          const verRes = await fetch(
+            `${API_BASE_URL.replace(/\/$/, "")}/plans/${done.planId}/versions/${done.version}`,
+          );
+          if (verRes.ok) {
+            const verData = (await verRes.json()) as Record<string, unknown>;
+            if (verData.plan) newPlan = verData.plan as PlanVersion["plan"];
+            if (verData.guestsMoved != null) guestsMoved = Number(verData.guestsMoved);
+          }
+        }
+        const diff =
+          done.status === "COMPLETED" && newPlan !== null
+            ? computeDiff(nextInst, activeVersion.plan, newPlan)
+            : [];
+        if (done.status === "COMPLETED" && guestsMoved === 0 && diff.length > 0) {
+          guestsMoved = diff.reduce((s, d) => s + d.guests, 0);
+        }
         const nextVer: PlanVersion = {
           version: versions.length + 1,
           label,
           instance: nextInst,
-          plan: activeVersion.plan,
+          plan: done.status === "COMPLETED" ? newPlan : null,
           status: (done.status as PlanVersion["status"]) ?? "FAILED",
-          diff: [],
-          guestsMoved: Number(done.guestsMoved ?? 0),
+          diff,
+          guestsMoved,
           candidates: (done.candidates as PlanVersion["candidates"]) ?? [],
           explanation: (done.explanation as PlanVersion["explanation"]) ?? null,
         };
@@ -183,6 +203,11 @@ export const App: React.FC = () => {
         </nav>
       </header>
 
+      {apiMode === "mock" && (
+        <div className="mock-banner" role="status">
+          Running in <strong>Offline Mock Mode</strong> (public build without live AWS API).
+        </div>
+      )}
       {error && <div className="alert error">{error}</div>}
 
       {tab === "benchmark" ? (

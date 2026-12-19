@@ -160,6 +160,14 @@ def lambda_handler(
             )
 
         prev_plan_key = body.get("prev_plan_key")
+        if not prev_plan_key and body.get("prev_plan"):
+            prev_plan_key = f"plans/{plan_id}/v{max(0, version - 1)}_prev.json"
+            s3.put_object(
+                Bucket=bucket,
+                Key=prev_plan_key,
+                Body=json.dumps(body["prev_plan"]).encode("utf-8"),
+                ContentType="application/json",
+            )
         change_event = body.get("change_event")
         if change_event is not None:
             # Validate event schema early and persist updated instance for next version
@@ -171,11 +179,17 @@ def lambda_handler(
         strategies = body.get("strategies")
         if not strategies:
             if prev_plan_key and change_event:
-                strategies = [
-                    {"strategy": "repair_lns", "seed": 42},
-                    {"strategy": "repair_full_hint", "seed": 42},
-                    {"strategy": "full_resolve_hint", "seed": 42},
-                ]
+                if body.get("compare"):
+                    strategies = [
+                        {"strategy": "repair_lns", "seed": 42},
+                        {"strategy": "repair_full_hint", "seed": 42},
+                        {"strategy": "full_resolve_hint", "seed": 42},
+                    ]
+                else:
+                    strategies = [
+                        {"strategy": "repair_lns", "seed": 42},
+                        {"strategy": "repair_full_hint", "seed": 42},
+                    ]
             else:
                 strategies = [
                     {"strategy": "static", "seed": 42},

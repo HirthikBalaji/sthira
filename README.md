@@ -32,8 +32,8 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the Mermaid diagram and [do
 | Service | Role |
 | --- | --- |
 | API Gateway (HTTP API) | Async job submission (`POST /jobs`), status polling (`GET /jobs/{id}`), plan versions |
-| AWS Lambda (zip + 281 MB `x86_64` container) | API handlers (`api`), CP-SAT solver portfolio worker (`solve`), candidate selector (`select_best`) |
-| AWS Step Functions (Standard) | Parallel strategy portfolio (`repair_lns`, `repair_full_hint`, `full_resolve_hint`) |
+| AWS Lambda (Python 3.12 zip, `241.35 MB` unzipped; container variant in `infra/template-container.yaml`) | API handlers (`api`), CP-SAT solver portfolio worker (`solve`), candidate selector (`select_best`) |
+| AWS Step Functions (Standard) | Parallel strategy portfolio (`repair_lns` + `repair_full_hint` by default; `full_resolve_hint` via `compare=true`) |
 | Amazon S3 | Encrypted `ArtifactsBucket` (7-day expiry) storing large instance & plan JSONs |
 | Amazon DynamoDB | `JobsTable` and `PlanVersionsTable` (on-demand metadata, S3 pointers, metrics) |
 | Amazon CloudWatch | Structured JSON logs (7-day retention) with `job_id` correlation |
@@ -58,7 +58,7 @@ npm run dev
 
 ## Deploy to AWS (`infra/template.yaml`)
 
-> **Note:** Verified live in `ap-south-1` on a personal AWS account (Lambda concurrency quota = `10`, `MemorySize = 3008`, `SolverWorkers = 2`, `MapMaxConcurrency = 3`). Across 1 static + 21 live repair calls on a 400-guest instance (`22/22 COMPLETED`), `repair_lns` won 21/21 repairs with `p50 = 0.0326 s` (`p95 = 0.0362 s`) inside Lambda (`full_resolve_hint` `p50 = 10.3138 s`; end-to-end portfolio wall `p50 = 11.65 s`, `p95 = 12.66 s`; 3 cold-start `Init Duration`s: `2.36–2.88 s`). See [docs/evidence/README.md](docs/evidence/README.md) and [docs/DEPLOY.md](docs/DEPLOY.md) for full steps (including the ECR container variant in `infra/template-container.yaml`).
+> **Note:** Verified live in `ap-south-1` on a personal AWS account (after switching from a temporary Workshop Studio account without `iam:CreateRole`; Lambda concurrency quota = `10`, `MemorySize = 3008`, `SolverWorkers = 2`, `MapMaxConcurrency = 3`, zip-packaged `SolveFunction` at `241.35 MB` unzipped). Across 21 live repair calls on a 400-guest instance (`21/21 COMPLETED`), `repair_lns` won `21/21` with `p50 = 0.0297 s` inside Lambda and **`p50 = 1.88 s` (`p95 = 2.92 s`) end-to-end** (cold-start `Init Duration`: `2.32–2.88 s`). The portfolio provides robustness (`repair_full_hint` fallback) and optional on-demand `full_resolve_hint` comparison (`compare=true`). Live infeasible path (`job-98d534a9e340`) returned a proven-minimal 3-constraint core in `17.345 s` wall time (`3.47 s` shrink). See [docs/evidence/README.md](docs/evidence/README.md) and [docs/DEPLOY.md](docs/DEPLOY.md) for full steps (including the ECR container variant in `infra/template-container.yaml`).
 
 ```bash
 sam validate --template-file infra/template.yaml --lint
