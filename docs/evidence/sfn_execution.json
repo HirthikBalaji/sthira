@@ -1,0 +1,20 @@
+{
+  "executionArn": "arn:aws:states:ap-south-1:653848402055:execution:SthiraStateMachine-zSUsEOghNMXh:job-d4e6b72bc4f2",
+  "stateMachineArn": "arn:aws:states:ap-south-1:653848402055:stateMachine:SthiraStateMachine-zSUsEOghNMXh",
+  "name": "job-d4e6b72bc4f2",
+  "status": "SUCCEEDED",
+  "startDate": "2026-12-19T12:50:22.311000+05:30",
+  "stopDate": "2026-12-19T12:50:33.221000+05:30",
+  "input": "{\"bucket\": \"sthira-stack-artifactsbucket-wbv4pjuvzwke\", \"job_id\": \"job-d4e6b72bc4f2\", \"plan_id\": \"plan-747d84ac44\", \"version\": 22, \"instance_key\": \"instances/inst-24c55a46bf75.json\", \"max_concurrency\": 3, \"portfolio\": [{\"bucket\": \"sthira-stack-artifactsbucket-wbv4pjuvzwke\", \"job_id\": \"job-d4e6b72bc4f2\", \"instance_key\": \"instances/inst-24c55a46bf75.json\", \"prev_plan_key\": \"plans/plan-747d84ac44/v1.json\", \"change_event\": {\"kind\": \"ADD_FAMILY\", \"family\": {\"id\": \"F_SMOKE_20\", \"side\": \"bride\", \"members\": [{\"id\": \"GS20_1\", \"age_band\": \"adult\", \"wheelchair\": false, \"cold_sensitive\": false}, {\"id\": \"GS20_2\", \"age_band\": \"adult\", \"wheelchair\": false, \"cold_sensitive\": false}]}}, \"strategy\": \"repair_lns\", \"seed\": 42, \"time_limit_s\": 10.0}, {\"bucket\": \"sthira-stack-artifactsbucket-wbv4pjuvzwke\", \"job_id\": \"job-d4e6b72bc4f2\", \"instance_key\": \"instances/inst-24c55a46bf75.json\", \"prev_plan_key\": \"plans/plan-747d84ac44/v1.json\", \"change_event\": {\"kind\": \"ADD_FAMILY\", \"family\": {\"id\": \"F_SMOKE_20\", \"side\": \"bride\", \"members\": [{\"id\": \"GS20_1\", \"age_band\": \"adult\", \"wheelchair\": false, \"cold_sensitive\": false}, {\"id\": \"GS20_2\", \"age_band\": \"adult\", \"wheelchair\": false, \"cold_sensitive\": false}]}}, \"strategy\": \"repair_full_hint\", \"seed\": 42, \"time_limit_s\": 10.0}, {\"bucket\": \"sthira-stack-artifactsbucket-wbv4pjuvzwke\", \"job_id\": \"job-d4e6b72bc4f2\", \"instance_key\": \"instances/inst-24c55a46bf75.json\", \"prev_plan_key\": \"plans/plan-747d84ac44/v1.json\", \"change_event\": {\"kind\": \"ADD_FAMILY\", \"family\": {\"id\": \"F_SMOKE_20\", \"side\": \"bride\", \"members\": [{\"id\": \"GS20_1\", \"age_band\": \"adult\", \"wheelchair\": false, \"cold_sensitive\": false}, {\"id\": \"GS20_2\", \"age_band\": \"adult\", \"wheelchair\": false, \"cold_sensitive\": false}]}}, \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"time_limit_s\": 10.0}]}",
+  "inputDetails": {
+    "included": true
+  },
+  "output": "{\"job_id\": \"job-d4e6b72bc4f2\", \"plan_id\": \"plan-747d84ac44\", \"version\": 22, \"status\": \"COMPLETED\", \"plan_key\": \"plans/plan-747d84ac44/v22.json\", \"winning_strategy\": \"repair_lns\", \"guests_moved\": 0, \"solve_time_s\": 0.033, \"explanation\": null}",
+  "outputDetails": {
+    "included": true
+  },
+  "traceHeader": "Root=1-6b263036-0995fbe747c477260579154f;Parent=5f645a35d438577c;Sampled=0",
+  "redriveCount": 0,
+  "redriveStatus": "NOT_REDRIVABLE",
+  "redriveStatusReason": "Execution is SUCCEEDED and cannot be redriven"
+}

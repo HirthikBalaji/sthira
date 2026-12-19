@@ -1,0 +1,460 @@
+﻿{
+    "events": [
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664563390,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-7888ca17c182\", \"mode\": \"static\", \"strategy\": \"static\", \"seed\": 101, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-7888ca17c182/candidates/static_101.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 459.75, \"solve_time_s\": 10.3712, \"explanation\": null, \"cold_start\": true, \"init_duration_s\": 0.0, \"handler_time_s\": 11.2471}\n",
+            "ingestionTime": 1797664572405,
+            "eventId": "40089259380588191521446680279277754350618147187083968512"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664563460,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-7888ca17c182\", \"mode\": \"static\", \"strategy\": \"static\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-7888ca17c182/candidates/static_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.73, \"solve_time_s\": 10.379, \"explanation\": null, \"cold_start\": true, \"init_duration_s\": 0.0, \"handler_time_s\": 11.2701}\n",
+            "ingestionTime": 1797664572477,
+            "eventId": "40089259382149243685343823899271910215008040812389597184"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664572590,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-02263653fb48\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-02263653fb48/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0327, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1583}\n",
+            "ingestionTime": 1797664581446,
+            "eventId": "40089259585755047347928413192335885355324378226775949313"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664577271,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-02263653fb48\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-02263653fb48/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.8199, \"explanation\": null, \"cold_start\": true, \"init_duration_s\": 0.0, \"handler_time_s\": 1.6035}\n",
+            "ingestionTime": 1797664584685,
+            "eventId": "40089259690144835622250260121780380047352091360260128769"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664582918,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-02263653fb48\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-02263653fb48/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 174, \"guests_moved\": 165, \"families_moved\": 41, \"soft_score\": 500.4045983911608, \"solve_time_s\": 10.3066, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.4865}\n",
+            "ingestionTime": 1797664591935,
+            "eventId": "40089259816077143758352689010797383113161983156711849984"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664584205,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-6893c0d9e566\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-6893c0d9e566/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0326, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1138}\n",
+            "ingestionTime": 1797664591935,
+            "eventId": "40089259844778202828861600993953852530060424414908645380"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664584928,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-6893c0d9e566\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-6893c0d9e566/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.6734, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.8187}\n",
+            "ingestionTime": 1797664593943,
+            "eventId": "40089259860901641607399241527711666405176722646562439168"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664594597,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-6893c0d9e566\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-6893c0d9e566/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 103, \"guests_moved\": 95, \"families_moved\": 28, \"soft_score\": 497.5654171877663, \"solve_time_s\": 10.3088, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.4851}\n",
+            "ingestionTime": 1797664603611,
+            "eventId": "40089260076527546931991836694908713936190353616971628544"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664596011,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-390dc8bbdb46\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-390dc8bbdb46/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0325, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1668}\n",
+            "ingestionTime": 1797664604863,
+            "eventId": "40089260108060800642714137818553869373439284608408027137"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664596835,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-390dc8bbdb46\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-390dc8bbdb46/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.8877, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 1.0134}\n",
+            "ingestionTime": 1797664603611,
+            "eventId": "40089260126436614686303371285665651430377386667355799556"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664606277,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-390dc8bbdb46\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-390dc8bbdb46/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 42, \"guests_moved\": 42, \"families_moved\": 13, \"soft_score\": 496.9493314966429, \"solve_time_s\": 10.2404, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.4366}\n",
+            "ingestionTime": 1797664615295,
+            "eventId": "40089260337000250850829515002170798673720041608472952832"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664607845,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-4888df20c4ec\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-4888df20c4ec/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0425, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1516}\n",
+            "ingestionTime": 1797664616710,
+            "eventId": "40089260371967819322125532089809496765603798535353335809"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664608785,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-4888df20c4ec\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-4888df20c4ec/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.9177, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 1.0849}\n",
+            "ingestionTime": 1797664616712,
+            "eventId": "40089260392930519808744317842855265304001616440152555521"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664618047,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-4888df20c4ec\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-4888df20c4ec/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 42, \"guests_moved\": 42, \"families_moved\": 13, \"soft_score\": 496.9493314966429, \"solve_time_s\": 10.2172, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.3698}\n",
+            "ingestionTime": 1797664627064,
+            "eventId": "40089260599480021837534949392273927430676692105886498816"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664619903,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-85e722c17866\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-85e722c17866/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0258, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.0968}\n",
+            "ingestionTime": 1797664627064,
+            "eventId": "40089260640870204926007785942964220544712051060986150916"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664620884,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-85e722c17866\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-85e722c17866/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.8873, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 1.0544}\n",
+            "ingestionTime": 1797664628845,
+            "eventId": "40089260662747235965766327246964166622083585716895809537"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664630308,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-85e722c17866\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-85e722c17866/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 118, \"guests_moved\": 115, \"families_moved\": 29, \"soft_score\": 499.33371643188264, \"solve_time_s\": 10.3139, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.4978}\n",
+            "ingestionTime": 1797664639324,
+            "eventId": "40089260872909458716718919745465184314353130707889618944"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664632334,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-b496e8d2af42\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-b496e8d2af42/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0326, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1103}\n",
+            "ingestionTime": 1797664639324,
+            "eventId": "40089260918090768488941962230216549534738711119005941764"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664633315,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-b496e8d2af42\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-b496e8d2af42/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.9167, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 1.0899}\n",
+            "ingestionTime": 1797664641242,
+            "eventId": "40089260939967799528700503534381694487521210487077142529"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664642615,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-b496e8d2af42\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-b496e8d2af42/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 42, \"guests_moved\": 42, \"families_moved\": 13, \"soft_score\": 496.9493314966429, \"solve_time_s\": 10.2085, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.3737}\n",
+            "ingestionTime": 1797664651633,
+            "eventId": "40089261147364729875035298763225540036976491426928852992"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664643858,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-38965585202a\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-38965585202a/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0324, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.155}\n",
+            "ingestionTime": 1797664652713,
+            "eventId": "40089261175084556156808863329460493537889070701136642049"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664644530,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-38965585202a\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-38965585202a/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.7013, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.8306}\n",
+            "ingestionTime": 1797664651633,
+            "eventId": "40089261190070656930221442079266440529098103710881349636"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664654216,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-38965585202a\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-38965585202a/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 151, \"guests_moved\": 146, \"families_moved\": 37, \"soft_score\": 499.33371643188264, \"solve_time_s\": 10.3211, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.5028}\n",
+            "ingestionTime": 1797664663226,
+            "eventId": "40089261406075674923189057842196655867698078667989975040"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664671861,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-0cba430a7090\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-0cba430a7090/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0362, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1476}\n",
+            "ingestionTime": 1797664680728,
+            "eventId": "40089261799572323951261903195752862591690301645108740097"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664672875,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-0cba430a7090\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-0cba430a7090/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.9955, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 1.1485}\n",
+            "ingestionTime": 1797664680740,
+            "eventId": "40089261822185279582571955061284658947828713317396054017"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664682326,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-0cba430a7090\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-0cba430a7090/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 197, \"guests_moved\": 190, \"families_moved\": 47, \"soft_score\": 495.44641730568543, \"solve_time_s\": 10.4287, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.6146}\n",
+            "ingestionTime": 1797664691338,
+            "eventId": "40089262032949622453884874384750952617259237192377565184"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664683532,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-bb29c453d2de\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-bb29c453d2de/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0334, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1761}\n",
+            "ingestionTime": 1797664692370,
+            "eventId": "40089262059844321163312805894690669113043678425582731265"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664684416,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-bb29c453d2de\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-bb29c453d2de/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.9442, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 1.0673}\n",
+            "ingestionTime": 1797664691338,
+            "eventId": "40089262079558179918813876750560603807094312739876634628"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664693785,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-bb29c453d2de\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-bb29c453d2de/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 12, \"guests_moved\": 12, \"families_moved\": 6, \"soft_score\": 496.9493314966429, \"solve_time_s\": 10.1915, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.4099}\n",
+            "ingestionTime": 1797664702802,
+            "eventId": "40089262288493861683847284977467780251529761399474094080"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664695034,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-e37544be992e\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-e37544be992e/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0329, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1537}\n",
+            "ingestionTime": 1797664703891,
+            "eventId": "40089262316347492436812033282562747893139918723170500609"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664695658,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-e37544be992e\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-e37544be992e/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.6648, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.779}\n",
+            "ingestionTime": 1797664702802,
+            "eventId": "40089262330263157440695142121564180576200142500175413252"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664705441,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-e37544be992e\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-e37544be992e/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 96, \"guests_moved\": 91, \"families_moved\": 26, \"soft_score\": 498.2095889594613, \"solve_time_s\": 10.3188, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.4944}\n",
+            "ingestionTime": 1797664714457,
+            "eventId": "40089262548431347717920228329298589973829609789947314176"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664706575,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-97c434785258\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-97c434785258/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0321, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1606}\n",
+            "ingestionTime": 1797664714457,
+            "eventId": "40089262573720392773053954971800094495012851737729105924"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664707531,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-97c434785258\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-97c434785258/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.9381, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 1.1083}\n",
+            "ingestionTime": 1797664715437,
+            "eventId": "40089262595039905182849230696292992266208725914910523393"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664716779,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-97c434785258\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-97c434785258/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 11, \"guests_moved\": 11, \"families_moved\": 5, \"soft_score\": 496.9493314966429, \"solve_time_s\": 10.2082, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.3604}\n",
+            "ingestionTime": 1797664725795,
+            "eventId": "40089262801277196778860433521737180539495588354549088256"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664718873,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-3d1ec165149c\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-3d1ec165149c/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0324, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1729}\n",
+            "ingestionTime": 1797664727714,
+            "eventId": "40089262847974957224583558382432868939129632763215216641"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664719812,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-3d1ec165149c\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-3d1ec165149c/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.9453, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 1.116}\n",
+            "ingestionTime": 1797664727700,
+            "eventId": "40089262868915356966003813512318170058059256350883905537"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664729054,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-3d1ec165149c\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-3d1ec165149c/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 63, \"guests_moved\": 60, \"families_moved\": 17, \"soft_score\": 497.3337164318827, \"solve_time_s\": 10.2157, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.3651}\n",
+            "ingestionTime": 1797664738071,
+            "eventId": "40089263075018844090823832598928526778251076699650850816"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664729979,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-07dd806ebefc\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-07dd806ebefc/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0324, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1528}\n",
+            "ingestionTime": 1797664738843,
+            "eventId": "40089263095647033399464659005782410119906279475582271489"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664730642,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-07dd806ebefc\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-07dd806ebefc/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.7054, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.8216}\n",
+            "ingestionTime": 1797664738071,
+            "eventId": "40089263110432427466090462147687247395216674771147751428"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664740309,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-07dd806ebefc\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-07dd806ebefc/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 197, \"guests_moved\": 190, \"families_moved\": 47, \"soft_score\": 495.44641730568543, \"solve_time_s\": 10.3138, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.484}\n",
+            "ingestionTime": 1797664749326,
+            "eventId": "40089263326013731300285996070519825201583363865081413632"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664741257,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-a31c9bf0730e\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-a31c9bf0730e/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0258, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1452}\n",
+            "ingestionTime": 1797664750127,
+            "eventId": "40089263347154837748493026809663758213938959912391213057"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664742217,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-a31c9bf0730e\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-a31c9bf0730e/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.9266, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 1.0862}\n",
+            "ingestionTime": 1797664750147,
+            "eventId": "40089263368563553139082425025562612663124579351393075201"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664751579,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-a31c9bf0730e\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-a31c9bf0730e/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 174, \"guests_moved\": 165, \"families_moved\": 41, \"soft_score\": 500.4045983911608, \"solve_time_s\": 10.313, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.4679}\n",
+            "ingestionTime": 1797664760593,
+            "eventId": "40089263577343129687726118889248390165090750212860149760"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664753000,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-859909f56301\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-859909f56301/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0318, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1148}\n",
+            "ingestionTime": 1797664760593,
+            "eventId": "40089263609032488614838134373370645830524071912858320900"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664753755,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-859909f56301\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-859909f56301/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.7151, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.8568}\n",
+            "ingestionTime": 1797664761914,
+            "eventId": "40089263625869551239728754846826997614032265625441402881"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664763384,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-859909f56301\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-859909f56301/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 58, \"guests_moved\": 55, \"families_moved\": 15, \"soft_score\": 504.42021345592104, \"solve_time_s\": 10.3211, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.4974}\n",
+            "ingestionTime": 1797664772400,
+            "eventId": "40089263840603426756380125089351079410826563184925605888"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664764183,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-25671687e95d\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-25671687e95d/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0261, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1498}\n",
+            "ingestionTime": 1797664773049,
+            "eventId": "40089263858421722170006092980222834565639548089694420993"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664765061,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-25671687e95d\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-25671687e95d/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.9097, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 1.0365}\n",
+            "ingestionTime": 1797664772400,
+            "eventId": "40089263878001776454315980097706478954057865430454763524"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664774519,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-25671687e95d\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-25671687e95d/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 119, \"guests_moved\": 116, \"families_moved\": 30, \"soft_score\": 499.33371643188264, \"solve_time_s\": 10.317, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.482}\n",
+            "ingestionTime": 1797664783534,
+            "eventId": "40089264088922224542018613783811650481033156350090674176"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664775691,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-3c78fd2a36d8\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-3c78fd2a36d8/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0333, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1197}\n",
+            "ingestionTime": 1797664783534,
+            "eventId": "40089264115058697914696504105691512296577036035099721732"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664776454,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-3c78fd2a36d8\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-3c78fd2a36d8/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.7186, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.8702}\n",
+            "ingestionTime": 1797664784598,
+            "eventId": "40089264132074166501175369563969420331028369721543294977"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664786065,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-3c78fd2a36d8\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-3c78fd2a36d8/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 29, \"guests_moved\": 26, \"families_moved\": 8, \"soft_score\": 498.02021345592107, \"solve_time_s\": 10.3169, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.4899}\n",
+            "ingestionTime": 1797664795080,
+            "eventId": "40089264346406628604253188589941108159937562873835094016"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664788467,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-41cffcf22ae1\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-41cffcf22ae1/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0258, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1514}\n",
+            "ingestionTime": 1797664797331,
+            "eventId": "40089264399973018571123745378631339227407244955402436609"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664789465,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-41cffcf22ae1\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-41cffcf22ae1/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.9627, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 1.1312}\n",
+            "ingestionTime": 1797664797348,
+            "eventId": "40089264422229162279257307273904303672711506451882246145"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664798776,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-41cffcf22ae1\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-41cffcf22ae1/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 156, \"guests_moved\": 147, \"families_moved\": 40, \"soft_score\": 498.48118788926774, \"solve_time_s\": 10.315, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.4684}\n",
+            "ingestionTime": 1797664807791,
+            "eventId": "40089264629871400822775939357368587746333954039358947328"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664799831,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-da550a75da6e\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-da550a75da6e/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.0329, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1142}\n",
+            "ingestionTime": 1797664807791,
+            "eventId": "40089264653398687007225746771688770523977975428168286212"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664800877,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-da550a75da6e\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-da550a75da6e/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.979, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 1.1573}\n",
+            "ingestionTime": 1797664808731,
+            "eventId": "40089264676725266484888778578871088663691533665605713921"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664810120,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-da550a75da6e\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-da550a75da6e/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 48, \"guests_moved\": 46, \"families_moved\": 15, \"soft_score\": 499.9493314966429, \"solve_time_s\": 10.2171, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.3959}\n",
+            "ingestionTime": 1797664819127,
+            "eventId": "40089264882851054354907328288654163686569397716529119232"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664811230,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-0b72c687aafe\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-0b72c687aafe/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.033, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1695}\n",
+            "ingestionTime": 1797664820064,
+            "eventId": "40089264907604881525276319976891730854214606726089801729"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664811911,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-0b72c687aafe\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-0b72c687aafe/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.7277, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.8559}\n",
+            "ingestionTime": 1797664819127,
+            "eventId": "40089264922791689005475674335144635112882613173740044292"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664821588,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-0b72c687aafe\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-0b72c687aafe/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 110, \"guests_moved\": 102, \"families_moved\": 29, \"soft_score\": 500.2313765467259, \"solve_time_s\": 10.3238, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.5042}\n",
+            "ingestionTime": 1797664830607,
+            "eventId": "40089265138596000291656514489664130699151693107271303168"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664822500,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-d4e6b72bc4f2\", \"mode\": \"repair\", \"strategy\": \"repair_lns\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-d4e6b72bc4f2/candidates/repair_lns_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.5493314966429, \"solve_time_s\": 0.033, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.1153}\n",
+            "ingestionTime": 1797664830607,
+            "eventId": "40089265158934279912716442794744705763806998800725442564"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664823288,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-d4e6b72bc4f2\", \"mode\": \"repair\", \"strategy\": \"repair_full_hint\", \"seed\": 42, \"status\": \"OPTIMAL\", \"plan_key\": \"jobs/job-d4e6b72bc4f2/candidates/repair_full_hint_42.json\", \"violations\": 0, \"weighted_moves\": 0, \"guests_moved\": 0, \"families_moved\": 0, \"soft_score\": 489.3493314966429, \"solve_time_s\": 0.7261, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 0.8957}\n",
+            "ingestionTime": 1797664831406,
+            "eventId": "40089265176507267129158573831240672316779066960607444993"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664832895,
+            "message": "{\"event\": \"solve_candidate\", \"job_id\": \"job-d4e6b72bc4f2\", \"mode\": \"repair\", \"strategy\": \"full_resolve_hint\", \"seed\": 42, \"status\": \"FEASIBLE\", \"plan_key\": \"jobs/job-d4e6b72bc4f2/candidates/full_resolve_hint_42.json\", \"violations\": 0, \"weighted_moves\": 176, \"guests_moved\": 169, \"families_moved\": 42, \"soft_score\": 495.4365397926091, \"solve_time_s\": 10.3216, \"explanation\": null, \"cold_start\": false, \"init_duration_s\": 0.0, \"handler_time_s\": 10.4971}\n",
+            "ingestionTime": 1797664841909,
+            "eventId": "40089265390750526251442270364671492792389831472950345728"
+        }
+    ],
+    "searchedLogStreams": []
+}

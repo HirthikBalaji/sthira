@@ -1,5 +1,7 @@
 # Sthira — AWS Deployment Guide
 
+> **Note:** Initial testing on a locked-down Workshop Studio role (`WSParticipantRole`) hit `AccessDenied` on `ecr:GetAuthorizationToken` and `s3:CreateBucket`. The live deployment and 21-call smoke test were run on a personal AWS account (`ap-south-1`, Lambda concurrency quota = `10`, `MapMaxConcurrency = 3`) using the Python 3.12 zip template ([infra/template.yaml](file:///C:/Users/Suz%20Machine%20Tech/Documents/Projects/AWS_WINTER_HACKS_2026/infra/template.yaml)). For personal accounts that prefer the ECR container image variant, use [infra/template-container.yaml](file:///C:/Users/Suz%20Machine%20Tech/Documents/Projects/AWS_WINTER_HACKS_2026/infra/template-container.yaml).
+
 Follow these commands in order. Items marked **`<YOUR_INPUT>`** require your input.
 
 ## 1. Install & Credential Check

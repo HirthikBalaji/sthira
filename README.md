@@ -58,10 +58,13 @@ npm run dev
 
 ## Deploy to AWS (`infra/template.yaml`)
 
+> **Note:** Verified live in `ap-south-1` on a personal AWS account (Lambda concurrency quota = `10`, `MemorySize = 3008`, `SolverWorkers = 2`, `MapMaxConcurrency = 3`). Across 1 static + 21 live repair calls on a 400-guest instance (`22/22 COMPLETED`), `repair_lns` won 21/21 repairs with `p50 = 0.0326 s` (`p95 = 0.0362 s`) inside Lambda (`full_resolve_hint` `p50 = 10.3138 s`; end-to-end portfolio wall `p50 = 11.65 s`, `p95 = 12.66 s`; 3 cold-start `Init Duration`s: `2.36–2.88 s`). See [docs/evidence/README.md](docs/evidence/README.md) and [docs/DEPLOY.md](docs/DEPLOY.md) for full steps (including the ECR container variant in `infra/template-container.yaml`).
+
 ```bash
 sam validate --template-file infra/template.yaml --lint
-sam build --template-file infra/template.yaml --use-container
-sam deploy --guided
+sam build --template-file infra/template.yaml
+python infra/build_zips.py
+sam deploy --template-file .aws-sam/build/template.yaml --stack-name sthira-stack --resolve-s3 --capabilities CAPABILITY_IAM
 ```
 
 ## Repository Map

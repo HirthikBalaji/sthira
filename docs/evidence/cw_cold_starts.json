@@ -1,0 +1,26 @@
+﻿{
+    "events": [
+        {
+            "logStreamName": "2026/12/19/[$LATEST]6ec89d32376d4a82a965b12d31c11c49",
+            "timestamp": 1797664563393,
+            "message": "REPORT RequestId: 4e2484ab-99cb-4644-ba2e-0214297a60f4\tDuration: 11249.57 ms\tBilled Duration: 14030 ms\tMemory Size: 3008 MB\tMax Memory Used: 347 MB\tInit Duration: 2780.02 ms\t\n",
+            "ingestionTime": 1797664572405,
+            "eventId": "40089259380655093757042272148702361505436092271601909762"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]f7e2be9e75bd4ecf80d69b0ba29e757e",
+            "timestamp": 1797664563463,
+            "message": "REPORT RequestId: 8f20cb7b-d184-425d-afca-584bdbac71ec\tDuration: 11272.53 ms\tBilled Duration: 14157 ms\tMemory Size: 3008 MB\tMax Memory Used: 348 MB\tInit Duration: 2884.10 ms\t\n",
+            "ingestionTime": 1797664572477,
+            "eventId": "40089259382216145920939415768696517369825985896907538434"
+        },
+        {
+            "logStreamName": "2026/12/19/[$LATEST]47f8bab1ef244094a4a89e304c9c38c5",
+            "timestamp": 1797664577274,
+            "message": "REPORT RequestId: e99a9cb4-da53-421c-8587-f218ec79f9b6\tDuration: 1606.00 ms\tBilled Duration: 3967 ms\tMemory Size: 3008 MB\tMax Memory Used: 254 MB\tInit Duration: 2360.66 ms\t\n",
+            "ingestionTime": 1797664584685,
+            "eventId": "40089259690211737857845851991204987202170036444778070019"
+        }
+    ],
+    "searchedLogStreams": []
+}

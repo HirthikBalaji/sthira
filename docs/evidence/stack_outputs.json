@@ -1,0 +1,19 @@
+[
+  {
+    "OutputKey": "ApiUrl",
+    "OutputValue": "https://tfvsisj0fe.execute-api.ap-south-1.amazonaws.com",
+    "Description": "HTTP API base URL"
+  },
+  {
+    "OutputKey": "BucketName",
+    "OutputValue": "sthira-stack-artifactsbucket-wbv4pjuvzwke"
+  },
+  {
+    "OutputKey": "SolveFunctionName",
+    "OutputValue": "sthira-stack-SolveFunction-73KUXBBTfyeF"
+  },
+  {
+    "OutputKey": "StateMachineArn",
+    "OutputValue": "arn:aws:states:ap-south-1:653848402055:stateMachine:SthiraStateMachine-zSUsEOghNMXh"
+  }
+]
