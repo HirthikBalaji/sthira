@@ -49,6 +49,10 @@ export const BenchmarkPage: React.FC = () => {
           <img src="/results/latency_by_size.png" alt="Repair Latency vs Guest Count" />
           <figcaption>Median Repair Latency vs Guest Count</figcaption>
         </figure>
+        <figure className="chart-card">
+          <img src="/results/soft_score_drift.png" alt="Soft-Score Drift Over Sequential Events" />
+          <figcaption>Soft-Score Drift Across 5-Event Chain (n = 400, tight)</figcaption>
+        </figure>
       </div>
 
       <div className="table-scroll">

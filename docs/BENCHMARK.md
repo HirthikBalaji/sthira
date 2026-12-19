@@ -4,9 +4,13 @@
 
 ## Methodology
 - **Comparison mode:** `shared_ref` (all methods evaluated with `num_workers=2`, `time_limit_s=8.0`).
-- **Sizes:** [100, 200, 400], **Profiles:** ['normal', 'tight'], **Chains per cell:** 20 × 5 events.
+- **Sizes:** [100, 200, 400], **Profiles:** ['normal', 'tight'], **Chains per cell:** 20 × 5 events (`600` events × `6` methods).
 - **Uncertainty:** Medians with 1,000-resample bootstrap 95% confidence intervals.
 - **Independent validator:** Every returned plan is verified outside CP-SAT.
+- **Infeasible events excluded from performance comparison:** All 600 benchmark events carried `expected_feasible=True` labels (0 deliberately infeasible labels), but `57` of the `300` `tight` events became provably `INFEASIBLE` under tight occupancy (`93%` fill). Every method failed on those exact same `57` events (`0/57` solved by any method). On `expected_feasible=True` events: `normal` (`n=300`) saw `100.0%` success for all 4 CP-SAT methods, `96.0%` for `local_swap`, and `91.7%` for `greedy_insertion`; `tight` (`n=300`) saw `81.0%` (`243/300`, or `100.0%` of the `243` solver-feasible events) for all 4 CP-SAT methods, `43.0%` (`129/300`) for `local_swap`, and `28.3%` (`85/300`) for `greedy_insertion`. Infeasible events are excluded from the moves, soft-gap, and latency medians/CIs below.
+
+## Soft-Score Drift Over Sequential Repairs (`n=400`, `tight`)
+- `repair_lns` median soft-score gap drifts from **`8.88%`** (step 0) -> `10.39%` -> `13.27%` -> `14.1%` -> **`15.74%`** (step 4) over a 5-event `tight` chain, versus **`0.38%–2.77%`** for `full_resolve_hint` (`0.38%`, `1.54%`, `2.68%`, `2.77%`, `1.39%`). Mitigated in practice by periodic full re-optimisation (see `results/soft_score_drift.png`).
 
 ## Results by Size, Profile, and Method
 

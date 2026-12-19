@@ -4374,7 +4374,7 @@
     "a": "F38",
     "b": "F70",
     "table_id": "",
-    "reason": "VIP tables are within 6m or conflicting pin"
+    "reason": "conflicting VIP separation"
   },
   "measured": {
     "repair_lns_guests_moved": 3,

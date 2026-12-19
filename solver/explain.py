@@ -287,16 +287,28 @@ def explain_infeasibility(
 
     # H5: Must-separate
     min_sep = instance.config.min_separation_m - 1e-9
+    fixed_map = {fix.family: fix.table for fix in instance.constraints.fixed}
     for sep in instance.constraints.must_separate:
         reason_str = f" ({sep.reason})" if sep.reason else ""
+        ta = fixed_map.get(sep.a)
+        tb = fixed_map.get(sep.b)
+        if ta and tb and (ta, tb) in geo.distances:
+            dist = geo.distances[(ta, tb)]
+            msg = (
+                f"Families {sep.a} (pinned to {ta}) and {sep.b} (pinned to {tb}) "
+                f"are {dist:.1f} m apart, violating the "
+                f"{instance.config.min_separation_m:.1f} m separation rule{reason_str}."
+            )
+        else:
+            msg = (
+                f"Families {sep.a} and {sep.b} must sit >= "
+                f"{instance.config.min_separation_m} m apart{reason_str}."
+            )
         a_sep = add_assump(
             _AssumptionSpec(
                 kind="H5_MUST_SEPARATE",
                 entities=(sep.a, sep.b),
-                message=(
-                    f"Families {sep.a} and {sep.b} must sit >= "
-                    f"{instance.config.min_separation_m} m apart{reason_str}."
-                ),
+                message=msg,
                 relax_action={"action": "DROP_SEPARATE", "a": sep.a, "b": sep.b},
             )
         )

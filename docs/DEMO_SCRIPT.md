@@ -1,34 +1,36 @@
-# Sthira — Demo Video Script (< 3:00)
+# Sthira — Demo Video Script (~2:45, < 3:00 limit)
 
-## Repeatable Demo Data
+## Repeatable Demo Data & Live AWS Measurements
 - **Seed & Scenario:** `demo/scenario.json` (`seed = 42`, `n_guests = 400`, `tight` profile `fill_ratio = 0.93`, precomputed initial plan `v1`).
-- **Late RSVP:** Family `F_DEMO_LATE` (6 guests, 1 cold-sensitive elder) -> `repair_lns` moves **3 guests in 1.035 s** vs `full_resolve_hint` moving **179 guests in 9.281 s**.
-- **Infeasible Case:** Conflicting constraint button in Demo panel -> plain-language conflict core + one-click relaxation.
+- **Late RSVP (`F_DEMO_LATE`, 6 guests, 1 cold-sensitive elder):**
+  - Default 2-branch AWS repair (`repair_lns` + `repair_full_hint`): `repair_lns` moves **3 guests in 1.198 s** solver time (21-call warm API end-to-end **`p50 = 1.88 s`**, Lambda `repair_lns` **`p50 = 0.0297 s` ~ `0.03 s`**; local `n=400 tight` benchmark median **`0.065 s`**).
+  - On-demand compare job (`POST /jobs` with `compare=true`, `full_resolve_hint`): moves **199 guests in 10.264 s** solver time (`15.85 s` end-to-end).
+- **Infeasible Case (`F38` & `F70` pinned + `must_separate`):** Live AWS `job-98d534a9e340` returns `INFEASIBLE` with a proven-minimal 3-constraint core (`F38` pinned to `T23`, `F70` pinned to `T31`, `must_separate >= 6.0 m`) and one-click relaxation buttons.
 
-## Shot List & Narration
+## Shot List & Narration (~2:45 total)
 
-### 0:00 – 0:20 | Hook & Headline Result
+### 0:00 – 0:15 | Hook & Headline Result
 - **Visual:** Title / Floor Plan empty state -> click **"Load 400-Guest Winter Wedding Demo"**.
-- **Narration:** "A family is planning a 400-guest winter wedding: elders must sit away from door draughts, wheelchair users need accessible aisles, and late RSVPs keep arriving. Sthira repairs a tight 400-guest plan in **0.065 s** median moving **3 guests**, while full re-solve shuffles **200–383 guests**."
+- **Narration:** "A family is planning a 400-guest winter wedding: elders must sit away from door draughts, wheelchair users need accessible aisles, and late RSVPs keep arriving. Sthira repairs a tight 400-guest plan in **~0.03 s** solver time on Lambda (**~1.9 s** end-to-end via the API; **0.065 s** local benchmark median), moving **3 guests** while full re-solve shuffles **200–383 guests**."
 
-### 0:20 – 1:00 | Floor Plan + Late RSVP Diff & Comparison
-- **Visual:** Hover/click tables on the SVG floor plan showing blue draught zones, orange heater zones, wheelchair aisle, and `♿` / `❄` badges. Click **"Trigger Demo Late RSVP"**. Highlight purple moved-table rings, **Diff View** (`Moved: 3 guests`), and **Compare Panel** (`repair_lns` vs `full_resolve_hint`).
-- **Narration:** "Sthira isolates the local neighbourhood around the new family, keeps 0 hard violations, and moves only 3 guests instead of reshuffling 179."
+### 0:15 – 0:55 | Floor Plan + Late RSVP Diff & Comparison
+- **Visual:** Hover/click tables on the SVG floor plan showing blue draught zones, orange heater zones, wheelchair aisle, and `♿` / `❄` badges. Click **"Trigger Demo Late RSVP"**. Highlight purple moved-table rings, **Diff View** (`Moved: 3 guests`), and **Compare Panel** (`repair_lns`: **3 guests in 1.20 s** vs on-demand `full_resolve_hint`: **199 guests in 10.26 s**).
+- **Narration:** "Sthira isolates the local neighbourhood around the new family, keeps 0 hard violations, and moves only **3 guests** instead of reshuffling **199** in an on-demand ~10 s full re-solve."
 
-### 1:00 – 1:40 | Infeasibility Explanation & Relaxation
-- **Visual:** Click **"Trigger Demo Infeasible Conflict"**. Show the **Why No Valid Plan Exists** panel naming the conflicting constraints, then click a suggested relaxation button (`✓ restores feasibility`) to produce `v3`.
-- **Narration:** "When a constraint makes seating impossible, Sthira shrinks the conflict core with CP-SAT assumptions and suggests single-constraint relaxations you can apply in one click."
+### 0:55 – 1:30 | Infeasibility Explanation & Relaxation
+- **Visual:** Click **"Trigger Demo Infeasible Conflict"**. Show the **Why No Valid Plan Exists** panel naming `F38` (`T23`), `F70` (`T31`), their distance, and the `6.0 m` separation rule, then click a suggested relaxation button to produce `v3`.
+- **Narration:** "When a constraint makes seating impossible, Sthira shrinks the conflict core with CP-SAT assumptions, names the exact pinned tables and distance, and suggests single-constraint relaxations you can apply in one click."
 
-### 1:40 – 2:20 | AWS Architecture in Action (Console Walkthrough)
+### 1:30 – 2:10 | AWS Architecture in Action (Console Walkthrough, `ap-south-1`)
 - **Visual (exact AWS Console pages to screenshot/record):**
-  1. **Step Functions -> State machines -> `SthiraStateMachine` -> Executions -> Graph view:** Show `RunPortfolio` Map branching to `repair_lns`, `repair_full_hint`, `full_resolve_hint` and `SelectBest`.
+  1. **Step Functions -> State machines -> `SthiraStateMachine-zSUsEOghNMXh` -> Executions -> Graph view:** Show `RunPortfolio` Map running **two branches** (`repair_lns` + `repair_full_hint`) for normal repairs, noting the third branch (`full_resolve_hint`) appears only for `compare=true` or static solves (`static` × 2), feeding `SelectBest`.
   2. **DynamoDB -> Tables -> `PlanVersionsTable` -> Explore items:** Show versioned plan pointers, `winningStrategy`, `guestsMoved`, `planS3Key`.
-  3. **CloudWatch -> Log groups -> `/aws/lambda/SolveFunction`:** Show structured JSON `solve_candidate` logs with `job_id`, `cold_start`, `solve_time_s`.
-  4. **S3 -> `ArtifactsBucket`:** Show large instance/plan JSONs stored in S3 (avoiding Step Functions 256 KB / DynamoDB 400 KB limits).
+  3. **CloudWatch -> Log groups -> `/aws/lambda/sthira-stack-SolveFunction-73KUXBBTfyeF`:** Show structured JSON `solve_candidate` logs (`0.03 s` `repair_lns`) and `Init Duration` (`2.3–2.9 s`).
+  4. **S3 -> `sthira-stack-artifactsbucket-wbv4pjuvzwke`:** Show large instance/plan JSONs stored in S3 (avoiding Step Functions 256 KB / DynamoDB 400 KB limits).
 
-### 2:20 – 2:50 | Benchmarks & Honest Limitation
-- **Visual:** Switch to the **Benchmarks** tab in the UI showing `pareto_quality_vs_moves.png`, `guests_moved_by_method.png`, and the `n=400 tight` table.
-- **Narration:** "Across 3,600 benchmark runs, Sthira cuts moves by >95% and beats greedy/local-swap heuristics that fail 59% of tight events. Honest limitation: at 800 guests (~48k variables), static solving takes 9–12 s just for the first feasible solution."
+### 2:10 – 2:35 | Benchmarks & Honest Limitation
+- **Visual:** Switch to the **Benchmarks** tab showing `pareto_quality_vs_moves.png`, `guests_moved_by_method.png`, `soft_score_drift.png`, and the `n=400 tight` table.
+- **Narration:** "Across **600 events × 6 methods**, Sthira cuts moves by **>95% versus full re-solve** and beats `greedy_insertion` (fails **59%** of tight `n=400` events) and `local_swap` (fails **48%**). Honest limitation: over a 5-event tight chain, `repair_lns` soft-score gap drifts from **8.9% to 15.7%** versus **0.4%–2.8%** for `full_resolve_hint`—solved by periodic full re-optimisation (and at 800 guests, static solving takes 9–12 s just for the first feasible solution)."
 
-### 2:50 – 3:00 | Outro
+### 2:35 – 2:45 | Outro
 - **Visual:** GitHub repo (`HirthikBalaji/sthira`) + `SUBMISSION.md` pointer.

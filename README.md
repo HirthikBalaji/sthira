@@ -8,9 +8,9 @@ Sthira combines venue-geometry constraints (draught zones, heater zones, wheelch
 
 ## Measured Results (from `results/bench_full.json`)
 
-Measured in `shared_ref` mode across **100, 200, and 400 guests × `normal` and `tight` profiles × 20 chains × 5 events** (3,600 runs total) at `num_workers = 2`, `time_limit_s = 8.0`. Full tables and bootstrap 95% CIs are in [docs/BENCHMARK.md](docs/BENCHMARK.md).
+Measured in `shared_ref` mode across **100, 200, and 400 guests × `normal` and `tight` profiles × 20 chains × 5 events** (`600` events × `6` methods) at `num_workers = 2`, `time_limit_s = 8.0`. Full tables, per-profile `expected_feasible` breakdown, and bootstrap 95% CIs are in [docs/BENCHMARK.md](docs/BENCHMARK.md).
 
-At **400 guests (`tight`, ~95% seat occupancy, 100 events)**:
+At **400 guests (`tight`, ~93–95% seat occupancy, 100 events; 1 provably infeasible event excluded from move/gap/latency medians)**:
 
 | Method | Succ / 100 | Invalid Returned | Guests Moved Med [95% CI] | Moved p95 | Soft Gap % (med) | Latency p50 / p95 (s) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -21,7 +21,8 @@ At **400 guests (`tight`, ~95% seat occupancy, 100 events)**:
 | `greedy_insertion` | 41 / 100 | 0 | 2.0 [2.0, 3.0] | 6.0 | 9.2% | 0.023 / 0.036 |
 | `local_swap` | 52 / 100 | 0 | 3.0 [2.0, 4.0] | 8.9 | 9.91% | 0.101 / 0.146 |
 
-*(The 1 failed event in `repair_lns` / `full_resolve_hint` at `n=400 tight` is `seed=17, step=4, CHANGE_ZONE`: a true `INFEASIBLE` instance solved in 0.022 s.)*
+- **Headline result:** `repair_lns` cuts guests moved by **>95% versus full re-solve** (`3.0` vs `200.0–383.0`), while `greedy_insertion` fails **59%** (`41/100` succeed) and `local_swap` fails **48%** (`52/100` succeed) of `tight` `n=400` events. Local benchmark median latency is `0.065 s`; live AWS Lambda solver median is **`0.0297 s` (`~0.03 s`)** and **`1.88 s` (`~1.9 s`)** end-to-end via the API.
+- *(The 1 failed event in `repair_lns` / `full_resolve_hint` at `n=400 tight` is `seed=17, step=4, CHANGE_ZONE`: a true `INFEASIBLE` instance solved in 0.022 s. Across all 600 events, all 57 `repair_lns` failures are provably `INFEASIBLE` events where all 6 methods fail.)*
 
 ## Architecture
 
@@ -81,7 +82,8 @@ sam deploy --template-file .aws-sam/build/template.yaml --stack-name sthira-stac
 
 ## Limitations and Honest Weaknesses
 
-- **800-guest static solve latency:** At ~48k variables, CP-SAT needs `9.1–12.2 s` just to find its first feasible incumbent and requires a longer budget (`60 s`).
+- **Soft-score drift over sequential repairs:** On `n=400 tight` 5-event chains, `repair_lns` median soft-score gap drifts from **`8.88%`** (step 0) to **`15.74%`** (step 4), versus **`0.38%–2.77%`** for `full_resolve_hint`. Fix: run periodic full re-optimisation (e.g. every few events or overnight) using the on-demand `compare=true` / `full_resolve_hint` path.
+- **800-guest static solve latency (secondary):** At ~48k variables, CP-SAT needs `9.1–12.2 s` just to find its first feasible incumbent and requires a longer budget (`60 s`).
 - **Single-threaded CP-SAT:** At 400 guests, `num_workers = 1` fails to find a feasible solution within `8 s` (`10/10 UNKNOWN`), requiring `>= 2` vCPUs (hence 3008 MB / `SOLVER_WORKERS=2` on Lambda).
 - **Loose dual bounds:** At 200+ guests, the sparse-affinity linearization produces a loose LP relaxation bound, so quality gaps are measured against a long-run reference rather than a proven optimum.
 - **LNS `k=1` vs full-venue greedy:** On rare `ADD_FAMILY` events, `repair_lns` at `k=1` searches only the 5 nearest tables, whereas `greedy_insertion` scans all ~50 tables.

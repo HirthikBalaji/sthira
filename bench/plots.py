@@ -67,6 +67,31 @@ def generate_plots(in_path: Path, out_dir: Path) -> None:
             fig.savefig(out_dir / "latency_by_size.png", dpi=150)
             plt.close(fig)
 
+        # Soft-score drift over 5-event tight chain at n=400
+        sub_d = df[
+            (df["n_guests"] == max_n)
+            & (df["profile"] == "tight")
+            & df["success"]
+            & (df["ref_soft_score"].notna())
+            & (df["ref_soft_score"] > 0)
+            & (df["method"].isin(["repair_lns", "repair_full_hint", "full_resolve_hint"]))
+        ].copy()
+        if not sub_d.empty:
+            sub_d["soft_gap_pct"] = (
+                100.0 * (sub_d["ref_soft_score"] - sub_d["soft_score"]) / sub_d["ref_soft_score"]
+            )
+            piv_d = sub_d.groupby(["step", "method"])["soft_gap_pct"].median().unstack()
+            fig, ax = plt.subplots(figsize=(7, 4.2))
+            piv_d.plot(marker="o", ax=ax)
+            ax.set_xlabel("Sequential event index (step)")
+            ax.set_ylabel("Median soft-score gap (%)")
+            ax.set_title(f"Soft-Score Drift Across Sequential Repairs (n={max_n}, tight)")
+            ax.set_xticks(sorted(sub_d["step"].unique()))
+            ax.grid(True, alpha=0.3)
+            fig.tight_layout()
+            fig.savefig(out_dir / "soft_score_drift.png", dpi=150)
+            plt.close(fig)
+
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate benchmark PNG plots")
