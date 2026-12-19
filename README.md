@@ -10,6 +10,10 @@
 
 Sthira combines venue-geometry constraints (draught zones, heater zones, wheelchair-accessible clearance paths), move-count minimisation as a first-class objective during repair, and deterministic core-shrinking infeasibility explanations, backed by an honest benchmark.
 
+## Demo Video (`2:36`, 1080p)
+
+https://github.com/user-attachments/assets/54664176-b3c7-429e-a4a3-9b169eed136f
+
 ## Measured Results (from `results/bench_full.json`)
 
 Measured in `shared_ref` mode across **100, 200, and 400 guests × `normal` and `tight` profiles × 20 chains × 5 events** (`600` events × `6` methods) at `num_workers = 2`, `time_limit_s = 8.0`. Full tables, per-profile `expected_feasible` breakdown, and bootstrap 95% CIs are in [docs/BENCHMARK.md](docs/BENCHMARK.md).
