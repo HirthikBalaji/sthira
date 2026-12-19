@@ -3,6 +3,7 @@
 **Minimal-perturbation winter wedding seating engine with venue-geometry constraints, explainable infeasibility, and an AWS Step Functions solver portfolio.**
 
 - **Live Web App (AWS API + Offline Mock Mode):** https://hirthikbalaji.github.io/sthira/
+- **Demo Video (`2:36`, 1080p):** [sthira_demo.mp4](sthira_demo.mp4)
 - **Docs:** [Architecture](docs/ARCHITECTURE.md) · [Benchmark Report](docs/BENCHMARK.md) · [Design Decisions](docs/DECISIONS.md) · [Submission Writeup](docs/SUBMISSION.md) · [Deploy Guide](docs/DEPLOY.md)
 
 > **User story:** A family is planning a winter wedding with 400 guests. Grandparents must sit away from the draught near the doors, a wheelchair user needs an accessible table, two uncles must be kept apart, and families keep RSVPing late. Today a planner re-does the seating by hand and half the guests get shuffled.
