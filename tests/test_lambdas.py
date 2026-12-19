@@ -66,6 +66,7 @@ class FakeTable:
         row["planS3Key"] = ExpressionAttributeValues[":pk"]
         row["winningStrategy"] = ExpressionAttributeValues[":ws"]
         row["candidates"] = ExpressionAttributeValues[":cands"]
+        row["explanation"] = ExpressionAttributeValues.get(":exp")
         return {}
 
     def query(self, **kwargs: Any) -> dict[str, Any]:

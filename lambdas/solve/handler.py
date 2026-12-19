@@ -10,6 +10,7 @@ from typing import Any
 from solver.baselines import full_resolve_hint
 from solver.cpsat import SolverConfig, solve_static
 from solver.events import apply_event, event_from_dict
+from solver.explain import explain_infeasibility
 from solver.model import Instance, Plan
 from solver.repair import RepairConfig, repair_full, repair_lns
 
@@ -86,9 +87,12 @@ def lambda_handler(
             raise ValueError(f"Unknown repair strategy: {strategy}")
 
         plan_key: str | None = None
+        explanation_dict: dict[str, Any] | None = None
         if r_res.plan is not None:
             _write_s3_json(bucket, candidate_key, r_res.plan.to_dict(), s3)
             plan_key = candidate_key
+        elif r_res.status == "INFEASIBLE":
+            explanation_dict = explain_infeasibility(next_inst, shrink_budget_s=2.0).to_dict()
 
         out = {
             "job_id": job_id,
@@ -103,6 +107,7 @@ def lambda_handler(
             "families_moved": r_res.families_moved,
             "soft_score": r_res.soft_score,
             "solve_time_s": round(r_res.solve_time_s, 4),
+            "explanation": explanation_dict,
             "cold_start": is_cold,
             "init_duration_s": _INIT_DURATION_S,
             "handler_time_s": round(time.perf_counter() - t0, 4),
@@ -113,9 +118,12 @@ def lambda_handler(
             SolverConfig(time_limit_s=time_limit_s, num_workers=workers, random_seed=seed),
         )
         plan_key = None
+        explanation_dict = None
         if s_res.plan is not None:
             _write_s3_json(bucket, candidate_key, s_res.plan.to_dict(), s3)
             plan_key = candidate_key
+        elif s_res.status == "INFEASIBLE":
+            explanation_dict = explain_infeasibility(inst, shrink_budget_s=2.0).to_dict()
 
         out = {
             "job_id": job_id,
@@ -130,6 +138,7 @@ def lambda_handler(
             "families_moved": 0,
             "soft_score": s_res.objective_value,
             "solve_time_s": round(s_res.solve_time_s, 4),
+            "explanation": explanation_dict,
             "cold_start": is_cold,
             "init_duration_s": _INIT_DURATION_S,
             "handler_time_s": round(time.perf_counter() - t0, 4),

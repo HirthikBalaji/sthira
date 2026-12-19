@@ -120,11 +120,13 @@ def lambda_handler(
         final_status = "INFEASIBLE" if any_infeasible else "FAILED"
         final_plan_key = ""
 
+    explanation = next((c.get("explanation") for c in candidates if c.get("explanation")), None)
+
     ddb.Table(jobs_table_name).update_item(
         Key={"jobId": job_id},
         UpdateExpression=(
             "SET #st = :st, updatedAt = :u, planS3Key = :pk, "
-            "winningStrategy = :ws, candidates = :cands"
+            "winningStrategy = :ws, candidates = :cands, explanation = :exp"
         ),
         ExpressionAttributeNames={"#st": "status"},
         ExpressionAttributeValues=_to_ddb(
@@ -134,6 +136,7 @@ def lambda_handler(
                 ":pk": final_plan_key,
                 ":ws": best.get("strategy") if best else None,
                 ":cands": candidates,
+                ":exp": explanation,
             }
         ),
     )
@@ -147,6 +150,7 @@ def lambda_handler(
         "winning_strategy": best.get("strategy") if best else None,
         "guests_moved": best.get("guests_moved") if best else None,
         "solve_time_s": best.get("solve_time_s") if best else None,
+        "explanation": explanation,
     }
     print(json.dumps({"event": "select_best", **result}))
     _ = context
