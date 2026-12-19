@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import statistics
 import time
 import urllib.request
@@ -13,22 +14,32 @@ from solver.events import AddFamilyEvent
 from solver.model import Family, Member
 
 
-def _http_json(method: str, url: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
+def _http_json(
+    method: str,
+    url: str,
+    body: dict[str, Any] | None = None,
+    api_key: str = "",
+) -> dict[str, Any]:
     data = json.dumps(body).encode("utf-8") if body is not None else None
+    headers = {"Content-Type": "application/json"}
+    if api_key:
+        headers["x-api-key"] = api_key
     req = urllib.request.Request(
         url,
         data=data,
         method=method,
-        headers={"Content-Type": "application/json"},
+        headers=headers,
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
         return dict(json.loads(resp.read().decode("utf-8")))
 
 
-def _poll_job(base_url: str, job_id: str, timeout_s: float = 120.0) -> dict[str, Any]:
+def _poll_job(
+    base_url: str, job_id: str, api_key: str = "", timeout_s: float = 120.0
+) -> dict[str, Any]:
     t0 = time.perf_counter()
     while time.perf_counter() - t0 < timeout_s:
-        res = _http_json("GET", f"{base_url}/jobs/{job_id}")
+        res = _http_json("GET", f"{base_url}/jobs/{job_id}", api_key=api_key)
         if res.get("status") in ("COMPLETED", "INFEASIBLE", "FAILED"):
             return res
         time.sleep(1.0)
@@ -38,6 +49,7 @@ def _poll_job(base_url: str, job_id: str, timeout_s: float = 120.0) -> dict[str,
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Sthira deployed API smoke client")
     parser.add_argument("--api-url", required=True, help="HTTP API base URL")
+    parser.add_argument("--api-key", default=os.environ.get("STHIRA_API_KEY", ""))
     parser.add_argument("--n-guests", type=int, default=400)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--repair-runs", type=int, default=1)
@@ -49,6 +61,7 @@ def main(argv: list[str] | None = None) -> int:
         "POST",
         f"{base}/instances/generate",
         {"n_guests": args.n_guests, "seed": args.seed},
+        api_key=args.api_key,
     )
     print(f"Generated: {gen}")
 
@@ -58,8 +71,9 @@ def main(argv: list[str] | None = None) -> int:
         "POST",
         f"{base}/jobs",
         {"instance_key": gen["instance_key"], "version": 1},
+        api_key=args.api_key,
     )
-    done1 = _poll_job(base, job1["job_id"])
+    done1 = _poll_job(base, job1["job_id"], api_key=args.api_key)
     print(
         f"Static job {job1['job_id']}: status={done1['status']}, "
         f"wall={time.perf_counter() - t0:.2f}s, plan={done1.get('planS3Key')}"
@@ -88,8 +102,9 @@ def main(argv: list[str] | None = None) -> int:
                 "prev_plan_key": done1["planS3Key"],
                 "change_event": ev,
             },
+            api_key=args.api_key,
         )
-        done_r = _poll_job(base, j_rep["job_id"])
+        done_r = _poll_job(base, j_rep["job_id"], api_key=args.api_key)
         dt = time.perf_counter() - tr0
         latencies.append(dt)
         print(

@@ -11,6 +11,10 @@ Parameters:
     Type: Number
     Default: 2
     Description: CP-SAT num_workers inside SolveFunction
+  SolverTimeLimitS:
+    Type: Number
+    Default: 15
+    Description: Max CP-SAT solve time in seconds (well under 120s Lambda timeout)
   MapMaxConcurrency:
     Type: Number
     Default: 3
@@ -19,6 +23,15 @@ Parameters:
     Type: String
     Default: x86_64
     AllowedValues: [x86_64, arm64]
+  AmplifyOrigin:
+    Type: String
+    Default: http://localhost:5173
+    Description: Additional allowed CORS origin (e.g. Amplify app URL)
+  ApiSecret:
+    Type: String
+    Default: ""
+    NoEcho: true
+    Description: Optional shared secret checked against x-api-key header
 
 Globals:
   Function:
@@ -94,6 +107,7 @@ Resources:
         Variables:
           ARTIFACTS_BUCKET: !Ref ArtifactsBucket
           SOLVER_WORKERS: !Ref SolverWorkers
+          SOLVER_TIME_LIMIT_S: !Ref SolverTimeLimitS
       Policies:
         - S3CrudPolicy:
             BucketName: !Ref ArtifactsBucket
@@ -132,6 +146,12 @@ Resources:
       LogGroupName: !Sub /aws/lambda/${SelectBestFunction}
       RetentionInDays: 7
 
+  StateMachineLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/vendedlogs/states/${AWS::StackName}-sm
+      RetentionInDays: 7
+
   SthiraStateMachine:
     Type: AWS::Serverless::StateMachine
     Properties:
@@ -140,21 +160,48 @@ Resources:
       DefinitionSubstitutions:
         SolveFunctionArn: !GetAtt SolveFunction.Arn
         SelectBestFunctionArn: !GetAtt SelectBestFunction.Arn
+        JobsTableName: !Ref JobsTable
+      Logging:
+        Level: ALL
+        IncludeExecutionData: false
+        Destinations:
+          - CloudWatchLogsLogGroup:
+              LogGroupArn: !GetAtt StateMachineLogGroup.Arn
       Policies:
         - LambdaInvokePolicy:
             FunctionName: !Ref SolveFunction
         - LambdaInvokePolicy:
             FunctionName: !Ref SelectBestFunction
+        - DynamoDBWritePolicy:
+            TableName: !Ref JobsTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - logs:CreateLogDelivery
+                - logs:GetLogDelivery
+                - logs:UpdateLogDelivery
+                - logs:DeleteLogDelivery
+                - logs:ListLogDeliveries
+                - logs:PutResourcePolicy
+                - logs:DescribeResourcePolicies
+                - logs:DescribeLogGroups
+              Resource: '*'
       Tags:
         project: sthira
 
   SthiraHttpApi:
     Type: AWS::Serverless::HttpApi
     Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 10
+        ThrottlingRateLimit: 5
       CorsConfiguration:
-        AllowOrigins: ['*']
+        AllowOrigins:
+          - http://localhost:5173
+          - http://localhost:4173
+          - !Ref AmplifyOrigin
         AllowMethods: [GET, POST, OPTIONS]
-        AllowHeaders: [Content-Type]
+        AllowHeaders: [Content-Type, x-api-key]
       Tags:
         project: sthira
 
@@ -176,6 +223,7 @@ Resources:
           PLAN_VERSIONS_TABLE: !Ref PlanVersionsTable
           STATE_MACHINE_ARN: !Ref SthiraStateMachine
           MAP_MAX_CONCURRENCY: !Ref MapMaxConcurrency
+          API_SECRET: !Ref ApiSecret
       Policies:
         - S3CrudPolicy:
             BucketName: !Ref ArtifactsBucket
@@ -227,9 +275,9 @@ Outputs:
   ApiUrl:
     Description: HTTP API base URL
     Value: !Sub https://${SthiraHttpApi}.execute-api.${AWS::Region}.amazonaws.com
-  ArtifactsBucketName:
-    Value: !Ref ArtifactsBucket
   StateMachineArn:
     Value: !Ref SthiraStateMachine
+  BucketName:
+    Value: !Ref ArtifactsBucket
   SolveFunctionName:
     Value: !Ref SolveFunction

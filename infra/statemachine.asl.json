@@ -13,9 +13,15 @@
           "SolveCandidate": {
             "Type": "Task",
             "Resource": "${SolveFunctionArn}",
+            "TimeoutSeconds": 110,
             "Retry": [
               {
-                "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException"],
+                "ErrorEquals": [
+                  "Lambda.ServiceException",
+                  "Lambda.AWSLambdaException",
+                  "Lambda.SdkClientException",
+                  "Lambda.TooManyRequestsException"
+                ],
                 "IntervalSeconds": 2,
                 "MaxAttempts": 2,
                 "BackoffRate": 2.0
@@ -25,11 +31,19 @@
           }
         }
       },
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "MarkJobFailed"
+        }
+      ],
       "Next": "SelectBest"
     },
     "SelectBest": {
       "Type": "Task",
       "Resource": "${SelectBestFunctionArn}",
+      "TimeoutSeconds": 25,
       "Parameters": {
         "bucket.$": "$.bucket",
         "job_id.$": "$.job_id",
@@ -38,7 +52,44 @@
         "instance_key.$": "$.instance_key",
         "candidates.$": "$.candidates"
       },
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "MarkJobFailed"
+        }
+      ],
       "End": true
+    },
+    "MarkJobFailed": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:updateItem",
+      "Parameters": {
+        "TableName": "${JobsTableName}",
+        "Key": {
+          "jobId": {
+            "S.$": "$.job_id"
+          }
+        },
+        "UpdateExpression": "SET #st = :st, errorDetail = :err",
+        "ExpressionAttributeNames": {
+          "#st": "status"
+        },
+        "ExpressionAttributeValues": {
+          ":st": {
+            "S": "FAILED"
+          },
+          ":err": {
+            "S.$": "States.JsonToString($.error)"
+          }
+        }
+      },
+      "Next": "JobFailedEnd"
+    },
+    "JobFailedEnd": {
+      "Type": "Fail",
+      "Error": "SthiraPortfolioFailed",
+      "Cause": "Portfolio or SelectBest failed; job marked FAILED in DynamoDB."
     }
   }
 }

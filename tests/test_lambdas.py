@@ -227,3 +227,32 @@ def test_api_solve_select_best_end_to_end_mocked() -> None:
     )
     assert get_v["statusCode"] == 200
     assert "plan" in json.loads(get_v["body"])
+
+    # 7. Shared-secret check returns 401 when API_SECRET is set and x-api-key mismatches
+    os.environ["API_SECRET"] = "test-secret-123"
+    try:
+        unauth = api_mod.lambda_handler(
+            {
+                "requestContext": {"http": {"method": "GET"}},
+                "rawPath": f"/jobs/{sfn_in2['job_id']}",
+                "headers": {"x-api-key": "wrong"},
+            },
+            s3_client=s3,
+            ddb_resource=ddb,
+            sfn_client=sfn,
+        )
+        assert unauth["statusCode"] == 401
+        auth = api_mod.lambda_handler(
+            {
+                "requestContext": {"http": {"method": "GET"}},
+                "rawPath": f"/jobs/{sfn_in2['job_id']}",
+                "pathParameters": {"id": sfn_in2["job_id"]},
+                "headers": {"X-Api-Key": "test-secret-123"},
+            },
+            s3_client=s3,
+            ddb_resource=ddb,
+            sfn_client=sfn,
+        )
+        assert auth["statusCode"] == 200
+    finally:
+        os.environ.pop("API_SECRET", None)

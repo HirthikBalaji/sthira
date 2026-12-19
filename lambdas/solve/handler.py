@@ -60,7 +60,9 @@ def lambda_handler(
     strategy = str(event.get("strategy", "repair_lns"))
     seed = int(event.get("seed", 42))
     workers = int(event.get("num_workers") or os.environ.get("SOLVER_WORKERS", "2"))
-    time_limit_s = float(event.get("time_limit_s", 10.0))
+    raw_limit = float(event.get("time_limit_s") or os.environ.get("SOLVER_TIME_LIMIT_S", "15.0"))
+    # Never allow solver to exceed the 120s Lambda timeout (leave 30s headroom for S3 I/O + explain)
+    time_limit_s = min(max(0.5, raw_limit), 90.0)
 
     instance_key = str(event["instance_key"])
     inst = Instance.from_dict(_read_s3_json(bucket, instance_key, s3))

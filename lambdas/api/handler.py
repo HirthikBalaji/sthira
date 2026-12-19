@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hmac
 import json
 import os
 import time
@@ -90,6 +91,13 @@ def lambda_handler(
 
     if method == "OPTIONS":
         return _resp(200, {"ok": True})
+
+    expected_secret = os.environ.get("API_SECRET", "")
+    if expected_secret:
+        headers_lower = {str(k).lower(): str(v) for k, v in (event.get("headers") or {}).items()}
+        provided = headers_lower.get("x-api-key", "")
+        if not hmac.compare_digest(provided, expected_secret):
+            return _resp(401, {"error": "Unauthorized"})
 
     body: dict[str, Any] = {}
     if event.get("body"):

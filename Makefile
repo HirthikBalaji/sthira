@@ -36,7 +36,7 @@ docs-numbers:
 
 deploy:
 	sam build --template-file infra/template.yaml --use-container
-	sam deploy --guided
+	sam deploy --guided --resolve-image-repos
 
 destroy:
 	sam delete --stack-name $${AWS_STACK_NAME:-sthira-stack}
