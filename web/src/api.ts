@@ -33,9 +33,16 @@ export async function pollAwsJob(
   timeoutMs = 90000,
 ): Promise<Record<string, unknown>> {
   const start = Date.now();
+  let delayMs = 1000;
   while (Date.now() - start < timeoutMs) {
     const r = await fetch(`${baseUrl.replace(/\/$/, "")}/jobs/${jobId}`);
+    if (r.status === 429) {
+      await new Promise((res) => setTimeout(res, delayMs));
+      delayMs = Math.min(delayMs * 2, 16000);
+      continue;
+    }
     if (!r.ok) throw new Error(`GET /jobs/${jobId} failed (${r.status})`);
+    delayMs = 1000;
     const data = (await r.json()) as Record<string, unknown>;
     if (data.status === "COMPLETED" || data.status === "INFEASIBLE" || data.status === "FAILED") {
       return data;

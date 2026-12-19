@@ -1,4 +1,4 @@
-.PHONY: setup test gen solve bench-small bench-full plots docs-numbers deploy destroy
+.PHONY: setup test gen solve bench-small bench-full plots docs-numbers deploy destroy local-aws
 
 PYTHON ?= .venv/bin/python
 PIP ?= .venv/bin/pip
@@ -40,3 +40,7 @@ deploy:
 
 destroy:
 	sam delete --stack-name $${AWS_STACK_NAME:-sthira-stack}
+
+local-aws:
+	docker build --platform linux/amd64 -t sthira-solve:local -f lambdas/solve/Dockerfile .
+	$(PYTHON) -m lambdas.local_aws_runner
