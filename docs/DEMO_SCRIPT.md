@@ -3,7 +3,7 @@
 ## Repeatable Demo Data & Live AWS Measurements
 - **Seed & Scenario:** `demo/scenario.json` (`seed = 42`, `n_guests = 400`, `tight` profile `fill_ratio = 0.93`, precomputed initial plan `v1`).
 - **Late RSVP (`F_DEMO_LATE`, 6 guests, 1 cold-sensitive elder):**
-  - Default 2-branch AWS repair (`repair_lns` + `repair_full_hint`): `repair_lns` moves **3 guests** in **1.2 s** (`1.198 s`) solver time (typical events take **~0.03 s** on Lambda; **API-level** `p50 = 1.88 s` / `~1.9 s` across 21 warm calls; local `n=400 tight` benchmark median is `0.065 s`).
+  - Default 2-branch AWS repair (`repair_lns` + `repair_full_hint`): `repair_lns` moves **3 guests** in **1.2 s** (`1.198 s`) solver time (typical events take **~0.03 s** on Lambda; **API-level warm** `p50 = 1.96 s`, `p95 = 2.66 s` across 30 calls after 3 warm-ups with `0` cold starts; earlier 21-call runs measured `1.88 s` / `2.79 s` `p50`; local `n=400 tight` benchmark median is `0.065 s`).
   - **UI-level** pre-warmed rehearsal wall times (2 runs): Late RSVP action took **4.51 s** (run 1) and **3.40 s** (run 2) (`3.4–4.5 s`); Infeasible conflict action took **6.01 s** (run 1) and **5.93 s** (run 2) (`~6 s`).
   - On-demand compare job (`POST /jobs` with `compare=true`, `full_resolve_hint`, ran earlier): moves **199 guests** in **~10 s** (`10.264 s` solver time, `15.85 s` end-to-end).
 - **Infeasible Case (`F38` & `F70` pinned + `must_separate`):** Live AWS `job-98d534a9e340` returns `INFEASIBLE` with a proven-minimal 3-constraint core (`F38` pinned to `T23`, `F70` pinned to `T31`, `must_separate >= 6.0 m`) and one-click relaxation buttons.
@@ -12,7 +12,7 @@
 
 ### 0:00 – 0:15 | Hook & Headline Result
 - **Visual:** Title / Floor Plan empty state -> click **"Load 400-Guest Winter Wedding Demo"**.
-- **Narration:** "A family is planning a 400-guest winter wedding: elders must sit away from door draughts, wheelchair users need accessible aisles, and late RSVPs keep arriving. Typical events take **~0.03 s** on Lambda (**~1.9 s** end-to-end via the API; **0.065 s** local benchmark median), moving **3 guests** while full re-solve shuffles **200–383 guests**."
+- **Narration:** "A family is planning a 400-guest winter wedding: elders must sit away from door draughts, wheelchair users need accessible aisles, and late RSVPs keep arriving. Typical events take **~0.03 s** on Lambda (**1.96 s** API-level warm median; **0.065 s** local benchmark median), moving **3 guests** while full re-solve shuffles **200–383 guests**."
 
 ### 0:15 – 0:55 | Floor Plan + Late RSVP Diff & Comparison
 - **Visual:** Hover/click tables on the SVG floor plan showing blue draught zones, orange heater zones, wheelchair aisle, and `♿` / `❄` badges. Click **"Trigger Demo Late RSVP"** (3.4–4.5 s live wall time). Highlight purple moved-table rings, **Diff View** (`Moved: 3 guests`), and **Compare Panel** (`repair_lns`: **3 guests in 1.2 s** solver time vs on-demand `full_resolve_hint` ran earlier: **199 guests in ~10 s**).
