@@ -21,7 +21,7 @@ At **400 guests (`tight`, ~93–95% seat occupancy, 100 events; 1 provably infea
 | `greedy_insertion` | 41 / 100 | 0 | 2.0 [2.0, 3.0] | 6.0 | 9.2% | 0.023 / 0.036 |
 | `local_swap` | 52 / 100 | 0 | 3.0 [2.0, 4.0] | 8.9 | 9.91% | 0.101 / 0.146 |
 
-- **Headline result:** `repair_lns` cuts guests moved by **>95% versus full re-solve** (`3.0` vs `200.0–383.0`), while `greedy_insertion` fails **59%** (`41/100` succeed) and `local_swap` fails **48%** (`52/100` succeed) of `tight` `n=400` events. Local benchmark median latency is `0.065 s`; live AWS Lambda solver median is **`0.0297 s` (`~0.03 s`)** and **`1.88 s` (`~1.9 s`)** end-to-end via the API.
+- **Headline result:** `repair_lns` cuts guests moved by **>95% versus full re-solve** (`3.0` vs `200.0–383.0`), while `greedy_insertion` fails **59%** (`41/100` succeed) and `local_swap` fails **48%** (`52/100` succeed) of `tight` `n=400` events. Local benchmark median latency is `0.065 s`; on AWS, Lambda solver median is **`0.0297 s` (`~0.03 s`)**, **API-level** end-to-end latency is **`1.88 s` (`~1.9 s`)** `p50` (21 calls), and **UI-level** pre-warmed rehearsal wall time is **`3.4–4.5 s`** for late RSVP (`~6 s` for infeasible explain).
 - *(The 1 failed event in `repair_lns` / `full_resolve_hint` at `n=400 tight` is `seed=17, step=4, CHANGE_ZONE`: a true `INFEASIBLE` instance solved in 0.022 s. Across all 600 events, all 57 `repair_lns` failures are provably `INFEASIBLE` events where all 6 methods fail.)*
 
 ## Architecture
@@ -59,7 +59,7 @@ npm run dev
 
 ## Deploy to AWS (`infra/template.yaml`)
 
-> **Note:** Verified live in `ap-south-1` on a personal AWS account (after switching from a temporary Workshop Studio account without `iam:CreateRole`; Lambda concurrency quota = `10`, `MemorySize = 3008`, `SolverWorkers = 2`, `MapMaxConcurrency = 3`, zip-packaged `SolveFunction` at `241.35 MB` unzipped). Across 21 live repair calls on a 400-guest instance (`21/21 COMPLETED`), `repair_lns` won `21/21` with `p50 = 0.0297 s` inside Lambda and **`p50 = 1.88 s` (`p95 = 2.92 s`) end-to-end** (cold-start `Init Duration`: `2.32–2.88 s`). The portfolio provides robustness (`repair_full_hint` fallback) and optional on-demand `full_resolve_hint` comparison (`compare=true`). Live infeasible path (`job-98d534a9e340`) returned a proven-minimal 3-constraint core in `17.345 s` wall time (`3.47 s` shrink). See [docs/evidence/README.md](docs/evidence/README.md) and [docs/DEPLOY.md](docs/DEPLOY.md) for full steps (including the ECR container variant in `infra/template-container.yaml`).
+> **Note:** Verified live in `ap-south-1` on a personal AWS account (after switching from a temporary Workshop Studio account without `iam:CreateRole`; Lambda concurrency quota = `10`, `MemorySize = 3008`, `SolverWorkers = 2`, `MapMaxConcurrency = 3`, zip-packaged `SolveFunction` at `241.35 MB` unzipped). Across 21 live repair calls on a 400-guest instance (`21/21 COMPLETED`), `repair_lns` won `21/21` with `p50 = 0.0297 s` inside Lambda and **API-level `p50 = 1.88 s` (`p95 = 2.92 s`)** end-to-end (cold-start `Init Duration`: `2.32–2.88 s`). Across 2 pre-warmed UI rehearsals on `demo/scenario.json`, **UI-level** wall time was **`3.4–4.5 s`** for late RSVP and **`~6 s`** for infeasible explain. The portfolio provides robustness (`repair_full_hint` fallback) and optional on-demand `full_resolve_hint` comparison (`compare=true`). See [docs/evidence/README.md](docs/evidence/README.md) and [docs/DEPLOY.md](docs/DEPLOY.md) for full steps (including the ECR container variant in `infra/template-container.yaml`).
 
 ```bash
 sam validate --template-file infra/template.yaml --lint
@@ -87,6 +87,7 @@ sam deploy --template-file .aws-sam/build/template.yaml --stack-name sthira-stac
 - **Single-threaded CP-SAT:** At 400 guests, `num_workers = 1` fails to find a feasible solution within `8 s` (`10/10 UNKNOWN`), requiring `>= 2` vCPUs (hence 3008 MB / `SOLVER_WORKERS=2` on Lambda).
 - **Loose dual bounds:** At 200+ guests, the sparse-affinity linearization produces a loose LP relaxation bound, so quality gaps are measured against a long-run reference rather than a proven optimum.
 - **LNS `k=1` vs full-venue greedy:** On rare `ADD_FAMILY` events, `repair_lns` at `k=1` searches only the 5 nearest tables, whereas `greedy_insertion` scans all ~50 tables.
+- **Multi-worker non-determinism:** Instance/event generation is seeded, but CP-SAT with `num_workers > 1` is non-deterministic across runs due to parallel search interleaving (see `results/n400_tight_seed17_step4.json`).
 
 ## AI Coding Tools Used
 

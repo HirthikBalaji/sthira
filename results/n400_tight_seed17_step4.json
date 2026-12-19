@@ -1,0 +1,8370 @@
+{
+  "note": "n=400 tight seed=17 chain up to step 4 (CHANGE_ZONE); multi-worker init solve (num_workers=4) is non-deterministic across runs.",
+  "n_guests": 400,
+  "profile": "tight",
+  "seed": 17,
+  "fill_ratio": 0.93,
+  "base_instance": {
+    "schema_version": 1,
+    "venue": {
+      "width_m": 46.2,
+      "height_m": 36.0,
+      "grid_resolution_m": 0.5,
+      "entrances": [
+        {
+          "x": 1.5,
+          "y": 18.0
+        }
+      ],
+      "obstacles": [
+        {
+          "x": 42.7,
+          "y": 12.6,
+          "w": 2.5,
+          "h": 4.0
+        }
+      ],
+      "zones": [
+        {
+          "id": "Z_DRAUGHT_DOOR",
+          "type": "draught",
+          "polygon": [
+            [
+              0.0,
+              13.0
+            ],
+            [
+              4.5,
+              13.0
+            ],
+            [
+              4.5,
+              23.0
+            ],
+            [
+              0.0,
+              23.0
+            ]
+          ]
+        },
+        {
+          "id": "Z_HEATER_STAGE",
+          "type": "heater",
+          "polygon": [
+            [
+              37.2,
+              9.0
+            ],
+            [
+              42.2,
+              9.0
+            ],
+            [
+              42.2,
+              27.0
+            ],
+            [
+              37.2,
+              27.0
+            ]
+          ]
+        }
+      ]
+    },
+    "tables": [
+      {
+        "id": "T1",
+        "x": 5.0,
+        "y": 4.5,
+        "capacity": 11
+      },
+      {
+        "id": "T2",
+        "x": 9.6,
+        "y": 4.5,
+        "capacity": 10
+      },
+      {
+        "id": "T3",
+        "x": 14.2,
+        "y": 4.5,
+        "capacity": 9
+      },
+      {
+        "id": "T4",
+        "x": 18.8,
+        "y": 4.5,
+        "capacity": 10
+      },
+      {
+        "id": "T5",
+        "x": 23.4,
+        "y": 4.5,
+        "capacity": 11
+      },
+      {
+        "id": "T6",
+        "x": 28.0,
+        "y": 4.5,
+        "capacity": 9
+      },
+      {
+        "id": "T7",
+        "x": 32.6,
+        "y": 4.5,
+        "capacity": 9
+      },
+      {
+        "id": "T8",
+        "x": 37.2,
+        "y": 4.5,
+        "capacity": 11
+      },
+      {
+        "id": "T9",
+        "x": 5.0,
+        "y": 9.1,
+        "capacity": 8
+      },
+      {
+        "id": "T10",
+        "x": 9.6,
+        "y": 9.1,
+        "capacity": 11
+      },
+      {
+        "id": "T11",
+        "x": 14.2,
+        "y": 9.1,
+        "capacity": 8
+      },
+      {
+        "id": "T12",
+        "x": 18.8,
+        "y": 9.1,
+        "capacity": 11
+      },
+      {
+        "id": "T13",
+        "x": 23.4,
+        "y": 9.1,
+        "capacity": 11
+      },
+      {
+        "id": "T14",
+        "x": 28.0,
+        "y": 9.1,
+        "capacity": 8
+      },
+      {
+        "id": "T15",
+        "x": 32.6,
+        "y": 9.1,
+        "capacity": 9
+      },
+      {
+        "id": "T16",
+        "x": 37.2,
+        "y": 9.1,
+        "capacity": 11
+      },
+      {
+        "id": "T17",
+        "x": 5.0,
+        "y": 13.7,
+        "capacity": 8
+      },
+      {
+        "id": "T18",
+        "x": 9.6,
+        "y": 13.7,
+        "capacity": 10
+      },
+      {
+        "id": "T19",
+        "x": 14.2,
+        "y": 13.7,
+        "capacity": 11
+      },
+      {
+        "id": "T20",
+        "x": 18.8,
+        "y": 13.7,
+        "capacity": 9
+      },
+      {
+        "id": "T21",
+        "x": 23.4,
+        "y": 13.7,
+        "capacity": 9
+      },
+      {
+        "id": "T22",
+        "x": 28.0,
+        "y": 13.7,
+        "capacity": 9
+      },
+      {
+        "id": "T23",
+        "x": 32.6,
+        "y": 13.7,
+        "capacity": 10
+      },
+      {
+        "id": "T24",
+        "x": 37.2,
+        "y": 13.7,
+        "capacity": 9
+      },
+      {
+        "id": "T25",
+        "x": 5.0,
+        "y": 18.3,
+        "capacity": 8
+      },
+      {
+        "id": "T26",
+        "x": 9.6,
+        "y": 18.3,
+        "capacity": 8
+      },
+      {
+        "id": "T27",
+        "x": 14.2,
+        "y": 18.3,
+        "capacity": 10
+      },
+      {
+        "id": "T28",
+        "x": 18.8,
+        "y": 18.3,
+        "capacity": 11
+      },
+      {
+        "id": "T29",
+        "x": 23.4,
+        "y": 18.3,
+        "capacity": 8
+      },
+      {
+        "id": "T30",
+        "x": 28.0,
+        "y": 18.3,
+        "capacity": 8
+      },
+      {
+        "id": "T31",
+        "x": 32.6,
+        "y": 18.3,
+        "capacity": 10
+      },
+      {
+        "id": "T32",
+        "x": 37.2,
+        "y": 18.3,
+        "capacity": 12
+      },
+      {
+        "id": "T33",
+        "x": 5.0,
+        "y": 22.9,
+        "capacity": 10
+      },
+      {
+        "id": "T34",
+        "x": 9.6,
+        "y": 22.9,
+        "capacity": 12
+      },
+      {
+        "id": "T35",
+        "x": 14.2,
+        "y": 22.9,
+        "capacity": 10
+      },
+      {
+        "id": "T36",
+        "x": 18.8,
+        "y": 22.9,
+        "capacity": 11
+      },
+      {
+        "id": "T37",
+        "x": 23.4,
+        "y": 22.9,
+        "capacity": 12
+      },
+      {
+        "id": "T38",
+        "x": 28.0,
+        "y": 22.9,
+        "capacity": 10
+      },
+      {
+        "id": "T39",
+        "x": 32.6,
+        "y": 22.9,
+        "capacity": 12
+      },
+      {
+        "id": "T40",
+        "x": 37.2,
+        "y": 22.9,
+        "capacity": 8
+      },
+      {
+        "id": "T41",
+        "x": 5.0,
+        "y": 27.5,
+        "capacity": 8
+      },
+      {
+        "id": "T42",
+        "x": 9.6,
+        "y": 27.5,
+        "capacity": 12
+      },
+      {
+        "id": "T43",
+        "x": 14.2,
+        "y": 27.5,
+        "capacity": 10
+      },
+      {
+        "id": "T44",
+        "x": 18.8,
+        "y": 27.5,
+        "capacity": 12
+      }
+    ],
+    "families": [
+      {
+        "id": "F1",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G1",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G2",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G3",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F2",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G4",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G5",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G6",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G7",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G8",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F3",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G9",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G10",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G11",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G12",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G13",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G14",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F4",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G15",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G16",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F5",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G17",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G18",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G19",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G20",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F6",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G21",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G22",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G23",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G24",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F7",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G25",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G26",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G27",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G28",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F8",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G29",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G30",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F9",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G31",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F10",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G32",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G33",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G34",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F11",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G35",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G36",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G37",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G38",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F12",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G39",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G40",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F13",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G41",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G42",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G43",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F14",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G44",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G45",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G46",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F15",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G47",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G48",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G49",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G50",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G51",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F16",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G52",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G53",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G54",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G55",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G56",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G57",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F17",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G58",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G59",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G60",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F18",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G61",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G62",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G63",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G64",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G65",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G66",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G67",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G68",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F19",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G69",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F20",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G70",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G71",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G72",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G73",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G74",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F21",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G75",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G76",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G77",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G78",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G79",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F22",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G80",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G81",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F23",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G82",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G83",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G84",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G85",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F24",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G86",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G87",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G88",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G89",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F25",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G90",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G91",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G92",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G93",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G94",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G95",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F26",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G96",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G97",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F27",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G98",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G99",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G100",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F28",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G101",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G102",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G103",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G104",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G105",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F29",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G106",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G107",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G108",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G109",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F30",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G110",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G111",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G112",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F31",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G113",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G114",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F32",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G115",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G116",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G117",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G118",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G119",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G120",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F33",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G121",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G122",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G123",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F34",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G124",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G125",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G126",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G127",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G128",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G129",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G130",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G131",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F35",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G132",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G133",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F36",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G134",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G135",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G136",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G137",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G138",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F37",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G139",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G140",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G141",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G142",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G143",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F38",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G144",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G145",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G146",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G147",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G148",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F39",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G149",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F40",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G150",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G151",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G152",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F41",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G153",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          }
+        ]
+      },
+      {
+        "id": "F42",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G154",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G155",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G156",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G157",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F43",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G158",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G159",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G160",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F44",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G161",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G162",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G163",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G164",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G165",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G166",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F45",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G167",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G168",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G169",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F46",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G170",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G171",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G172",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G173",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F47",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G174",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G175",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G176",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G177",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G178",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F48",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G179",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G180",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F49",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G181",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G182",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G183",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G184",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F50",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G185",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G186",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G187",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G188",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G189",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G190",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F51",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G191",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G192",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G193",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F52",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G194",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G195",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G196",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F53",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G197",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G198",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F54",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G199",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G200",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G201",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G202",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F55",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G203",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G204",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F56",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G205",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G206",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G207",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G208",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F57",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G209",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G210",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G211",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G212",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F58",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G213",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G214",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G215",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G216",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F59",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G217",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G218",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F60",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G219",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G220",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G221",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G222",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F61",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G223",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G224",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G225",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G226",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G227",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F62",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G228",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G229",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G230",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F63",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G231",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G232",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G233",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F64",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G234",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G235",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G236",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G237",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G238",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F65",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G239",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G240",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G241",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G242",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F66",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G243",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G244",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F67",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G245",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          }
+        ]
+      },
+      {
+        "id": "F68",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G246",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G247",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G248",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G249",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F69",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G250",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G251",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G252",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F70",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G253",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G254",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G255",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F71",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G256",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G257",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F72",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G258",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G259",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G260",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G261",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F73",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G262",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G263",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G264",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G265",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F74",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G266",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G267",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G268",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F75",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G269",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F76",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G270",
+            "age_band": "adult",
+            "wheelchair": true,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G271",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G272",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G273",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G274",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G275",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G276",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F77",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G277",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G278",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G279",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G280",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G281",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F78",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G282",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F79",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G283",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G284",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G285",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G286",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F80",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G287",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G288",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G289",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G290",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F81",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G291",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G292",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G293",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F82",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G294",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G295",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G296",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G297",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F83",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G298",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G299",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G300",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G301",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G302",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G303",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F84",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G304",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G305",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G306",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G307",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F85",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G308",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G309",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G310",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F86",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G311",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G312",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F87",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G313",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G314",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F88",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G315",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G316",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F89",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G317",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G318",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F90",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G319",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G320",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F91",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G321",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G322",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G323",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G324",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G325",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F92",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G326",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G327",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G328",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F93",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G329",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G330",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G331",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G332",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G333",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F94",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G334",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G335",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G336",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G337",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G338",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G339",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F95",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G340",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G341",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G342",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G343",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G344",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F96",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G345",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F97",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G346",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G347",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G348",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G349",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G350",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G351",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F98",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G352",
+            "age_band": "adult",
+            "wheelchair": true,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G353",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F99",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G354",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G355",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G356",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G357",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F100",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G358",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G359",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G360",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G361",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G362",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F101",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G363",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G364",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G365",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G366",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F102",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G367",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G368",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G369",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F103",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G370",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F104",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G371",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G372",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F105",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G373",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G374",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G375",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G376",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F106",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G377",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G378",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F107",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G379",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G380",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G381",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F108",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G382",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G383",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F109",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G384",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G385",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F110",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G386",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G387",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F111",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G388",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G389",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G390",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G391",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F112",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G392",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G393",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G394",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F113",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G395",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G396",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G397",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F114",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G398",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G399",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G400",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      }
+    ],
+    "constraints": {
+      "must_separate": [
+        {
+          "a": "F2",
+          "b": "F3",
+          "reason": "family dispute"
+        },
+        {
+          "a": "F7",
+          "b": "F8",
+          "reason": "family dispute"
+        },
+        {
+          "a": "F9",
+          "b": "F10",
+          "reason": "family dispute"
+        },
+        {
+          "a": "F11",
+          "b": "F12",
+          "reason": "family dispute"
+        }
+      ],
+      "must_together": [
+        {
+          "a": "F1",
+          "b": "F4",
+          "reason": "close relatives"
+        },
+        {
+          "a": "F5",
+          "b": "F6",
+          "reason": "close relatives"
+        }
+      ],
+      "fixed": [
+        {
+          "family": "F61",
+          "table": "T1"
+        },
+        {
+          "family": "F67",
+          "table": "T42"
+        }
+      ],
+      "affinity": [
+        {
+          "a": "F1",
+          "b": "F3",
+          "w": 2
+        },
+        {
+          "a": "F1",
+          "b": "F4",
+          "w": 7
+        },
+        {
+          "a": "F2",
+          "b": "F5",
+          "w": 7
+        },
+        {
+          "a": "F3",
+          "b": "F4",
+          "w": 9
+        },
+        {
+          "a": "F3",
+          "b": "F5",
+          "w": 9
+        },
+        {
+          "a": "F4",
+          "b": "F5",
+          "w": 5
+        },
+        {
+          "a": "F6",
+          "b": "F7",
+          "w": 3
+        },
+        {
+          "a": "F6",
+          "b": "F8",
+          "w": 4
+        },
+        {
+          "a": "F6",
+          "b": "F10",
+          "w": 10
+        },
+        {
+          "a": "F7",
+          "b": "F9",
+          "w": 8
+        },
+        {
+          "a": "F8",
+          "b": "F10",
+          "w": 5
+        },
+        {
+          "a": "F9",
+          "b": "F10",
+          "w": 9
+        },
+        {
+          "a": "F11",
+          "b": "F12",
+          "w": 6
+        },
+        {
+          "a": "F11",
+          "b": "F13",
+          "w": 3
+        },
+        {
+          "a": "F11",
+          "b": "F15",
+          "w": 5
+        },
+        {
+          "a": "F12",
+          "b": "F13",
+          "w": 6
+        },
+        {
+          "a": "F12",
+          "b": "F14",
+          "w": 7
+        },
+        {
+          "a": "F13",
+          "b": "F14",
+          "w": 8
+        },
+        {
+          "a": "F13",
+          "b": "F15",
+          "w": 9
+        },
+        {
+          "a": "F14",
+          "b": "F15",
+          "w": 7
+        },
+        {
+          "a": "F16",
+          "b": "F17",
+          "w": 7
+        },
+        {
+          "a": "F16",
+          "b": "F20",
+          "w": 9
+        },
+        {
+          "a": "F17",
+          "b": "F18",
+          "w": 9
+        },
+        {
+          "a": "F17",
+          "b": "F19",
+          "w": 3
+        },
+        {
+          "a": "F21",
+          "b": "F22",
+          "w": 7
+        },
+        {
+          "a": "F24",
+          "b": "F25",
+          "w": 8
+        },
+        {
+          "a": "F26",
+          "b": "F28",
+          "w": 8
+        },
+        {
+          "a": "F26",
+          "b": "F29",
+          "w": 6
+        },
+        {
+          "a": "F28",
+          "b": "F30",
+          "w": 7
+        },
+        {
+          "a": "F31",
+          "b": "F33",
+          "w": 5
+        },
+        {
+          "a": "F32",
+          "b": "F34",
+          "w": 9
+        },
+        {
+          "a": "F32",
+          "b": "F35",
+          "w": 8
+        },
+        {
+          "a": "F33",
+          "b": "F35",
+          "w": 3
+        },
+        {
+          "a": "F34",
+          "b": "F35",
+          "w": 6
+        },
+        {
+          "a": "F36",
+          "b": "F37",
+          "w": 6
+        },
+        {
+          "a": "F36",
+          "b": "F39",
+          "w": 8
+        },
+        {
+          "a": "F36",
+          "b": "F40",
+          "w": 2
+        },
+        {
+          "a": "F37",
+          "b": "F38",
+          "w": 10
+        },
+        {
+          "a": "F37",
+          "b": "F40",
+          "w": 10
+        },
+        {
+          "a": "F38",
+          "b": "F40",
+          "w": 7
+        },
+        {
+          "a": "F41",
+          "b": "F43",
+          "w": 7
+        },
+        {
+          "a": "F43",
+          "b": "F45",
+          "w": 2
+        },
+        {
+          "a": "F46",
+          "b": "F47",
+          "w": 4
+        },
+        {
+          "a": "F46",
+          "b": "F50",
+          "w": 2
+        },
+        {
+          "a": "F47",
+          "b": "F48",
+          "w": 8
+        },
+        {
+          "a": "F47",
+          "b": "F50",
+          "w": 6
+        },
+        {
+          "a": "F48",
+          "b": "F49",
+          "w": 4
+        },
+        {
+          "a": "F51",
+          "b": "F53",
+          "w": 9
+        },
+        {
+          "a": "F51",
+          "b": "F54",
+          "w": 8
+        },
+        {
+          "a": "F52",
+          "b": "F53",
+          "w": 9
+        },
+        {
+          "a": "F52",
+          "b": "F54",
+          "w": 4
+        },
+        {
+          "a": "F52",
+          "b": "F55",
+          "w": 9
+        },
+        {
+          "a": "F53",
+          "b": "F54",
+          "w": 3
+        },
+        {
+          "a": "F53",
+          "b": "F55",
+          "w": 6
+        },
+        {
+          "a": "F54",
+          "b": "F55",
+          "w": 6
+        },
+        {
+          "a": "F56",
+          "b": "F57",
+          "w": 2
+        },
+        {
+          "a": "F56",
+          "b": "F58",
+          "w": 6
+        },
+        {
+          "a": "F57",
+          "b": "F58",
+          "w": 3
+        },
+        {
+          "a": "F57",
+          "b": "F59",
+          "w": 3
+        },
+        {
+          "a": "F58",
+          "b": "F59",
+          "w": 7
+        },
+        {
+          "a": "F58",
+          "b": "F60",
+          "w": 10
+        },
+        {
+          "a": "F59",
+          "b": "F60",
+          "w": 2
+        },
+        {
+          "a": "F61",
+          "b": "F62",
+          "w": 2
+        },
+        {
+          "a": "F61",
+          "b": "F65",
+          "w": 8
+        },
+        {
+          "a": "F62",
+          "b": "F63",
+          "w": 10
+        },
+        {
+          "a": "F62",
+          "b": "F64",
+          "w": 2
+        },
+        {
+          "a": "F62",
+          "b": "F65",
+          "w": 3
+        },
+        {
+          "a": "F63",
+          "b": "F65",
+          "w": 8
+        },
+        {
+          "a": "F66",
+          "b": "F67",
+          "w": 6
+        },
+        {
+          "a": "F66",
+          "b": "F68",
+          "w": 7
+        },
+        {
+          "a": "F66",
+          "b": "F70",
+          "w": 7
+        },
+        {
+          "a": "F67",
+          "b": "F69",
+          "w": 5
+        },
+        {
+          "a": "F68",
+          "b": "F70",
+          "w": 8
+        },
+        {
+          "a": "F69",
+          "b": "F70",
+          "w": 8
+        },
+        {
+          "a": "F71",
+          "b": "F74",
+          "w": 6
+        },
+        {
+          "a": "F73",
+          "b": "F74",
+          "w": 7
+        },
+        {
+          "a": "F73",
+          "b": "F75",
+          "w": 6
+        },
+        {
+          "a": "F76",
+          "b": "F77",
+          "w": 3
+        },
+        {
+          "a": "F76",
+          "b": "F78",
+          "w": 3
+        },
+        {
+          "a": "F76",
+          "b": "F80",
+          "w": 9
+        },
+        {
+          "a": "F77",
+          "b": "F79",
+          "w": 4
+        },
+        {
+          "a": "F78",
+          "b": "F80",
+          "w": 5
+        },
+        {
+          "a": "F81",
+          "b": "F83",
+          "w": 5
+        },
+        {
+          "a": "F82",
+          "b": "F83",
+          "w": 10
+        },
+        {
+          "a": "F82",
+          "b": "F85",
+          "w": 5
+        },
+        {
+          "a": "F83",
+          "b": "F84",
+          "w": 6
+        },
+        {
+          "a": "F83",
+          "b": "F85",
+          "w": 7
+        },
+        {
+          "a": "F84",
+          "b": "F85",
+          "w": 7
+        },
+        {
+          "a": "F86",
+          "b": "F88",
+          "w": 3
+        },
+        {
+          "a": "F87",
+          "b": "F88",
+          "w": 9
+        },
+        {
+          "a": "F87",
+          "b": "F89",
+          "w": 2
+        },
+        {
+          "a": "F87",
+          "b": "F90",
+          "w": 4
+        },
+        {
+          "a": "F88",
+          "b": "F89",
+          "w": 7
+        },
+        {
+          "a": "F88",
+          "b": "F90",
+          "w": 2
+        },
+        {
+          "a": "F89",
+          "b": "F90",
+          "w": 3
+        },
+        {
+          "a": "F91",
+          "b": "F94",
+          "w": 6
+        },
+        {
+          "a": "F91",
+          "b": "F95",
+          "w": 6
+        },
+        {
+          "a": "F92",
+          "b": "F94",
+          "w": 2
+        },
+        {
+          "a": "F92",
+          "b": "F95",
+          "w": 8
+        },
+        {
+          "a": "F93",
+          "b": "F95",
+          "w": 7
+        },
+        {
+          "a": "F96",
+          "b": "F98",
+          "w": 6
+        },
+        {
+          "a": "F96",
+          "b": "F99",
+          "w": 10
+        },
+        {
+          "a": "F96",
+          "b": "F100",
+          "w": 10
+        },
+        {
+          "a": "F97",
+          "b": "F99",
+          "w": 7
+        },
+        {
+          "a": "F97",
+          "b": "F100",
+          "w": 5
+        },
+        {
+          "a": "F98",
+          "b": "F100",
+          "w": 9
+        },
+        {
+          "a": "F99",
+          "b": "F100",
+          "w": 7
+        },
+        {
+          "a": "F101",
+          "b": "F105",
+          "w": 6
+        },
+        {
+          "a": "F102",
+          "b": "F103",
+          "w": 6
+        },
+        {
+          "a": "F102",
+          "b": "F105",
+          "w": 2
+        },
+        {
+          "a": "F103",
+          "b": "F104",
+          "w": 3
+        },
+        {
+          "a": "F103",
+          "b": "F105",
+          "w": 6
+        },
+        {
+          "a": "F106",
+          "b": "F108",
+          "w": 8
+        },
+        {
+          "a": "F106",
+          "b": "F109",
+          "w": 5
+        },
+        {
+          "a": "F107",
+          "b": "F108",
+          "w": 4
+        },
+        {
+          "a": "F107",
+          "b": "F109",
+          "w": 6
+        },
+        {
+          "a": "F107",
+          "b": "F110",
+          "w": 4
+        },
+        {
+          "a": "F108",
+          "b": "F109",
+          "w": 5
+        },
+        {
+          "a": "F108",
+          "b": "F110",
+          "w": 5
+        },
+        {
+          "a": "F109",
+          "b": "F110",
+          "w": 6
+        },
+        {
+          "a": "F111",
+          "b": "F112",
+          "w": 2
+        },
+        {
+          "a": "F111",
+          "b": "F113",
+          "w": 8
+        },
+        {
+          "a": "F112",
+          "b": "F113",
+          "w": 4
+        },
+        {
+          "a": "F112",
+          "b": "F114",
+          "w": 7
+        },
+        {
+          "a": "F113",
+          "b": "F114",
+          "w": 10
+        }
+      ]
+    },
+    "config": {
+      "min_separation_m": 6.0,
+      "draught_threshold": 0.3,
+      "wheelchair_clearance_m": 1.2,
+      "must_together_hard": true,
+      "side_mixing_weight": 0.0,
+      "heater_bonus_weight": 2.0,
+      "imbalance_penalty_weight": 0.2
+    },
+    "seed": 17
+  },
+  "pre_step4_instance": {
+    "schema_version": 1,
+    "venue": {
+      "width_m": 46.2,
+      "height_m": 36.0,
+      "grid_resolution_m": 0.5,
+      "entrances": [
+        {
+          "x": 1.5,
+          "y": 18.0
+        }
+      ],
+      "obstacles": [
+        {
+          "x": 42.7,
+          "y": 12.6,
+          "w": 2.5,
+          "h": 4.0
+        }
+      ],
+      "zones": [
+        {
+          "id": "Z_DRAUGHT_DOOR",
+          "type": "draught",
+          "polygon": [
+            [
+              0.0,
+              13.0
+            ],
+            [
+              4.5,
+              13.0
+            ],
+            [
+              4.5,
+              23.0
+            ],
+            [
+              0.0,
+              23.0
+            ]
+          ]
+        },
+        {
+          "id": "Z_HEATER_STAGE",
+          "type": "heater",
+          "polygon": [
+            [
+              37.2,
+              9.0
+            ],
+            [
+              42.2,
+              9.0
+            ],
+            [
+              42.2,
+              27.0
+            ],
+            [
+              37.2,
+              27.0
+            ]
+          ]
+        }
+      ]
+    },
+    "tables": [
+      {
+        "id": "T1",
+        "x": 5.0,
+        "y": 4.5,
+        "capacity": 11
+      },
+      {
+        "id": "T2",
+        "x": 9.6,
+        "y": 4.5,
+        "capacity": 10
+      },
+      {
+        "id": "T3",
+        "x": 14.2,
+        "y": 4.5,
+        "capacity": 9
+      },
+      {
+        "id": "T4",
+        "x": 18.8,
+        "y": 4.5,
+        "capacity": 10
+      },
+      {
+        "id": "T5",
+        "x": 23.4,
+        "y": 4.5,
+        "capacity": 11
+      },
+      {
+        "id": "T6",
+        "x": 28.0,
+        "y": 4.5,
+        "capacity": 9
+      },
+      {
+        "id": "T7",
+        "x": 32.6,
+        "y": 4.5,
+        "capacity": 9
+      },
+      {
+        "id": "T8",
+        "x": 37.2,
+        "y": 4.5,
+        "capacity": 11
+      },
+      {
+        "id": "T9",
+        "x": 5.0,
+        "y": 9.1,
+        "capacity": 8
+      },
+      {
+        "id": "T10",
+        "x": 9.6,
+        "y": 9.1,
+        "capacity": 11
+      },
+      {
+        "id": "T11",
+        "x": 14.2,
+        "y": 9.1,
+        "capacity": 8
+      },
+      {
+        "id": "T12",
+        "x": 18.8,
+        "y": 9.1,
+        "capacity": 11
+      },
+      {
+        "id": "T13",
+        "x": 23.4,
+        "y": 9.1,
+        "capacity": 11
+      },
+      {
+        "id": "T14",
+        "x": 28.0,
+        "y": 9.1,
+        "capacity": 8
+      },
+      {
+        "id": "T15",
+        "x": 32.6,
+        "y": 9.1,
+        "capacity": 9
+      },
+      {
+        "id": "T16",
+        "x": 37.2,
+        "y": 9.1,
+        "capacity": 11
+      },
+      {
+        "id": "T17",
+        "x": 5.0,
+        "y": 13.7,
+        "capacity": 8
+      },
+      {
+        "id": "T18",
+        "x": 9.6,
+        "y": 13.7,
+        "capacity": 10
+      },
+      {
+        "id": "T19",
+        "x": 14.2,
+        "y": 13.7,
+        "capacity": 11
+      },
+      {
+        "id": "T20",
+        "x": 18.8,
+        "y": 13.7,
+        "capacity": 9
+      },
+      {
+        "id": "T21",
+        "x": 23.4,
+        "y": 13.7,
+        "capacity": 9
+      },
+      {
+        "id": "T22",
+        "x": 28.0,
+        "y": 13.7,
+        "capacity": 9
+      },
+      {
+        "id": "T23",
+        "x": 32.6,
+        "y": 13.7,
+        "capacity": 10
+      },
+      {
+        "id": "T24",
+        "x": 37.2,
+        "y": 13.7,
+        "capacity": 9
+      },
+      {
+        "id": "T25",
+        "x": 5.0,
+        "y": 18.3,
+        "capacity": 8
+      },
+      {
+        "id": "T26",
+        "x": 9.6,
+        "y": 18.3,
+        "capacity": 8
+      },
+      {
+        "id": "T27",
+        "x": 14.2,
+        "y": 18.3,
+        "capacity": 10
+      },
+      {
+        "id": "T28",
+        "x": 18.8,
+        "y": 18.3,
+        "capacity": 11,
+        "blocked": true
+      },
+      {
+        "id": "T29",
+        "x": 23.4,
+        "y": 18.3,
+        "capacity": 8
+      },
+      {
+        "id": "T30",
+        "x": 28.0,
+        "y": 18.3,
+        "capacity": 8
+      },
+      {
+        "id": "T31",
+        "x": 32.6,
+        "y": 18.3,
+        "capacity": 10
+      },
+      {
+        "id": "T32",
+        "x": 37.2,
+        "y": 18.3,
+        "capacity": 12
+      },
+      {
+        "id": "T33",
+        "x": 5.0,
+        "y": 22.9,
+        "capacity": 10
+      },
+      {
+        "id": "T34",
+        "x": 9.6,
+        "y": 22.9,
+        "capacity": 12
+      },
+      {
+        "id": "T35",
+        "x": 14.2,
+        "y": 22.9,
+        "capacity": 10
+      },
+      {
+        "id": "T36",
+        "x": 18.8,
+        "y": 22.9,
+        "capacity": 11
+      },
+      {
+        "id": "T37",
+        "x": 23.4,
+        "y": 22.9,
+        "capacity": 12
+      },
+      {
+        "id": "T38",
+        "x": 28.0,
+        "y": 22.9,
+        "capacity": 10
+      },
+      {
+        "id": "T39",
+        "x": 32.6,
+        "y": 22.9,
+        "capacity": 12
+      },
+      {
+        "id": "T40",
+        "x": 37.2,
+        "y": 22.9,
+        "capacity": 8
+      },
+      {
+        "id": "T41",
+        "x": 5.0,
+        "y": 27.5,
+        "capacity": 8
+      },
+      {
+        "id": "T42",
+        "x": 9.6,
+        "y": 27.5,
+        "capacity": 12
+      },
+      {
+        "id": "T43",
+        "x": 14.2,
+        "y": 27.5,
+        "capacity": 10
+      },
+      {
+        "id": "T44",
+        "x": 18.8,
+        "y": 27.5,
+        "capacity": 12
+      }
+    ],
+    "families": [
+      {
+        "id": "F1",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G1",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G2",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G3",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F2",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G4",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G5",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G6",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G7",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G8",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F3",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G9",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G10",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G11",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G12",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G13",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G14",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F4",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G15",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G16",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F5",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G17",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G18",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G19",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G20",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F6",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G21",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G22",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G23",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G24",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F7",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G25",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G26",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G27",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G28",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F8",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G29",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G30",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F9",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G31",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F10",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G32",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G33",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G34",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F11",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G35",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G36",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G37",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G38",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F12",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G39",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G40",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F13",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G41",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G42",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G43",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F14",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G44",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G45",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G46",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F15",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G47",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G48",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G49",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G50",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G51",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F16",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G52",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G53",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G54",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G55",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G56",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G57",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F17",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G58",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G59",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G60",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F18",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G61",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G62",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G63",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G64",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G65",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G66",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G67",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G68",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F19",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G69",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F20",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G70",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G71",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G72",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G73",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G74",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F21",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G75",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G76",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G77",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G78",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G79",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F22",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G80",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G81",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F23",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G82",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G83",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G84",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G85",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F24",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G86",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G87",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G88",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G89",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F25",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G90",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G91",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G92",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G93",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G94",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G95",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F26",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G96",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G97",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F27",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G98",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G99",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G100",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F28",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G101",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G102",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G103",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G104",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G105",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F29",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G106",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G107",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G108",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G109",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F30",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G110",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G111",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G112",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F31",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G113",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G114",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F32",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G115",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G116",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G117",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G118",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G119",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G120",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F33",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G121",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G122",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G123",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F34",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G124",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G125",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G126",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G127",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G128",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G129",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G130",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G131",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F35",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G132",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G133",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F36",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G134",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G135",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G136",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G137",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G138",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F37",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G139",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G140",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G141",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G142",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G143",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F38",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G144",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G145",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G146",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G147",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G148",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F39",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G149",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F40",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G150",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G151",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G152",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F41",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G153",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          }
+        ]
+      },
+      {
+        "id": "F42",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G154",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G155",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G156",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G157",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F43",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G158",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G159",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G160",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F44",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G161",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G162",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G163",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G164",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G165",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G166",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F45",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G167",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G168",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G169",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F46",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G170",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G171",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G172",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G173",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F47",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G174",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G175",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G176",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G177",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G178",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F48",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G179",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G180",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F49",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G181",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G182",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G183",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G184",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F50",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G185",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G186",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G187",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G188",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G189",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G190",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F51",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G191",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G192",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G193",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F52",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G194",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G195",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G196",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F53",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G197",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G198",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F54",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G199",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G200",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G201",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G202",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F55",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G203",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G204",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F56",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G205",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G206",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G207",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G208",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F57",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G209",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G210",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G211",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G212",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F58",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G213",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G214",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G215",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G216",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F59",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G217",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G218",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F60",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G219",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G220",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G221",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G222",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F61",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G223",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G224",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G225",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G226",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G227",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F62",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G228",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G229",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G230",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F63",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G231",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G232",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G233",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F64",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G234",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G235",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G236",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G237",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G238",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F65",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G239",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G240",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G241",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G242",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F66",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G243",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G244",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F67",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G245",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          }
+        ]
+      },
+      {
+        "id": "F68",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G246",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G247",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G248",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G249",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F69",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G250",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G251",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G252",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F70",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G253",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G254",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G255",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F71",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G256",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G257",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F72",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G258",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G259",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G260",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G261",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F73",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G262",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G263",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G264",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G265",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F74",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G266",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G267",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G268",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F75",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G269",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F76",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G270",
+            "age_band": "adult",
+            "wheelchair": true,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G271",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G272",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G273",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G274",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G275",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G276",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F77",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G277",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G278",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G279",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G280",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G281",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F78",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G282",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F79",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G283",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G284",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G285",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G286",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F80",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G287",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G288",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G289",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G290",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F81",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G291",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G292",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G293",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F82",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G294",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G295",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G296",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G297",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F83",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G298",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G299",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G300",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G301",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G302",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G303",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F84",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G304",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G305",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G306",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G307",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F85",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G308",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G309",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G310",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F86",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G311",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G312",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F87",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G313",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G314",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F88",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G315",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G316",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F89",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G317",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G318",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F90",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G319",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G320",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F91",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G321",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G322",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G323",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G324",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G325",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F92",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G326",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G327",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G328",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F93",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G329",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G330",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G331",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G332",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G333",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F94",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G334",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G335",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G336",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G337",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G338",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G339",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F95",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G340",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G341",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G342",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G343",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G344",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F96",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G345",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F97",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G346",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G347",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G348",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G349",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G350",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G351",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F98",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G352",
+            "age_band": "adult",
+            "wheelchair": true,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G353",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F99",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G354",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G355",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G356",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G357",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G1400",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G1401",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F100",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G358",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G359",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G360",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G361",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G362",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F101",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G363",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G364",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G365",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G366",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F102",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G367",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G368",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G369",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F103",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G370",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F104",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G371",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G372",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F105",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G373",
+            "age_band": "elder",
+            "wheelchair": false,
+            "cold_sensitive": true
+          },
+          {
+            "id": "G374",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G375",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G376",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F106",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G377",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G378",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F107",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G379",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G380",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G381",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F108",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G382",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G383",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F109",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G384",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G385",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F110",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G386",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G387",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F111",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G388",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G389",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G390",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G391",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F112",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G392",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G393",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G394",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F113",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G395",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G396",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G397",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F114",
+        "side": "groom",
+        "members": [
+          {
+            "id": "G398",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G399",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G400",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      },
+      {
+        "id": "F214",
+        "side": "bride",
+        "members": [
+          {
+            "id": "G1402",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G1403",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ]
+      }
+    ],
+    "constraints": {
+      "must_separate": [
+        {
+          "a": "F2",
+          "b": "F3",
+          "reason": "family dispute"
+        },
+        {
+          "a": "F7",
+          "b": "F8",
+          "reason": "family dispute"
+        },
+        {
+          "a": "F9",
+          "b": "F10",
+          "reason": "family dispute"
+        },
+        {
+          "a": "F11",
+          "b": "F12",
+          "reason": "family dispute"
+        },
+        {
+          "a": "F90",
+          "b": "F93",
+          "reason": "same-table late conflict"
+        }
+      ],
+      "must_together": [
+        {
+          "a": "F1",
+          "b": "F4",
+          "reason": "close relatives"
+        },
+        {
+          "a": "F5",
+          "b": "F6",
+          "reason": "close relatives"
+        }
+      ],
+      "fixed": [
+        {
+          "family": "F61",
+          "table": "T1"
+        },
+        {
+          "family": "F67",
+          "table": "T42"
+        }
+      ],
+      "affinity": [
+        {
+          "a": "F1",
+          "b": "F3",
+          "w": 2
+        },
+        {
+          "a": "F1",
+          "b": "F4",
+          "w": 7
+        },
+        {
+          "a": "F2",
+          "b": "F5",
+          "w": 7
+        },
+        {
+          "a": "F3",
+          "b": "F4",
+          "w": 9
+        },
+        {
+          "a": "F3",
+          "b": "F5",
+          "w": 9
+        },
+        {
+          "a": "F4",
+          "b": "F5",
+          "w": 5
+        },
+        {
+          "a": "F6",
+          "b": "F7",
+          "w": 3
+        },
+        {
+          "a": "F6",
+          "b": "F8",
+          "w": 4
+        },
+        {
+          "a": "F6",
+          "b": "F10",
+          "w": 10
+        },
+        {
+          "a": "F7",
+          "b": "F9",
+          "w": 8
+        },
+        {
+          "a": "F8",
+          "b": "F10",
+          "w": 5
+        },
+        {
+          "a": "F9",
+          "b": "F10",
+          "w": 9
+        },
+        {
+          "a": "F11",
+          "b": "F12",
+          "w": 6
+        },
+        {
+          "a": "F11",
+          "b": "F13",
+          "w": 3
+        },
+        {
+          "a": "F11",
+          "b": "F15",
+          "w": 5
+        },
+        {
+          "a": "F12",
+          "b": "F13",
+          "w": 6
+        },
+        {
+          "a": "F12",
+          "b": "F14",
+          "w": 7
+        },
+        {
+          "a": "F13",
+          "b": "F14",
+          "w": 8
+        },
+        {
+          "a": "F13",
+          "b": "F15",
+          "w": 9
+        },
+        {
+          "a": "F14",
+          "b": "F15",
+          "w": 7
+        },
+        {
+          "a": "F16",
+          "b": "F17",
+          "w": 7
+        },
+        {
+          "a": "F16",
+          "b": "F20",
+          "w": 9
+        },
+        {
+          "a": "F17",
+          "b": "F18",
+          "w": 9
+        },
+        {
+          "a": "F17",
+          "b": "F19",
+          "w": 3
+        },
+        {
+          "a": "F21",
+          "b": "F22",
+          "w": 7
+        },
+        {
+          "a": "F24",
+          "b": "F25",
+          "w": 8
+        },
+        {
+          "a": "F26",
+          "b": "F28",
+          "w": 8
+        },
+        {
+          "a": "F26",
+          "b": "F29",
+          "w": 6
+        },
+        {
+          "a": "F28",
+          "b": "F30",
+          "w": 7
+        },
+        {
+          "a": "F31",
+          "b": "F33",
+          "w": 5
+        },
+        {
+          "a": "F32",
+          "b": "F34",
+          "w": 9
+        },
+        {
+          "a": "F32",
+          "b": "F35",
+          "w": 8
+        },
+        {
+          "a": "F33",
+          "b": "F35",
+          "w": 3
+        },
+        {
+          "a": "F34",
+          "b": "F35",
+          "w": 6
+        },
+        {
+          "a": "F36",
+          "b": "F37",
+          "w": 6
+        },
+        {
+          "a": "F36",
+          "b": "F39",
+          "w": 8
+        },
+        {
+          "a": "F36",
+          "b": "F40",
+          "w": 2
+        },
+        {
+          "a": "F37",
+          "b": "F38",
+          "w": 10
+        },
+        {
+          "a": "F37",
+          "b": "F40",
+          "w": 10
+        },
+        {
+          "a": "F38",
+          "b": "F40",
+          "w": 7
+        },
+        {
+          "a": "F41",
+          "b": "F43",
+          "w": 7
+        },
+        {
+          "a": "F43",
+          "b": "F45",
+          "w": 2
+        },
+        {
+          "a": "F46",
+          "b": "F47",
+          "w": 4
+        },
+        {
+          "a": "F46",
+          "b": "F50",
+          "w": 2
+        },
+        {
+          "a": "F47",
+          "b": "F48",
+          "w": 8
+        },
+        {
+          "a": "F47",
+          "b": "F50",
+          "w": 6
+        },
+        {
+          "a": "F48",
+          "b": "F49",
+          "w": 4
+        },
+        {
+          "a": "F51",
+          "b": "F53",
+          "w": 9
+        },
+        {
+          "a": "F51",
+          "b": "F54",
+          "w": 8
+        },
+        {
+          "a": "F52",
+          "b": "F53",
+          "w": 9
+        },
+        {
+          "a": "F52",
+          "b": "F54",
+          "w": 4
+        },
+        {
+          "a": "F52",
+          "b": "F55",
+          "w": 9
+        },
+        {
+          "a": "F53",
+          "b": "F54",
+          "w": 3
+        },
+        {
+          "a": "F53",
+          "b": "F55",
+          "w": 6
+        },
+        {
+          "a": "F54",
+          "b": "F55",
+          "w": 6
+        },
+        {
+          "a": "F56",
+          "b": "F57",
+          "w": 2
+        },
+        {
+          "a": "F56",
+          "b": "F58",
+          "w": 6
+        },
+        {
+          "a": "F57",
+          "b": "F58",
+          "w": 3
+        },
+        {
+          "a": "F57",
+          "b": "F59",
+          "w": 3
+        },
+        {
+          "a": "F58",
+          "b": "F59",
+          "w": 7
+        },
+        {
+          "a": "F58",
+          "b": "F60",
+          "w": 10
+        },
+        {
+          "a": "F59",
+          "b": "F60",
+          "w": 2
+        },
+        {
+          "a": "F61",
+          "b": "F62",
+          "w": 2
+        },
+        {
+          "a": "F61",
+          "b": "F65",
+          "w": 8
+        },
+        {
+          "a": "F62",
+          "b": "F63",
+          "w": 10
+        },
+        {
+          "a": "F62",
+          "b": "F64",
+          "w": 2
+        },
+        {
+          "a": "F62",
+          "b": "F65",
+          "w": 3
+        },
+        {
+          "a": "F63",
+          "b": "F65",
+          "w": 8
+        },
+        {
+          "a": "F66",
+          "b": "F67",
+          "w": 6
+        },
+        {
+          "a": "F66",
+          "b": "F68",
+          "w": 7
+        },
+        {
+          "a": "F66",
+          "b": "F70",
+          "w": 7
+        },
+        {
+          "a": "F67",
+          "b": "F69",
+          "w": 5
+        },
+        {
+          "a": "F68",
+          "b": "F70",
+          "w": 8
+        },
+        {
+          "a": "F69",
+          "b": "F70",
+          "w": 8
+        },
+        {
+          "a": "F71",
+          "b": "F74",
+          "w": 6
+        },
+        {
+          "a": "F73",
+          "b": "F74",
+          "w": 7
+        },
+        {
+          "a": "F73",
+          "b": "F75",
+          "w": 6
+        },
+        {
+          "a": "F76",
+          "b": "F77",
+          "w": 3
+        },
+        {
+          "a": "F76",
+          "b": "F78",
+          "w": 3
+        },
+        {
+          "a": "F76",
+          "b": "F80",
+          "w": 9
+        },
+        {
+          "a": "F77",
+          "b": "F79",
+          "w": 4
+        },
+        {
+          "a": "F78",
+          "b": "F80",
+          "w": 5
+        },
+        {
+          "a": "F81",
+          "b": "F83",
+          "w": 5
+        },
+        {
+          "a": "F82",
+          "b": "F83",
+          "w": 10
+        },
+        {
+          "a": "F82",
+          "b": "F85",
+          "w": 5
+        },
+        {
+          "a": "F83",
+          "b": "F84",
+          "w": 6
+        },
+        {
+          "a": "F83",
+          "b": "F85",
+          "w": 7
+        },
+        {
+          "a": "F84",
+          "b": "F85",
+          "w": 7
+        },
+        {
+          "a": "F86",
+          "b": "F88",
+          "w": 3
+        },
+        {
+          "a": "F87",
+          "b": "F88",
+          "w": 9
+        },
+        {
+          "a": "F87",
+          "b": "F89",
+          "w": 2
+        },
+        {
+          "a": "F87",
+          "b": "F90",
+          "w": 4
+        },
+        {
+          "a": "F88",
+          "b": "F89",
+          "w": 7
+        },
+        {
+          "a": "F88",
+          "b": "F90",
+          "w": 2
+        },
+        {
+          "a": "F89",
+          "b": "F90",
+          "w": 3
+        },
+        {
+          "a": "F91",
+          "b": "F94",
+          "w": 6
+        },
+        {
+          "a": "F91",
+          "b": "F95",
+          "w": 6
+        },
+        {
+          "a": "F92",
+          "b": "F94",
+          "w": 2
+        },
+        {
+          "a": "F92",
+          "b": "F95",
+          "w": 8
+        },
+        {
+          "a": "F93",
+          "b": "F95",
+          "w": 7
+        },
+        {
+          "a": "F96",
+          "b": "F98",
+          "w": 6
+        },
+        {
+          "a": "F96",
+          "b": "F99",
+          "w": 10
+        },
+        {
+          "a": "F96",
+          "b": "F100",
+          "w": 10
+        },
+        {
+          "a": "F97",
+          "b": "F99",
+          "w": 7
+        },
+        {
+          "a": "F97",
+          "b": "F100",
+          "w": 5
+        },
+        {
+          "a": "F98",
+          "b": "F100",
+          "w": 9
+        },
+        {
+          "a": "F99",
+          "b": "F100",
+          "w": 7
+        },
+        {
+          "a": "F101",
+          "b": "F105",
+          "w": 6
+        },
+        {
+          "a": "F102",
+          "b": "F103",
+          "w": 6
+        },
+        {
+          "a": "F102",
+          "b": "F105",
+          "w": 2
+        },
+        {
+          "a": "F103",
+          "b": "F104",
+          "w": 3
+        },
+        {
+          "a": "F103",
+          "b": "F105",
+          "w": 6
+        },
+        {
+          "a": "F106",
+          "b": "F108",
+          "w": 8
+        },
+        {
+          "a": "F106",
+          "b": "F109",
+          "w": 5
+        },
+        {
+          "a": "F107",
+          "b": "F108",
+          "w": 4
+        },
+        {
+          "a": "F107",
+          "b": "F109",
+          "w": 6
+        },
+        {
+          "a": "F107",
+          "b": "F110",
+          "w": 4
+        },
+        {
+          "a": "F108",
+          "b": "F109",
+          "w": 5
+        },
+        {
+          "a": "F108",
+          "b": "F110",
+          "w": 5
+        },
+        {
+          "a": "F109",
+          "b": "F110",
+          "w": 6
+        },
+        {
+          "a": "F111",
+          "b": "F112",
+          "w": 2
+        },
+        {
+          "a": "F111",
+          "b": "F113",
+          "w": 8
+        },
+        {
+          "a": "F112",
+          "b": "F113",
+          "w": 4
+        },
+        {
+          "a": "F112",
+          "b": "F114",
+          "w": 7
+        },
+        {
+          "a": "F113",
+          "b": "F114",
+          "w": 10
+        }
+      ]
+    },
+    "config": {
+      "min_separation_m": 6.0,
+      "draught_threshold": 0.3,
+      "wheelchair_clearance_m": 1.2,
+      "must_together_hard": true,
+      "side_mixing_weight": 0.0,
+      "heater_bonus_weight": 2.0,
+      "imbalance_penalty_weight": 0.2
+    },
+    "seed": 17
+  },
+  "events": [
+    {
+      "step": 0,
+      "description": "Resize up F99: 4 -> 6",
+      "event": {
+        "family_id": "F99",
+        "new_members": [
+          {
+            "id": "G354",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G355",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G356",
+            "age_band": "child",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G357",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G1400",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          },
+          {
+            "id": "G1401",
+            "age_band": "adult",
+            "wheelchair": false,
+            "cold_sensitive": false
+          }
+        ],
+        "kind": "RESIZE_FAMILY"
+      }
+    },
+    {
+      "step": 1,
+      "description": "Block occupied table T28",
+      "event": {
+        "table_id": "T28",
+        "kind": "BLOCK_TABLE"
+      }
+    },
+    {
+      "step": 2,
+      "description": "Late RSVP: F214 (2 guests)",
+      "event": {
+        "family": {
+          "id": "F214",
+          "side": "bride",
+          "members": [
+            {
+              "id": "G1402",
+              "age_band": "adult",
+              "wheelchair": false,
+              "cold_sensitive": false
+            },
+            {
+              "id": "G1403",
+              "age_band": "adult",
+              "wheelchair": false,
+              "cold_sensitive": false
+            }
+          ]
+        },
+        "kind": "ADD_FAMILY"
+      }
+    },
+    {
+      "step": 3,
+      "description": "Separate same-table pair F90 and F93",
+      "event": {
+        "constraint_type": "separate",
+        "a": "F90",
+        "b": "F93",
+        "table_id": "",
+        "reason": "same-table late conflict",
+        "kind": "ADD_CONSTRAINT"
+      }
+    },
+    {
+      "step": 4,
+      "description": "New draught near T5 (invalidates F25)",
+      "event": {
+        "zone_id": "Z_NEW_DRAUGHT_0",
+        "disabled": false,
+        "new_type": "draught",
+        "add_polygon": [
+          [
+            21.9,
+            3.0
+          ],
+          [
+            24.9,
+            3.0
+          ],
+          [
+            24.9,
+            6.0
+          ],
+          [
+            21.9,
+            6.0
+          ]
+        ],
+        "kind": "CHANGE_ZONE"
+      }
+    }
+  ]
+}

@@ -430,30 +430,39 @@ export const App: React.FC = () => {
                   </div>
                 )}
 
-                {activeVersion.explanation && (
+                {(activeVersion.explanation || activeVersion.status === "INFEASIBLE") && (
                   <div className="card explanation-card">
                     <h3>Why No Valid Plan Exists</h3>
-                    <p>{activeVersion.explanation.summary}</p>
-                    <ul>
-                      {activeVersion.explanation.conflicts.map((c, idx) => (
-                        <li key={idx}>
-                          <strong>{c.constraint_type}:</strong> {c.message}
-                        </li>
-                      ))}
-                    </ul>
-                    <h4>Suggested Relaxations</h4>
-                    <div className="relax-list">
-                      {activeVersion.explanation.relaxations.map((r, idx) => (
-                        <button
-                          key={idx}
-                          className="btn"
-                          disabled={!r.relax_action}
-                          onClick={() => r.relax_action && handleApplyRelaxation(r.relax_action, r.description)}
-                        >
-                          {r.description} {r.feasible_if_dropped ? "✓ (restores feasibility)" : ""}
-                        </button>
-                      ))}
-                    </div>
+                    {activeVersion.explanation && activeVersion.explanation.conflicts.length > 0 ? (
+                      <>
+                        <p>{activeVersion.explanation.summary}</p>
+                        <ul>
+                          {activeVersion.explanation.conflicts.map((c, idx) => (
+                            <li key={idx}>
+                              <strong>{c.constraint_type}:</strong> {c.message}
+                            </li>
+                          ))}
+                        </ul>
+                        <h4>Suggested Relaxations</h4>
+                        <div className="relax-list">
+                          {activeVersion.explanation.relaxations.map((r, idx) => (
+                            <button
+                              key={idx}
+                              className="btn"
+                              disabled={!r.relax_action}
+                              onClick={() => r.relax_action && handleApplyRelaxation(r.relax_action, r.description)}
+                            >
+                              {r.description} {r.feasible_if_dropped ? "✓ (restores feasibility)" : ""}
+                            </button>
+                          ))}
+                        </div>
+                      </>
+                    ) : (
+                      <p>
+                        No valid plan exists; conflict analysis timed out, so the conflict set could
+                        not be identified.
+                      </p>
+                    )}
                   </div>
                 )}
 

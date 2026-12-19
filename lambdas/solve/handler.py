@@ -94,7 +94,7 @@ def lambda_handler(
             _write_s3_json(bucket, candidate_key, r_res.plan.to_dict(), s3)
             plan_key = candidate_key
         elif r_res.status == "INFEASIBLE":
-            explanation_dict = explain_infeasibility(next_inst, shrink_budget_s=2.0).to_dict()
+            explanation_dict = explain_infeasibility(next_inst, shrink_budget_s=10.0).to_dict()
 
         out = {
             "job_id": job_id,
@@ -125,7 +125,7 @@ def lambda_handler(
             _write_s3_json(bucket, candidate_key, s_res.plan.to_dict(), s3)
             plan_key = candidate_key
         elif s_res.status == "INFEASIBLE":
-            explanation_dict = explain_infeasibility(inst, shrink_budget_s=2.0).to_dict()
+            explanation_dict = explain_infeasibility(inst, shrink_budget_s=10.0).to_dict()
 
         out = {
             "job_id": job_id,
