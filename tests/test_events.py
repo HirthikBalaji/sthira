@@ -88,5 +88,5 @@ def test_generate_event_sequence_with_infeasible_label() -> None:
     seq2 = generate_event_sequence(inst, seed=99, n_events=5, include_infeasible=True)
     assert [g.description for g in seq1] == [g.description for g in seq2]
     assert len(seq1) == 5
-    assert all(g.expected_feasible for g in seq1[:-1])
-    assert seq1[-1].expected_feasible is False
+    assert all(g.generator_expected_feasible for g in seq1[:-1])
+    assert seq1[-1].generator_expected_feasible is False

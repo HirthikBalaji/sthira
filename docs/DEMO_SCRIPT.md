@@ -3,19 +3,20 @@
 ## Repeatable Demo Data & Live AWS Measurements
 - **Seed & Scenario:** `demo/scenario.json` (`seed = 42`, `n_guests = 400`, `tight` profile `fill_ratio = 0.93`, precomputed initial plan `v1`).
 - **Late RSVP (`F_DEMO_LATE`, 6 guests, 1 cold-sensitive elder):**
-  - Default 2-branch AWS repair (`repair_lns` + `repair_full_hint`): `repair_lns` moves **3 guests in 1.198 s** solver time (21-call warm API end-to-end **`p50 = 1.88 s`**, Lambda `repair_lns` **`p50 = 0.0297 s` ~ `0.03 s`**; local `n=400 tight` benchmark median **`0.065 s`**).
-  - On-demand compare job (`POST /jobs` with `compare=true`, `full_resolve_hint`): moves **199 guests in 10.264 s** solver time (`15.85 s` end-to-end).
+  - Default 2-branch AWS repair (`repair_lns` + `repair_full_hint`): `repair_lns` moves **3 guests** in **1.2 s** (`1.198 s`) solver time (typical events take **~0.03 s** on Lambda, `p50 = 1.88 s` end-to-end across 21 warm calls; local `n=400 tight` benchmark median is `0.065 s`).
+  - Pre-warmed live UI rehearsal wall times: Late RSVP action took **4.51 s** (run 1) and **3.40 s** (run 2); Infeasible conflict action took **6.01 s** (run 1) and **5.93 s** (run 2).
+  - On-demand compare job (`POST /jobs` with `compare=true`, `full_resolve_hint`, ran earlier): moves **199 guests** in **~10 s** (`10.264 s` solver time, `15.85 s` end-to-end).
 - **Infeasible Case (`F38` & `F70` pinned + `must_separate`):** Live AWS `job-98d534a9e340` returns `INFEASIBLE` with a proven-minimal 3-constraint core (`F38` pinned to `T23`, `F70` pinned to `T31`, `must_separate >= 6.0 m`) and one-click relaxation buttons.
 
 ## Shot List & Narration (~2:45 total)
 
 ### 0:00 – 0:15 | Hook & Headline Result
 - **Visual:** Title / Floor Plan empty state -> click **"Load 400-Guest Winter Wedding Demo"**.
-- **Narration:** "A family is planning a 400-guest winter wedding: elders must sit away from door draughts, wheelchair users need accessible aisles, and late RSVPs keep arriving. Sthira repairs a tight 400-guest plan in **~0.03 s** solver time on Lambda (**~1.9 s** end-to-end via the API; **0.065 s** local benchmark median), moving **3 guests** while full re-solve shuffles **200–383 guests**."
+- **Narration:** "A family is planning a 400-guest winter wedding: elders must sit away from door draughts, wheelchair users need accessible aisles, and late RSVPs keep arriving. Typical events take **~0.03 s** on Lambda (**~1.9 s** end-to-end via the API; **0.065 s** local benchmark median), moving **3 guests** while full re-solve shuffles **200–383 guests**."
 
 ### 0:15 – 0:55 | Floor Plan + Late RSVP Diff & Comparison
-- **Visual:** Hover/click tables on the SVG floor plan showing blue draught zones, orange heater zones, wheelchair aisle, and `♿` / `❄` badges. Click **"Trigger Demo Late RSVP"**. Highlight purple moved-table rings, **Diff View** (`Moved: 3 guests`), and **Compare Panel** (`repair_lns`: **3 guests in 1.20 s** vs on-demand `full_resolve_hint`: **199 guests in 10.26 s**).
-- **Narration:** "Sthira isolates the local neighbourhood around the new family, keeps 0 hard violations, and moves only **3 guests** instead of reshuffling **199** in an on-demand ~10 s full re-solve."
+- **Visual:** Hover/click tables on the SVG floor plan showing blue draught zones, orange heater zones, wheelchair aisle, and `♿` / `❄` badges. Click **"Trigger Demo Late RSVP"** (3.4–4.5 s live wall time). Highlight purple moved-table rings, **Diff View** (`Moved: 3 guests`), and **Compare Panel** (`repair_lns`: **3 guests in 1.2 s** solver time vs on-demand `full_resolve_hint` ran earlier: **199 guests in ~10 s**).
+- **Narration:** "Sthira isolates the local neighbourhood around the new family, keeps 0 hard violations, and moves **3 guests** in **1.2 s** solver time instead of **199 guests** in the **~10 s** on-demand compare job."
 
 ### 0:55 – 1:30 | Infeasibility Explanation & Relaxation
 - **Visual:** Click **"Trigger Demo Infeasible Conflict"**. Show the **Why No Valid Plan Exists** panel naming `F38` (`T23`), `F70` (`T31`), their distance, and the `6.0 m` separation rule, then click a suggested relaxation button to produce `v3`.

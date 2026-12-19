@@ -7,7 +7,18 @@
 - **Sizes:** [100, 200, 400], **Profiles:** ['normal', 'tight'], **Chains per cell:** 20 × 5 events (`600` events × `6` methods).
 - **Uncertainty:** Medians with 1,000-resample bootstrap 95% confidence intervals.
 - **Independent validator:** Every returned plan is verified outside CP-SAT.
-- **Infeasible events excluded from performance comparison:** All 600 benchmark events carried `expected_feasible=True` labels (0 deliberately infeasible labels), but `57` of the `300` `tight` events became provably `INFEASIBLE` under tight occupancy (`93%` fill). Every method failed on those exact same `57` events (`0/57` solved by any method). On `expected_feasible=True` events: `normal` (`n=300`) saw `100.0%` success for all 4 CP-SAT methods, `96.0%` for `local_swap`, and `91.7%` for `greedy_insertion`; `tight` (`n=300`) saw `81.0%` (`243/300`, or `100.0%` of the `243` solver-feasible events) for all 4 CP-SAT methods, `43.0%` (`129/300`) for `local_swap`, and `28.3%` (`85/300`) for `greedy_insertion`. Infeasible events are excluded from the moves, soft-gap, and latency medians/CIs below.
+- **Infeasible events excluded from performance comparison:** In `results/bench_full.json`, all 600 benchmark events carried `generator_expected_feasible=True` (the generator's heuristic expectation, not a solver-verified label). Under `tight` occupancy (`93%` fill), `57` of the `300` `tight` events became provably `INFEASIBLE` (**no valid plan exists**), and every method failed on those exact same `57` events (`0/57` solved by any method). Infeasible events are excluded from the moves, soft-gap, and latency medians/CIs below.
+
+## Success Rates on Solver-Feasible Events (Infeasible Events Listed Separately)
+
+| Size | Profile | Solver-Feasible Events | No Valid Plan Exists (`INFEASIBLE`) | CP-SAT (`repair_lns`, `repair_full_hint`, `full_resolve_hint`, `naive_full_resolve`) | `local_swap` | `greedy_insertion` |
+| --- | --- | --- | --- | --- | --- | --- |
+| 100 | normal | 100 | 0 | 100 / 100 (100.0%) | 93 / 100 (93.0%) | 84 / 100 (84.0%) |
+| 100 | tight | 49 | 51 | 49 / 49 (100.0%) | 30 / 49 (61.2%) | 15 / 49 (30.6%) |
+| 200 | normal | 100 | 0 | 100 / 100 (100.0%) | 96 / 100 (96.0%) | 92 / 100 (92.0%) |
+| 200 | tight | 95 | 5 | 95 / 95 (100.0%) | 47 / 95 (49.5%) | 29 / 95 (30.5%) |
+| 400 | normal | 100 | 0 | 100 / 100 (100.0%) | 99 / 100 (99.0%) | 99 / 100 (99.0%) |
+| 400 | tight | 99 | 1 | 99 / 99 (100.0%) | 52 / 99 (52.5%) | 41 / 99 (41.4%) |
 
 ## Soft-Score Drift Over Sequential Repairs (`n=400`, `tight`)
 - `repair_lns` median soft-score gap drifts from **`8.88%`** (step 0) -> `10.39%` -> `13.27%` -> `14.1%` -> **`15.74%`** (step 4) over a 5-event `tight` chain, versus **`0.38%–2.77%`** for `full_resolve_hint` (`0.38%`, `1.54%`, `2.68%`, `2.77%`, `1.39%`). Mitigated in practice by periodic full re-optimisation (see `results/soft_score_drift.png`).

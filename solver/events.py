@@ -257,8 +257,10 @@ def apply_event(instance: Instance, event: Event) -> Instance:
 
 @dataclass(frozen=True)
 class GeneratedEvent:
+    """Generated event with the generator's heuristic feasibility guess (not solver-verified)."""
+
     event: Event
-    expected_feasible: bool
+    generator_expected_feasible: bool
     description: str
 
 
@@ -297,7 +299,7 @@ def generate_event_sequence(
             events.append(
                 GeneratedEvent(
                     event=ev,
-                    expected_feasible=False,
+                    generator_expected_feasible=False,
                     description=f"Oversized late RSVP ({over_size} > max cap {max_cap})",
                 )
             )
@@ -485,7 +487,7 @@ def generate_event_sequence(
                 ev = ChangeZoneEvent(zone_id="Z_HEATER_STAGE", disabled=True)
                 desc = "Heater zone disabled"
 
-        events.append(GeneratedEvent(event=ev, expected_feasible=True, description=desc))
+        events.append(GeneratedEvent(event=ev, generator_expected_feasible=True, description=desc))
         curr = apply_event(curr, ev)
 
     return events
