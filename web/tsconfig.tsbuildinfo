@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/engine.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/__tests__/engine.test.ts","./src/components/benchmarkpage.tsx","./src/components/floorplansvg.tsx"],"version":"5.7.3"}

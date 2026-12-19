@@ -1,0 +1,46 @@
+import type { DemoScenario } from "./types";
+
+export const API_BASE_URL: string = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
+
+export async function fetchDemoScenario(): Promise<DemoScenario> {
+  const res = await fetch("/demo/scenario.json");
+  if (!res.ok) throw new Error(`Failed to load demo scenario (${res.status})`);
+  return (await res.json()) as DemoScenario;
+}
+
+export async function fetchBenchmarkSummary(): Promise<Record<string, unknown>> {
+  const res = await fetch("/results/bench_full_summary.json");
+  if (!res.ok) throw new Error(`Failed to load benchmark summary (${res.status})`);
+  return (await res.json()) as Record<string, unknown>;
+}
+
+export async function submitAwsJob(
+  baseUrl: string,
+  payload: Record<string, unknown>,
+): Promise<Record<string, unknown>> {
+  const r = await fetch(`${baseUrl.replace(/\/$/, "")}/jobs`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!r.ok) throw new Error(`POST /jobs failed (${r.status})`);
+  return (await r.json()) as Record<string, unknown>;
+}
+
+export async function pollAwsJob(
+  baseUrl: string,
+  jobId: string,
+  timeoutMs = 90000,
+): Promise<Record<string, unknown>> {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    const r = await fetch(`${baseUrl.replace(/\/$/, "")}/jobs/${jobId}`);
+    if (!r.ok) throw new Error(`GET /jobs/${jobId} failed (${r.status})`);
+    const data = (await r.json()) as Record<string, unknown>;
+    if (data.status === "COMPLETED" || data.status === "INFEASIBLE" || data.status === "FAILED") {
+      return data;
+    }
+    await new Promise((res) => setTimeout(res, 1000));
+  }
+  throw new Error(`Timed out polling job ${jobId}`);
+}
