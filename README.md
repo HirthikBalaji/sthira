@@ -1,6 +1,9 @@
 # Sthira
 
-**Sthira** is a winter-wedding seating engine that keeps a seating plan stable when RSVPs change late, and explains exactly why in plain language when no valid plan exists.
+**Minimal-perturbation winter wedding seating engine with venue-geometry constraints, explainable infeasibility, and an AWS Step Functions solver portfolio.**
+
+- **Live Web App (AWS API + Offline Mock Mode):** https://hirthikbalaji.github.io/sthira/
+- **Docs:** [Architecture](docs/ARCHITECTURE.md) · [Benchmark Report](docs/BENCHMARK.md) · [Design Decisions](docs/DECISIONS.md) · [Submission Writeup](docs/SUBMISSION.md) · [Deploy Guide](docs/DEPLOY.md)
 
 > **User story:** A family is planning a winter wedding with 400 guests. Grandparents must sit away from the draught near the doors, a wheelchair user needs an accessible table, two uncles must be kept apart, and families keep RSVPing late. Today a planner re-does the seating by hand and half the guests get shuffled.
 
@@ -24,6 +27,12 @@ At **400 guests (`tight`, ~93–95% seat occupancy, 100 events; 1 provably infea
 - **Headline result:** `repair_lns` cuts guests moved by **>95% versus full re-solve** (`3.0` vs `200.0–383.0`), while `greedy_insertion` fails **59%** (`41/100` succeed) and `local_swap` fails **48%** (`52/100` succeed) of `tight` `n=400` events. Local benchmark median latency is `0.065 s`; on AWS, Lambda solver median is **`0.0297 s` (`~0.03 s`)**, **API-level** end-to-end latency is **`1.88 s` (`~1.9 s`)** `p50` (21 calls), and **UI-level** pre-warmed rehearsal wall time is **`3.4–4.5 s`** for late RSVP (`~6 s` for infeasible explain).
 - *(The 1 failed event in `repair_lns` / `full_resolve_hint` at `n=400 tight` is `seed=17, step=4, CHANGE_ZONE`: a true `INFEASIBLE` instance solved in 0.022 s. Across all 600 events, all 57 `repair_lns` failures are provably `INFEASIBLE` events where all 6 methods fail.)*
 
+| Guests Moved by Method (`n=400`) | Quality vs. Moves Pareto Sweep |
+| :---: | :---: |
+| ![Guests Moved by Method](results/guests_moved_by_method.png) | ![Quality vs Moves Pareto Sweep](results/pareto_quality_vs_moves.png) |
+| **Repair Latency vs. Guest Count** | **Soft-Score Drift Over 5-Event Tight Chain (`n=400`)** |
+| ![Repair Latency vs Guest Count](results/latency_by_size.png) | ![Soft-Score Drift](results/soft_score_drift.png) |
+
 ## Architecture
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the Mermaid diagram and [docs/DECISIONS.md](docs/DECISIONS.md) for design decisions.
@@ -38,7 +47,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the Mermaid diagram and [do
 | Amazon S3 | Encrypted `ArtifactsBucket` (7-day expiry) storing large instance & plan JSONs |
 | Amazon DynamoDB | `JobsTable` and `PlanVersionsTable` (on-demand metadata, S3 pointers, metrics) |
 | Amazon CloudWatch | Structured JSON logs (7-day retention) with `job_id` correlation |
-| AWS Amplify / S3+CloudFront | React + Vite + TypeScript frontend hosting |
+| GitHub Pages / AWS Amplify | React + Vite + TypeScript frontend hosting (live at `https://hirthikbalaji.github.io/sthira/`) |
 
 ## Quickstart (Local, No AWS Account Required)
 
@@ -99,4 +108,6 @@ See [NOTICE.md](NOTICE.md).
 
 ## Individual Contributions
 
-- *(To be filled in by team member / student before submission.)*
+- **Anandhappriya S (Team Leader):** Designed and authored the core optimisation and constraint-engineering foundation behind Sthira (`solver/`), including the domain schema, venue-geometry scoring (draught/heater proximity and grid-inflated BFS wheelchair reachability), sparse CP-SAT formulation (`H1–H8` hard constraints with pre-filtered `(family, table)` variables and linearized sparse affinities), deterministic conflict-core shrinking and single-constraint relaxation suggestions (`explain.py`), and the solver-independent hard-constraint validator (`validator.py`).
+
+- **Hirthik Balaji:** Architected and deployed the AWS serverless backend (`infra/`, `lambdas/`)—API Gateway HTTP API, Step Functions Standard parallel portfolio, S3 artifact-pointer storage, DynamoDB metadata/version tracking, CloudWatch structured logging, and Linux-wheel `x86_64` Lambda zip packaging (`241.35 MB`)—and drove end-to-end solver performance optimisation, including neighbourhood-scoped LNS repair with residual capacities, complete-variable warm-start hinting, and narrowing the default repair portfolio to achieve `~0.03 s` Lambda solve times and `1.88 s` `p50` API latency.

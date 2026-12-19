@@ -38,19 +38,19 @@ export const BenchmarkPage: React.FC = () => {
 
       <div className="charts-grid">
         <figure className="chart-card">
-          <img src="/results/pareto_quality_vs_moves.png" alt="Quality vs Moves Pareto Sweep" />
+          <img src={`${import.meta.env.BASE_URL}results/pareto_quality_vs_moves.png`} alt="Quality vs Moves Pareto Sweep" />
           <figcaption>Quality vs Moves Pareto Sweep (<code>repair_lns</code>)</figcaption>
         </figure>
         <figure className="chart-card">
-          <img src="/results/guests_moved_by_method.png" alt="Guests Moved by Method" />
+          <img src={`${import.meta.env.BASE_URL}results/guests_moved_by_method.png`} alt="Guests Moved by Method" />
           <figcaption>Median Guests Moved by Method (n = 400)</figcaption>
         </figure>
         <figure className="chart-card">
-          <img src="/results/latency_by_size.png" alt="Repair Latency vs Guest Count" />
+          <img src={`${import.meta.env.BASE_URL}results/latency_by_size.png`} alt="Repair Latency vs Guest Count" />
           <figcaption>Median Repair Latency vs Guest Count</figcaption>
         </figure>
         <figure className="chart-card">
-          <img src="/results/soft_score_drift.png" alt="Soft-Score Drift Over Sequential Events" />
+          <img src={`${import.meta.env.BASE_URL}results/soft_score_drift.png`} alt="Soft-Score Drift Over Sequential Events" />
           <figcaption>Soft-Score Drift Across 5-Event Chain (n = 400, tight)</figcaption>
         </figure>
       </div>

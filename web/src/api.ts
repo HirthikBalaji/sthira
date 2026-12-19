@@ -3,13 +3,15 @@ import type { DemoScenario } from "./types";
 export const API_BASE_URL: string = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
 
 export async function fetchDemoScenario(): Promise<DemoScenario> {
-  const res = await fetch("/demo/scenario.json");
+  const base = import.meta.env.BASE_URL || "/";
+  const res = await fetch(`${base}demo/scenario.json`);
   if (!res.ok) throw new Error(`Failed to load demo scenario (${res.status})`);
   return (await res.json()) as DemoScenario;
 }
 
 export async function fetchBenchmarkSummary(): Promise<Record<string, unknown>> {
-  const res = await fetch("/results/bench_full_summary.json");
+  const base = import.meta.env.BASE_URL || "/";
+  const res = await fetch(`${base}results/bench_full_summary.json`);
   if (!res.ok) throw new Error(`Failed to load benchmark summary (${res.status})`);
   return (await res.json()) as Record<string, unknown>;
 }
