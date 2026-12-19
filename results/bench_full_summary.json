@@ -1,0 +1,7153 @@
+{
+  "config": {
+    "name": "reduced_full",
+    "sizes": [
+      100,
+      200,
+      400
+    ],
+    "profiles": [
+      "normal",
+      "tight"
+    ],
+    "n_chains": 20,
+    "n_events": 5,
+    "num_workers": 2,
+    "time_limit_s": 8.0,
+    "ref_time_limit_s": 12.0,
+    "mode": "shared_ref",
+    "pareto_lambdas": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      25.0
+    ],
+    "pareto_n_guests": 400,
+    "pareto_n_seeds": 5,
+    "n800_seeds": 5,
+    "n800_time_limit_s": 60.0
+  },
+  "cells": [
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "method": "full_resolve_hint",
+      "events": 100,
+      "successes": 100,
+      "failures": 0,
+      "invalid_returned": 0,
+      "moved_med": 43.5,
+      "moved_ci": [
+        38.0,
+        48.0
+      ],
+      "moved_p95": 69.0,
+      "soft_gap_pct_med": 0.0,
+      "time_p50_s": 8.027,
+      "time_ci": [
+        8.025,
+        8.029
+      ],
+      "time_p95_s": 8.055
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "method": "greedy_insertion",
+      "events": 100,
+      "successes": 84,
+      "failures": 16,
+      "invalid_returned": 0,
+      "moved_med": 0.0,
+      "moved_ci": [
+        0.0,
+        0.0
+      ],
+      "moved_p95": 2.85,
+      "soft_gap_pct_med": 0.8,
+      "time_p50_s": 0.003,
+      "time_ci": [
+        0.003,
+        0.003
+      ],
+      "time_p95_s": 0.004
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "method": "local_swap",
+      "events": 100,
+      "successes": 93,
+      "failures": 7,
+      "invalid_returned": 0,
+      "moved_med": 0.0,
+      "moved_ci": [
+        0.0,
+        0.0
+      ],
+      "moved_p95": 6.0,
+      "soft_gap_pct_med": 3.69,
+      "time_p50_s": 0.018,
+      "time_ci": [
+        0.017,
+        0.018
+      ],
+      "time_p95_s": 0.021
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "method": "naive_full_resolve",
+      "events": 100,
+      "successes": 100,
+      "failures": 0,
+      "invalid_returned": 0,
+      "moved_med": 54.0,
+      "moved_ci": [
+        49.5,
+        59.0
+      ],
+      "moved_p95": 78.05,
+      "soft_gap_pct_med": 0.0,
+      "time_p50_s": 8.026,
+      "time_ci": [
+        8.024,
+        8.029
+      ],
+      "time_p95_s": 8.038
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "method": "repair_full_hint",
+      "events": 100,
+      "successes": 100,
+      "failures": 0,
+      "invalid_returned": 0,
+      "moved_med": 0.0,
+      "moved_ci": [
+        0.0,
+        0.0
+      ],
+      "moved_p95": 6.1,
+      "soft_gap_pct_med": 3.71,
+      "time_p50_s": 0.036,
+      "time_ci": [
+        0.034,
+        0.038
+      ],
+      "time_p95_s": 0.059
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "method": "repair_lns",
+      "events": 100,
+      "successes": 100,
+      "failures": 0,
+      "invalid_returned": 0,
+      "moved_med": 0.0,
+      "moved_ci": [
+        0.0,
+        0.0
+      ],
+      "moved_p95": 6.1,
+      "soft_gap_pct_med": 3.71,
+      "time_p50_s": 0.003,
+      "time_ci": [
+        0.003,
+        0.003
+      ],
+      "time_p95_s": 0.051
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "method": "full_resolve_hint",
+      "events": 100,
+      "successes": 49,
+      "failures": 51,
+      "invalid_returned": 0,
+      "moved_med": 56.0,
+      "moved_ci": [
+        47.0,
+        66.0
+      ],
+      "moved_p95": 84.2,
+      "soft_gap_pct_med": 0.0,
+      "time_p50_s": 0.061,
+      "time_ci": [
+        0.02,
+        5.123
+      ],
+      "time_p95_s": 8.032
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "method": "greedy_insertion",
+      "events": 100,
+      "successes": 15,
+      "failures": 85,
+      "invalid_returned": 0,
+      "moved_med": 0.0,
+      "moved_ci": [
+        0.0,
+        0.0
+      ],
+      "moved_p95": 2.2,
+      "soft_gap_pct_med": 13.49,
+      "time_p50_s": 0.002,
+      "time_ci": [
+        0.002,
+        0.002
+      ],
+      "time_p95_s": 0.004
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "method": "local_swap",
+      "events": 100,
+      "successes": 30,
+      "failures": 70,
+      "invalid_returned": 0,
+      "moved_med": 3.0,
+      "moved_ci": [
+        0.0,
+        5.0
+      ],
+      "moved_p95": 10.0,
+      "soft_gap_pct_med": 16.75,
+      "time_p50_s": 0.017,
+      "time_ci": [
+        0.016,
+        0.017
+      ],
+      "time_p95_s": 0.021
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "method": "naive_full_resolve",
+      "events": 100,
+      "successes": 49,
+      "failures": 51,
+      "invalid_returned": 0,
+      "moved_med": 63.0,
+      "moved_ci": [
+        59.0,
+        71.0
+      ],
+      "moved_p95": 86.8,
+      "soft_gap_pct_med": 0.0,
+      "time_p50_s": 0.06,
+      "time_ci": [
+        0.018,
+        5.164
+      ],
+      "time_p95_s": 8.035
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "method": "repair_full_hint",
+      "events": 100,
+      "successes": 49,
+      "failures": 51,
+      "invalid_returned": 0,
+      "moved_med": 4.0,
+      "moved_ci": [
+        2.0,
+        6.0
+      ],
+      "moved_p95": 16.8,
+      "soft_gap_pct_med": 19.39,
+      "time_p50_s": 0.028,
+      "time_ci": [
+        0.018,
+        0.033
+      ],
+      "time_p95_s": 0.062
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "method": "repair_lns",
+      "events": 100,
+      "successes": 49,
+      "failures": 51,
+      "invalid_returned": 0,
+      "moved_med": 4.0,
+      "moved_ci": [
+        2.0,
+        7.0
+      ],
+      "moved_p95": 21.0,
+      "soft_gap_pct_med": 18.54,
+      "time_p50_s": 0.018,
+      "time_ci": [
+        0.015,
+        0.028
+      ],
+      "time_p95_s": 0.092
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "method": "full_resolve_hint",
+      "events": 100,
+      "successes": 100,
+      "failures": 0,
+      "invalid_returned": 0,
+      "moved_med": 69.5,
+      "moved_ci": [
+        60.0,
+        78.0
+      ],
+      "moved_p95": 131.15,
+      "soft_gap_pct_med": 0.0,
+      "time_p50_s": 8.083,
+      "time_ci": [
+        8.079,
+        8.085
+      ],
+      "time_p95_s": 8.18
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "method": "greedy_insertion",
+      "events": 100,
+      "successes": 92,
+      "failures": 8,
+      "invalid_returned": 0,
+      "moved_med": 0.0,
+      "moved_ci": [
+        0.0,
+        0.0
+      ],
+      "moved_p95": 5.9,
+      "soft_gap_pct_med": 1.84,
+      "time_p50_s": 0.006,
+      "time_ci": [
+        0.006,
+        0.006
+      ],
+      "time_p95_s": 0.014
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "method": "local_swap",
+      "events": 100,
+      "successes": 96,
+      "failures": 4,
+      "invalid_returned": 0,
+      "moved_med": 0.0,
+      "moved_ci": [
+        0.0,
+        0.0
+      ],
+      "moved_p95": 7.25,
+      "soft_gap_pct_med": 2.01,
+      "time_p50_s": 0.038,
+      "time_ci": [
+        0.038,
+        0.04
+      ],
+      "time_p95_s": 0.067
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "method": "naive_full_resolve",
+      "events": 100,
+      "successes": 100,
+      "failures": 0,
+      "invalid_returned": 0,
+      "moved_med": 170.0,
+      "moved_ci": [
+        167.0,
+        174.5
+      ],
+      "moved_p95": 189.1,
+      "soft_gap_pct_med": 1.15,
+      "time_p50_s": 8.079,
+      "time_ci": [
+        8.077,
+        8.082
+      ],
+      "time_p95_s": 8.185
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "method": "repair_full_hint",
+      "events": 100,
+      "successes": 100,
+      "failures": 0,
+      "invalid_returned": 0,
+      "moved_med": 0.0,
+      "moved_ci": [
+        0.0,
+        0.0
+      ],
+      "moved_p95": 7.05,
+      "soft_gap_pct_med": 2.22,
+      "time_p50_s": 0.163,
+      "time_ci": [
+        0.157,
+        0.171
+      ],
+      "time_p95_s": 0.343
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "method": "repair_lns",
+      "events": 100,
+      "successes": 100,
+      "failures": 0,
+      "invalid_returned": 0,
+      "moved_med": 0.0,
+      "moved_ci": [
+        0.0,
+        0.0
+      ],
+      "moved_p95": 8.0,
+      "soft_gap_pct_med": 2.05,
+      "time_p50_s": 0.009,
+      "time_ci": [
+        0.007,
+        0.011
+      ],
+      "time_p95_s": 0.047
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "method": "full_resolve_hint",
+      "events": 100,
+      "successes": 95,
+      "failures": 5,
+      "invalid_returned": 0,
+      "moved_med": 119.0,
+      "moved_ci": [
+        107.0,
+        127.0
+      ],
+      "moved_p95": 169.2,
+      "soft_gap_pct_med": 0.03,
+      "time_p50_s": 8.069,
+      "time_ci": [
+        8.067,
+        8.074
+      ],
+      "time_p95_s": 8.11
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "method": "greedy_insertion",
+      "events": 100,
+      "successes": 29,
+      "failures": 71,
+      "invalid_returned": 0,
+      "moved_med": 0.0,
+      "moved_ci": [
+        0.0,
+        2.0
+      ],
+      "moved_p95": 5.2,
+      "soft_gap_pct_med": 10.77,
+      "time_p50_s": 0.005,
+      "time_ci": [
+        0.005,
+        0.006
+      ],
+      "time_p95_s": 0.011
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "method": "local_swap",
+      "events": 100,
+      "successes": 47,
+      "failures": 53,
+      "invalid_returned": 0,
+      "moved_med": 2.0,
+      "moved_ci": [
+        0.0,
+        5.0
+      ],
+      "moved_p95": 10.0,
+      "soft_gap_pct_med": 12.39,
+      "time_p50_s": 0.037,
+      "time_ci": [
+        0.036,
+        0.039
+      ],
+      "time_p95_s": 0.06
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "method": "naive_full_resolve",
+      "events": 100,
+      "successes": 95,
+      "failures": 5,
+      "invalid_returned": 0,
+      "moved_med": 170.0,
+      "moved_ci": [
+        165.0,
+        174.0
+      ],
+      "moved_p95": 191.3,
+      "soft_gap_pct_med": 2.0,
+      "time_p50_s": 8.069,
+      "time_ci": [
+        8.067,
+        8.072
+      ],
+      "time_p95_s": 8.134
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "method": "repair_full_hint",
+      "events": 100,
+      "successes": 95,
+      "failures": 5,
+      "invalid_returned": 0,
+      "moved_med": 5.0,
+      "moved_ci": [
+        3.0,
+        6.0
+      ],
+      "moved_p95": 17.0,
+      "soft_gap_pct_med": 17.69,
+      "time_p50_s": 0.167,
+      "time_ci": [
+        0.158,
+        0.173
+      ],
+      "time_p95_s": 0.312
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "method": "repair_lns",
+      "events": 100,
+      "successes": 95,
+      "failures": 5,
+      "invalid_returned": 0,
+      "moved_med": 6.0,
+      "moved_ci": [
+        3.0,
+        8.0
+      ],
+      "moved_p95": 24.2,
+      "soft_gap_pct_med": 20.09,
+      "time_p50_s": 0.039,
+      "time_ci": [
+        0.031,
+        0.047
+      ],
+      "time_p95_s": 0.383
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "full_resolve_hint",
+      "events": 100,
+      "successes": 100,
+      "failures": 0,
+      "invalid_returned": 0,
+      "moved_med": 139.5,
+      "moved_ci": [
+        121.97,
+        150.51
+      ],
+      "moved_p95": 235.5,
+      "soft_gap_pct_med": 0.76,
+      "time_p50_s": 8.326,
+      "time_ci": [
+        8.315,
+        8.341
+      ],
+      "time_p95_s": 8.497
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "greedy_insertion",
+      "events": 100,
+      "successes": 99,
+      "failures": 1,
+      "invalid_returned": 0,
+      "moved_med": 0.0,
+      "moved_ci": [
+        0.0,
+        0.0
+      ],
+      "moved_p95": 7.0,
+      "soft_gap_pct_med": 5.16,
+      "time_p50_s": 0.021,
+      "time_ci": [
+        0.02,
+        0.021
+      ],
+      "time_p95_s": 0.036
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "local_swap",
+      "events": 100,
+      "successes": 99,
+      "failures": 1,
+      "invalid_returned": 0,
+      "moved_med": 0.0,
+      "moved_ci": [
+        0.0,
+        0.0
+      ],
+      "moved_p95": 7.0,
+      "soft_gap_pct_med": 5.16,
+      "time_p50_s": 0.093,
+      "time_ci": [
+        0.089,
+        0.096
+      ],
+      "time_p95_s": 0.13
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "naive_full_resolve",
+      "events": 100,
+      "successes": 100,
+      "failures": 0,
+      "invalid_returned": 0,
+      "moved_med": 376.0,
+      "moved_ci": [
+        374.0,
+        379.0
+      ],
+      "moved_p95": 392.05,
+      "soft_gap_pct_med": 5.75,
+      "time_p50_s": 8.318,
+      "time_ci": [
+        8.303,
+        8.341
+      ],
+      "time_p95_s": 8.485
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "repair_full_hint",
+      "events": 100,
+      "successes": 100,
+      "failures": 0,
+      "invalid_returned": 0,
+      "moved_med": 0.0,
+      "moved_ci": [
+        0.0,
+        0.0
+      ],
+      "moved_p95": 7.0,
+      "soft_gap_pct_med": 5.3,
+      "time_p50_s": 0.832,
+      "time_ci": [
+        0.792,
+        0.889
+      ],
+      "time_p95_s": 1.235
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "repair_lns",
+      "events": 100,
+      "successes": 100,
+      "failures": 0,
+      "invalid_returned": 0,
+      "moved_med": 0.0,
+      "moved_ci": [
+        0.0,
+        0.0
+      ],
+      "moved_p95": 7.0,
+      "soft_gap_pct_med": 5.28,
+      "time_p50_s": 0.026,
+      "time_ci": [
+        0.024,
+        0.03
+      ],
+      "time_p95_s": 0.062
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "full_resolve_hint",
+      "events": 100,
+      "successes": 99,
+      "failures": 1,
+      "invalid_returned": 0,
+      "moved_med": 200.0,
+      "moved_ci": [
+        188.0,
+        223.0
+      ],
+      "moved_p95": 284.5,
+      "soft_gap_pct_med": 1.53,
+      "time_p50_s": 8.317,
+      "time_ci": [
+        8.303,
+        8.335
+      ],
+      "time_p95_s": 8.505
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "greedy_insertion",
+      "events": 100,
+      "successes": 41,
+      "failures": 59,
+      "invalid_returned": 0,
+      "moved_med": 2.0,
+      "moved_ci": [
+        2.0,
+        3.0
+      ],
+      "moved_p95": 6.0,
+      "soft_gap_pct_med": 9.2,
+      "time_p50_s": 0.023,
+      "time_ci": [
+        0.02,
+        0.024
+      ],
+      "time_p95_s": 0.036
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "local_swap",
+      "events": 100,
+      "successes": 52,
+      "failures": 48,
+      "invalid_returned": 0,
+      "moved_med": 3.0,
+      "moved_ci": [
+        2.0,
+        4.0
+      ],
+      "moved_p95": 8.9,
+      "soft_gap_pct_med": 9.91,
+      "time_p50_s": 0.101,
+      "time_ci": [
+        0.093,
+        0.105
+      ],
+      "time_p95_s": 0.146
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "naive_full_resolve",
+      "events": 100,
+      "successes": 99,
+      "failures": 1,
+      "invalid_returned": 0,
+      "moved_med": 383.0,
+      "moved_ci": [
+        381.0,
+        386.0
+      ],
+      "moved_p95": 398.1,
+      "soft_gap_pct_med": 7.32,
+      "time_p50_s": 8.309,
+      "time_ci": [
+        8.294,
+        8.325
+      ],
+      "time_p95_s": 8.442
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "repair_full_hint",
+      "events": 100,
+      "successes": 99,
+      "failures": 1,
+      "invalid_returned": 0,
+      "moved_med": 3.0,
+      "moved_ci": [
+        3.0,
+        5.0
+      ],
+      "moved_p95": 22.0,
+      "soft_gap_pct_med": 11.34,
+      "time_p50_s": 0.937,
+      "time_ci": [
+        0.876,
+        0.997
+      ],
+      "time_p95_s": 1.587
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "repair_lns",
+      "events": 100,
+      "successes": 99,
+      "failures": 1,
+      "invalid_returned": 0,
+      "moved_med": 3.0,
+      "moved_ci": [
+        3.0,
+        6.0
+      ],
+      "moved_p95": 23.1,
+      "soft_gap_pct_med": 11.4,
+      "time_p50_s": 0.065,
+      "time_ci": [
+        0.06,
+        0.07
+      ],
+      "time_p95_s": 1.318
+    }
+  ],
+  "drift": [
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "full_resolve_hint",
+      "step": 0,
+      "soft_gap_pct_med": 0.64
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "full_resolve_hint",
+      "step": 1,
+      "soft_gap_pct_med": 1.13
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "full_resolve_hint",
+      "step": 2,
+      "soft_gap_pct_med": 1.15
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "full_resolve_hint",
+      "step": 3,
+      "soft_gap_pct_med": 0.31
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "full_resolve_hint",
+      "step": 4,
+      "soft_gap_pct_med": 1.86
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "greedy_insertion",
+      "step": 0,
+      "soft_gap_pct_med": 5.55
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "greedy_insertion",
+      "step": 1,
+      "soft_gap_pct_med": 4.91
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "greedy_insertion",
+      "step": 2,
+      "soft_gap_pct_med": 4.99
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "greedy_insertion",
+      "step": 3,
+      "soft_gap_pct_med": 5.09
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "greedy_insertion",
+      "step": 4,
+      "soft_gap_pct_med": 5.6
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "local_swap",
+      "step": 0,
+      "soft_gap_pct_med": 5.55
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "local_swap",
+      "step": 1,
+      "soft_gap_pct_med": 4.91
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "local_swap",
+      "step": 2,
+      "soft_gap_pct_med": 4.99
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "local_swap",
+      "step": 3,
+      "soft_gap_pct_med": 5.09
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "local_swap",
+      "step": 4,
+      "soft_gap_pct_med": 5.6
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "naive_full_resolve",
+      "step": 0,
+      "soft_gap_pct_med": 6.01
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "naive_full_resolve",
+      "step": 1,
+      "soft_gap_pct_med": 4.81
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "naive_full_resolve",
+      "step": 2,
+      "soft_gap_pct_med": 5.12
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "naive_full_resolve",
+      "step": 3,
+      "soft_gap_pct_med": 5.31
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "naive_full_resolve",
+      "step": 4,
+      "soft_gap_pct_med": 8.61
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "repair_full_hint",
+      "step": 0,
+      "soft_gap_pct_med": 5.62
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "repair_full_hint",
+      "step": 1,
+      "soft_gap_pct_med": 4.91
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "repair_full_hint",
+      "step": 2,
+      "soft_gap_pct_med": 6.23
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "repair_full_hint",
+      "step": 3,
+      "soft_gap_pct_med": 5.05
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "repair_full_hint",
+      "step": 4,
+      "soft_gap_pct_med": 5.54
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "repair_lns",
+      "step": 0,
+      "soft_gap_pct_med": 5.6
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "repair_lns",
+      "step": 1,
+      "soft_gap_pct_med": 4.91
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "repair_lns",
+      "step": 2,
+      "soft_gap_pct_med": 6.23
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "repair_lns",
+      "step": 3,
+      "soft_gap_pct_med": 5.03
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "method": "repair_lns",
+      "step": 4,
+      "soft_gap_pct_med": 5.52
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "full_resolve_hint",
+      "step": 0,
+      "soft_gap_pct_med": 0.38
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "full_resolve_hint",
+      "step": 1,
+      "soft_gap_pct_med": 1.54
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "full_resolve_hint",
+      "step": 2,
+      "soft_gap_pct_med": 2.68
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "full_resolve_hint",
+      "step": 3,
+      "soft_gap_pct_med": 2.77
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "full_resolve_hint",
+      "step": 4,
+      "soft_gap_pct_med": 1.39
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "greedy_insertion",
+      "step": 0,
+      "soft_gap_pct_med": 6.56
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "greedy_insertion",
+      "step": 1,
+      "soft_gap_pct_med": 8.56
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "greedy_insertion",
+      "step": 2,
+      "soft_gap_pct_med": 9.32
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "greedy_insertion",
+      "step": 3,
+      "soft_gap_pct_med": 9.68
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "greedy_insertion",
+      "step": 4,
+      "soft_gap_pct_med": 13.96
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "local_swap",
+      "step": 0,
+      "soft_gap_pct_med": 6.56
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "local_swap",
+      "step": 1,
+      "soft_gap_pct_med": 9.38
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "local_swap",
+      "step": 2,
+      "soft_gap_pct_med": 9.9
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "local_swap",
+      "step": 3,
+      "soft_gap_pct_med": 11.76
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "local_swap",
+      "step": 4,
+      "soft_gap_pct_med": 12.74
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "naive_full_resolve",
+      "step": 0,
+      "soft_gap_pct_med": 6.97
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "naive_full_resolve",
+      "step": 1,
+      "soft_gap_pct_med": 5.17
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "naive_full_resolve",
+      "step": 2,
+      "soft_gap_pct_med": 7.05
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "naive_full_resolve",
+      "step": 3,
+      "soft_gap_pct_med": 8.01
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "naive_full_resolve",
+      "step": 4,
+      "soft_gap_pct_med": 9.28
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "repair_full_hint",
+      "step": 0,
+      "soft_gap_pct_med": 8.88
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "repair_full_hint",
+      "step": 1,
+      "soft_gap_pct_med": 10.39
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "repair_full_hint",
+      "step": 2,
+      "soft_gap_pct_med": 11.66
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "repair_full_hint",
+      "step": 3,
+      "soft_gap_pct_med": 14.79
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "repair_full_hint",
+      "step": 4,
+      "soft_gap_pct_med": 15.74
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "repair_lns",
+      "step": 0,
+      "soft_gap_pct_med": 8.88
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "repair_lns",
+      "step": 1,
+      "soft_gap_pct_med": 10.39
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "repair_lns",
+      "step": 2,
+      "soft_gap_pct_med": 13.27
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "repair_lns",
+      "step": 3,
+      "soft_gap_pct_med": 14.1
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "method": "repair_lns",
+      "step": 4,
+      "soft_gap_pct_med": 15.74
+    }
+  ],
+  "failures": [
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 0,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 0,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 1,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 1,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 1,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 1,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 1,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 1,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 1,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 3,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 4,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 4,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 4,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 9,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 9,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 11,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 14,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 15,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 19,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 19,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "normal",
+      "seed": 19,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 1,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 0,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 1,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 2,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 2,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 2,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 2,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 2,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 2,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 2,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 2,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 2,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 2,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 2,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 2,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 2,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 2,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 0,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 0,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 0,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 0,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 0,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 0,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 3,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 4,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 5,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 5,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 5,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 5,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 5,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 5,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 5,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 5,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 5,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 5,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 5,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 5,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 5,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 5,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 5,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 6,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 3,
+      "event_kind": "BLOCK_TABLE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 3,
+      "event_kind": "BLOCK_TABLE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 3,
+      "event_kind": "BLOCK_TABLE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 3,
+      "event_kind": "BLOCK_TABLE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 3,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 3,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 7,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 8,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 8,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 8,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 8,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 8,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 8,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 8,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 8,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 8,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 8,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 8,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 8,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 8,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 8,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 9,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 1,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 2,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 2,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 11,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 12,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 12,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 12,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 12,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 12,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 13,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 13,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 13,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 13,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 13,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 13,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 14,
+      "step": 1,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 14,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 14,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 14,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 15,
+      "step": 1,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 15,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 15,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 15,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 15,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 15,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 15,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 15,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 15,
+      "step": 3,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 15,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 15,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 15,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 15,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 15,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 15,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 16,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 16,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 16,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 16,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 16,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 16,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 16,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 16,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 16,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 16,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 17,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 17,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 17,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 17,
+      "step": 2,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 17,
+      "step": 2,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 17,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 17,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 17,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 17,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 17,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 17,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 17,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 1,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 1,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 1,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 1,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 1,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 1,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 18,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 100,
+      "profile": "tight",
+      "seed": 19,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "seed": 1,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "seed": 1,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "seed": 1,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "seed": 1,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "seed": 1,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "seed": 2,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "seed": 3,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "seed": 3,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "normal",
+      "seed": 15,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 0,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 0,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 0,
+      "step": 1,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 0,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 1,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 1,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 1,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 1,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 1,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 1,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 1,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 1,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 2,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 2,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 2,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 2,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 3,
+      "step": 0,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 3,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 3,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 3,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 3,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 3,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 4,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 4,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 4,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 4,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 4,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 4,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 5,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 5,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 5,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 5,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 5,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 5,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 6,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 6,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 6,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 6,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 6,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 6,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 6,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 6,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 7,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 7,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 7,
+      "step": 3,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 7,
+      "step": 3,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 7,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 7,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 8,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 8,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 8,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 8,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 8,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 8,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 8,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 8,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 8,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 8,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 8,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 8,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 9,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 10,
+      "step": 2,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 10,
+      "step": 2,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 11,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 11,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 11,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 11,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 11,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 11,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 11,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 11,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 11,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 12,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 12,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 12,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 12,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 12,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 13,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 13,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 13,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 13,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 13,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 14,
+      "step": 2,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 14,
+      "step": 2,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 14,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 14,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 15,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 15,
+      "step": 1,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 15,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 15,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 15,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 15,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 15,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 15,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 16,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 16,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 16,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 16,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 16,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 16,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 17,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 17,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 17,
+      "step": 2,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 17,
+      "step": 2,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 17,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 17,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 17,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 18,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 18,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 18,
+      "step": 1,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 18,
+      "step": 1,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 18,
+      "step": 2,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 18,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 19,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 19,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 19,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 200,
+      "profile": "tight",
+      "seed": 19,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "normal",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 0,
+      "step": 1,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 0,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 1,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 1,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 1,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 1,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 1,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 1,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 2,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 2,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 2,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 2,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 2,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 2,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 3,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 3,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 3,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 3,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 4,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 4,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 4,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 4,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 5,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 5,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 5,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 5,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 5,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 5,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 5,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 6,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 6,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 6,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 6,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 6,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 6,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 6,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 6,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 7,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 7,
+      "step": 0,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 7,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 7,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 7,
+      "step": 3,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 7,
+      "step": 3,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 7,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 7,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 8,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 8,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 8,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 8,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 8,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 8,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 8,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 8,
+      "step": 4,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 9,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 9,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 9,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 9,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 9,
+      "step": 2,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 9,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 9,
+      "step": 3,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 9,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 9,
+      "step": 4,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 10,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 10,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 10,
+      "step": 2,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 10,
+      "step": 2,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 10,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 11,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 11,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 11,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 11,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 11,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 11,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 11,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 11,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 11,
+      "step": 4,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 12,
+      "step": 1,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 12,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 13,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 13,
+      "step": 1,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 15,
+      "step": 1,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 15,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 15,
+      "step": 2,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 15,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 15,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 15,
+      "step": 4,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 16,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 16,
+      "step": 0,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 16,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 16,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 16,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 16,
+      "step": 2,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 16,
+      "step": 3,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 16,
+      "step": 3,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 16,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 16,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 17,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 17,
+      "step": 1,
+      "event_kind": "BLOCK_TABLE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 17,
+      "step": 3,
+      "event_kind": "ADD_CONSTRAINT",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 17,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_lns",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 17,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "repair_full_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 17,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "full_resolve_hint",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 17,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "naive_full_resolve",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 17,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 17,
+      "step": 4,
+      "event_kind": "CHANGE_ZONE",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 18,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 18,
+      "step": 0,
+      "event_kind": "RESIZE_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 19,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 19,
+      "step": 0,
+      "event_kind": "ADD_FAMILY",
+      "method": "local_swap",
+      "status": "INFEASIBLE"
+    },
+    {
+      "n_guests": 400,
+      "profile": "tight",
+      "seed": 19,
+      "step": 3,
+      "event_kind": "ADD_FAMILY",
+      "method": "greedy_insertion",
+      "status": "INFEASIBLE"
+    }
+  ],
+  "n800": [
+    {
+      "seed": 0,
+      "status": "FEASIBLE",
+      "solve_time_s": 67.558,
+      "first_feasible_time_s": 11.515,
+      "objective_value": 898.55,
+      "violations": 0
+    },
+    {
+      "seed": 1,
+      "status": "FEASIBLE",
+      "solve_time_s": 62.614,
+      "first_feasible_time_s": 12.156,
+      "objective_value": 1022.96,
+      "violations": 0
+    },
+    {
+      "seed": 2,
+      "status": "FEASIBLE",
+      "solve_time_s": 62.299,
+      "first_feasible_time_s": 10.966,
+      "objective_value": 941.36,
+      "violations": 0
+    },
+    {
+      "seed": 3,
+      "status": "FEASIBLE",
+      "solve_time_s": 62.828,
+      "first_feasible_time_s": 9.815,
+      "objective_value": 956.65,
+      "violations": 0
+    },
+    {
+      "seed": 4,
+      "status": "FEASIBLE",
+      "solve_time_s": 61.93,
+      "first_feasible_time_s": 9.116,
+      "objective_value": 995.51,
+      "violations": 0
+    }
+  ]
+}

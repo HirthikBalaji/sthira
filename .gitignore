@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment & secrets
+.env
+.env.local
+.aws-sam/
+samconfig.toml
+
+# Node / Frontend
+web/node_modules/
+web/dist/
+web/.env.local
+
+# OS
+.DS_Store
+Thumbs.db

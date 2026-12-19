@@ -1,0 +1,17 @@
+.venv/
+.git/
+.aws-sam/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+web/node_modules/
+web/dist/
+results/
+docs/
+tests/
+bench/
+demo/
+__pycache__/
+*.pyc
+samconfig.toml
+.env
