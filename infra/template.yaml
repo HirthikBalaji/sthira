@@ -94,12 +94,10 @@ Resources:
 
   SolveFunction:
     Type: AWS::Serverless::Function
-    Metadata:
-      DockerTag: python3.12-v1
-      DockerContext: ..
-      Dockerfile: lambdas/solve/Dockerfile
     Properties:
-      PackageType: Image
+      Runtime: python3.12
+      Handler: handler.lambda_handler
+      CodeUri: ../lambdas/solve
       Architectures: [!Ref LambdaArch]
       MemorySize: !Ref MemorySize
       Timeout: 120
@@ -207,8 +205,6 @@ Resources:
 
   ApiFunction:
     Type: AWS::Serverless::Function
-    Metadata:
-      BuildMethod: makefile
     Properties:
       Runtime: python3.12
       Handler: handler.lambda_handler

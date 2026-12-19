@@ -1,0 +1,283 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Sthira - Minimal-perturbation winter wedding seating engine
+
+Parameters:
+  MemorySize:
+    Type: Number
+    Default: 3008
+    Description: Solver Lambda memory in MB (3008 MB gives ~2 vCPUs)
+  SolverWorkers:
+    Type: Number
+    Default: 2
+    Description: CP-SAT num_workers inside SolveFunction
+  SolverTimeLimitS:
+    Type: Number
+    Default: 15
+    Description: Max CP-SAT solve time in seconds (well under 120s Lambda timeout)
+  MapMaxConcurrency:
+    Type: Number
+    Default: 3
+    Description: Max parallel portfolio branches in Step Functions Map
+  LambdaArch:
+    Type: String
+    Default: x86_64
+    AllowedValues: [x86_64, arm64]
+  AmplifyOrigin:
+    Type: String
+    Default: http://localhost:5173
+    Description: Additional allowed CORS origin (e.g. Amplify app URL)
+  ApiSecret:
+    Type: String
+    Default: ""
+    NoEcho: true
+    Description: Optional shared secret checked against x-api-key header
+
+Globals:
+  Function:
+    Tags:
+      project: sthira
+
+Resources:
+  ArtifactsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireScratchArtifacts
+            Status: Enabled
+            ExpirationInDays: 7
+      Tags:
+        - Key: project
+          Value: sthira
+
+  JobsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: jobId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: jobId
+          KeyType: HASH
+      Tags:
+        - Key: project
+          Value: sthira
+
+  PlanVersionsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: planId
+          AttributeType: S
+        - AttributeName: version
+          AttributeType: N
+      KeySchema:
+        - AttributeName: planId
+          KeyType: HASH
+        - AttributeName: version
+          KeyType: RANGE
+      Tags:
+        - Key: project
+          Value: sthira
+
+  SolveFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      DockerTag: python3.12-v1
+      DockerContext: ..
+      Dockerfile: lambdas/solve/Dockerfile
+    Properties:
+      PackageType: Image
+      Architectures: [!Ref LambdaArch]
+      MemorySize: !Ref MemorySize
+      Timeout: 120
+      Environment:
+        Variables:
+          ARTIFACTS_BUCKET: !Ref ArtifactsBucket
+          SOLVER_WORKERS: !Ref SolverWorkers
+          SOLVER_TIME_LIMIT_S: !Ref SolverTimeLimitS
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref ArtifactsBucket
+
+  SolveLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${SolveFunction}
+      RetentionInDays: 7
+
+  SelectBestFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: python3.12
+      Handler: handler.lambda_handler
+      CodeUri: ../lambdas/select_best
+      Architectures: [!Ref LambdaArch]
+      MemorySize: 256
+      Timeout: 30
+      Environment:
+        Variables:
+          ARTIFACTS_BUCKET: !Ref ArtifactsBucket
+          JOBS_TABLE: !Ref JobsTable
+          PLAN_VERSIONS_TABLE: !Ref PlanVersionsTable
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref ArtifactsBucket
+        - DynamoDBCrudPolicy:
+            TableName: !Ref JobsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PlanVersionsTable
+
+  SelectBestLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${SelectBestFunction}
+      RetentionInDays: 7
+
+  StateMachineLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/vendedlogs/states/${AWS::StackName}-sm
+      RetentionInDays: 7
+
+  SthiraStateMachine:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Type: STANDARD
+      DefinitionUri: statemachine.asl.json
+      DefinitionSubstitutions:
+        SolveFunctionArn: !GetAtt SolveFunction.Arn
+        SelectBestFunctionArn: !GetAtt SelectBestFunction.Arn
+        JobsTableName: !Ref JobsTable
+      Logging:
+        Level: ALL
+        IncludeExecutionData: false
+        Destinations:
+          - CloudWatchLogsLogGroup:
+              LogGroupArn: !GetAtt StateMachineLogGroup.Arn
+      Policies:
+        - LambdaInvokePolicy:
+            FunctionName: !Ref SolveFunction
+        - LambdaInvokePolicy:
+            FunctionName: !Ref SelectBestFunction
+        - DynamoDBWritePolicy:
+            TableName: !Ref JobsTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - logs:CreateLogDelivery
+                - logs:GetLogDelivery
+                - logs:UpdateLogDelivery
+                - logs:DeleteLogDelivery
+                - logs:ListLogDeliveries
+                - logs:PutResourcePolicy
+                - logs:DescribeResourcePolicies
+                - logs:DescribeLogGroups
+              Resource: '*'
+      Tags:
+        project: sthira
+
+  SthiraHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 10
+        ThrottlingRateLimit: 5
+      CorsConfiguration:
+        AllowOrigins:
+          - http://localhost:5173
+          - http://localhost:4173
+          - !Ref AmplifyOrigin
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [Content-Type, x-api-key]
+      Tags:
+        project: sthira
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: makefile
+    Properties:
+      Runtime: python3.12
+      Handler: handler.lambda_handler
+      CodeUri: ../lambdas/api
+      Architectures: [!Ref LambdaArch]
+      MemorySize: 512
+      Timeout: 25
+      Environment:
+        Variables:
+          ARTIFACTS_BUCKET: !Ref ArtifactsBucket
+          JOBS_TABLE: !Ref JobsTable
+          PLAN_VERSIONS_TABLE: !Ref PlanVersionsTable
+          STATE_MACHINE_ARN: !Ref SthiraStateMachine
+          MAP_MAX_CONCURRENCY: !Ref MapMaxConcurrency
+          API_SECRET: !Ref ApiSecret
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref ArtifactsBucket
+        - DynamoDBCrudPolicy:
+            TableName: !Ref JobsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref PlanVersionsTable
+        - StepFunctionsExecutionPolicy:
+            StateMachineName: !GetAtt SthiraStateMachine.Name
+      Events:
+        GenerateInstance:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SthiraHttpApi
+            Path: /instances/generate
+            Method: POST
+        CreateJob:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SthiraHttpApi
+            Path: /jobs
+            Method: POST
+        GetJob:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SthiraHttpApi
+            Path: /jobs/{id}
+            Method: GET
+        ListPlanVersions:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SthiraHttpApi
+            Path: /plans/{planId}/versions
+            Method: GET
+        GetPlanVersion:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SthiraHttpApi
+            Path: /plans/{planId}/versions/{v}
+            Method: GET
+
+  ApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${ApiFunction}
+      RetentionInDays: 7
+
+Outputs:
+  ApiUrl:
+    Description: HTTP API base URL
+    Value: !Sub https://${SthiraHttpApi}.execute-api.${AWS::Region}.amazonaws.com
+  StateMachineArn:
+    Value: !Ref SthiraStateMachine
+  BucketName:
+    Value: !Ref ArtifactsBucket
+  SolveFunctionName:
+    Value: !Ref SolveFunction
